@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FounderFuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{--bg:#F6F8FB;--sur:#fff;--s2:#F1F4F9;--b1:#E1E6EE;--b2:#CBD3E0;--tx:#0B1B3A;--mu:#5B6B85;--cy:#0B2A5B;--cd:#E8EFFB;--or:#D85A30;--od:#FDF0EB;--gr:#1B7F4B;--gd:#E6F4EC;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 .scr{display:none}.scr.on{display:block}
 .card{background:var(--sur);border:.5px solid var(--b1);border-radius:12px;padding:1.1rem;margin-bottom:1rem}
 .cl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:.8rem}
@@ -87,6 +88,38 @@ textarea{resize:vertical;min-height:70px}
 .rc{border:1px solid var(--or);border-radius:12px;padding:1.1rem;margin-top:1rem;background:var(--sur);display:none}
 .imp{background:var(--od);border:.5px solid var(--or);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12px;color:var(--mu);line-height:1.6}
 .toast{position:fixed;bottom:1rem;right:1rem;background:var(--gr);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;opacity:0;transform:translateY(60px);transition:all .3s;z-index:9}.toast.on{opacity:1;transform:none}
+
+/* polish */
+.pgw{margin:0 auto}.pgw.wide{max-width:none;padding:0}
+#pg-home{position:relative;isolation:isolate}
+#pg-home:before{content:'';position:absolute;left:0;right:0;top:0;height:620px;z-index:-1;background:radial-gradient(60% 55% at 50% 0%,rgba(11,42,91,.10),transparent 72%),linear-gradient(var(--b1) 1px,transparent 1px) 0 0/52px 52px,linear-gradient(90deg,var(--b1) 1px,transparent 1px) 0 0/52px 52px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.hero{max-width:820px;padding:4.5rem 1.25rem 1.5rem}
+.hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.eyebrow{display:inline-block;padding:5px 13px;border:1px solid var(--b2);border-radius:20px;background:var(--sur);color:var(--mu);font-size:12px;font-weight:500;margin-bottom:20px;box-shadow:0 1px 2px rgba(11,27,58,.05)}
+.tag{letter-spacing:-.02em}
+.sec{max-width:none;padding:4.5rem 1.25rem}
+.sec>h2,.sec>p{max-width:640px;margin-left:auto;margin-right:auto}.sec>.g{max-width:940px;margin:0 auto}
+.sec h2{font-weight:700;letter-spacing:-.03em}
+.c,.card,.gc{box-shadow:0 1px 2px rgba(11,27,58,.04),0 6px 18px rgba(11,27,58,.04)}
+.gc{transition:transform .18s,box-shadow .18s,border-color .18s;padding:1.25rem}
+.gc:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(11,27,58,.11);border-color:var(--b2)}
+.ico2{display:inline-flex;width:38px;height:38px;border-radius:10px;background:var(--cd);color:var(--cy);align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.gc.pop{position:relative;box-shadow:0 14px 36px rgba(11,42,91,.16)}
+.pill{position:absolute;top:-10px;right:14px;background:var(--cy);color:#fff;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px}
+.btn{transition:transform .15s,box-shadow .15s,opacity .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px rgba(11,42,91,.25)}.btn.o:hover:not(:disabled){box-shadow:0 8px 18px rgba(216,90,48,.32)}.btn.g:hover{box-shadow:0 4px 12px rgba(11,27,58,.08)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
+.ni{transition:background .15s,color .15s}
+.mk{max-width:900px;margin:34px auto 0;padding:0 1.25rem}
+.mkf{border:1px solid var(--b2);border-radius:14px;background:var(--sur);box-shadow:0 40px 70px -28px rgba(11,27,58,.35);overflow:hidden;text-align:left}
+.mkbar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--b1);background:var(--s2)}
+.mkbar i{width:9px;height:9px;border-radius:50%;background:var(--b2);display:block}.mkbar span{margin-left:auto;font-size:11px;color:var(--mu)}
+.mkb{display:flex;min-height:270px}
+.mks{width:158px;border-right:1px solid var(--b1);padding:12px 10px;font-size:12px;color:var(--mu);flex-shrink:0}
+.mks div{padding:6px 9px;border-radius:7px;margin-bottom:2px}.mks .on{background:var(--cd);color:var(--cy);font-weight:600}.mks .lk{opacity:.45}
+.mkm{flex:1;padding:18px;min-width:0}.mkm h4{font-size:17px;letter-spacing:-.02em;margin-bottom:2px}.mkm .s{font-size:12px;color:var(--mu);margin-bottom:14px}
+.mkg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.mkg .c{padding:12px;box-shadow:none;gap:3px;font-size:12px}.mkg b{font-size:18px}
+@media(max-width:700px){.mks{display:none}.mkg{grid-template-columns:1fr}.hero{padding-top:3rem}}
 .pgw.gated .pg.on{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
 .gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
@@ -128,18 +161,23 @@ textarea{resize:vertical;min-height:70px}
  <div class="pgw" id="pgw">
   <div id="pg-home" class="pg on">
 
- <div class="hero"><h1>The worst business is the one that <em>never started.</em></h1>
+ <div class="hero"><div class="eyebrow">For first-time founders</div><h1>The worst business is the one that <em>never started.</em></h1>
   <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
   <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
   <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">Start for free →</button><button class="btn g" onclick="sc('l-how')">See how it works</button></div>
   <div style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · Preview the app without signing up</div></div>
+ <div class="mk"><div class="mkf"><div class="mkbar"><i></i><i></i><i></i><span>Example founder · sample data</span></div>
+  <div class="mkb"><div class="mks"><div class="on">Overview</div><div>My Journey</div><div style="color:var(--or)">Roast my idea</div><div>01 Idea</div><div>02 Validate</div><div class="lk">03 Business Model</div><div class="lk">04 Setup</div><div>Achievements</div></div>
+  <div class="mkm"><h4>Welcome, Alex</h4><div class="s">Gym membership SaaS · Greece · €1k–€5k</div>
+   <div class="path"><div class="pn d"><div class="pc"><i class="ti ti-check"></i></div><div class="pl">Idea</div></div><div class="pn cur"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn lock"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Setup</div></div><div class="pn lock"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn lock"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
+   <div class="mkg"><div class="c"><div class="ch">Progress</div><b>38%</b><div class="bar"><i style="width:38%"></i></div></div><div class="c"><div class="ch">Next move</div><b style="font-size:13px;line-height:1.3">Talk to 5 potential customers</b></div><div class="c"><div class="ch">XP</div><b>215</b>Level 2</div></div></div></div></div></div>
  <div class="sec alt" id="l-how"><h2>You have the idea. You keep putting it off.</h2><p>It's not laziness. The moment you try to start, a hundred questions hit you at once and none of them have a clear answer.</p>
-  <div class="g"><div class="gc"><b><i class="ti ti-file-text"></i> What legal structure do I need?</b>Every country is different. Most advice online is vague, American, or wrong for you.</div><div class="gc"><b><i class="ti ti-cash"></i> What will this actually cost?</b>Nobody tells you the real number, and guessing wrong is expensive.</div><div class="gc"><b><i class="ti ti-target"></i> Who is going to buy this?</b>You have a customer in mind but no idea how to reach them.</div></div></div>
+  <div class="g"><div class="gc"><span class="ico2"><i class="ti ti-file-text"></i></span><b>What legal structure do I need?</b>Every country is different. Most advice online is vague, American, or wrong for you.</div><div class="gc"><span class="ico2"><i class="ti ti-cash"></i></span><b>What will this actually cost?</b>Nobody tells you the real number, and guessing wrong is expensive.</div><div class="gc"><span class="ico2"><i class="ti ti-target"></i></span><b>Who is going to buy this?</b>You have a customer in mind but no idea how to reach them.</div></div></div>
  <div class="sec" id="l-roast"><h2><i class="ti ti-flame" style="color:var(--or)"></i> Think your idea is good? Prove it.</h2><p>Our AI plays devil's advocate so the real world doesn't have to. Pick a roaster. Whichever you pick, it won't spare you: if your idea needs work it will say so, and if it's strong it will say that too, without making it easy.</p>
-  <div class="g"><div class="gc"><b><i class="ti ti-briefcase"></i> The Brutal Investor</b>Would I put money into this?</div><div class="gc"><b><i class="ti ti-swords"></i> Your Competitor</b>How would I destroy you?</div><div class="gc"><b><i class="ti ti-mood-smile"></i> The Honest Friend</b>Are you actually being realistic?</div></div></div>
+  <div class="g"><div class="gc"><span class="ico2"><i class="ti ti-briefcase"></i></span><b>The Brutal Investor</b>Would I put money into this?</div><div class="gc"><span class="ico2"><i class="ti ti-swords"></i></span><b>Your Competitor</b>How would I destroy you?</div><div class="gc"><span class="ico2"><i class="ti ti-mood-smile"></i></span><b>The Honest Friend</b>Are you actually being realistic?</div></div></div>
  <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
   <div class="g"><div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view</div>
-  <div class="gc pop"><b>Founder · most popular</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup</div>
+  <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup</div>
   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features</div></div></div>
  <div class="sec"><h2>Your idea is waiting.<br>So what are you doing?</h2><p>Stop reading about starting a business. Start one.</p><div class="acts"><button class="btn o" onclick="show('ob')">Start for free →</button></div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders</div>
@@ -166,7 +204,7 @@ textarea{resize:vertical;min-height:70px}
   <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div>
    <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
    <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div></div></div>
-  <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)"><i class="ti ti-flame"></i> Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. Results feed into your roadmap.</div>
+  <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)"><i class="ti ti-flame"></i> Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. It's optional, a bit of fun, and it never affects your progress.</div>
    <div class="pr"><div class="pe sel" id="pe-investor" onclick="selP('investor')"><i class="ti ti-briefcase" style="font-size:20px"></i><b>Brutal Investor</b>Would I invest?</div><div class="pe" id="pe-competitor" onclick="selP('competitor')"><i class="ti ti-swords" style="font-size:20px"></i><b>Your Competitor</b>How would I beat you?</div><div class="pe" id="pe-friend" onclick="selP('friend')"><i class="ti ti-mood-smile" style="font-size:20px"></i><b>Honest Friend</b>Are you realistic?</div></div>
    <div class="card"><div class="f"><label>Your biggest assumption</label><input id="r-as" placeholder="e.g. Gym owners will pay €49/month"></div><button class="btn o" id="rb" onclick="runRoast()"><i class="ti ti-flame"></i> Roast me</button></div>
    <div class="ld" id="rl">Preparing the roast...</div><div class="rc" id="rc"><div class="ail" id="rf"></div><div class="aib" id="rt"></div><div class="imp" id="ri"></div></div></div>
@@ -182,7 +220,7 @@ function show(x){if(x==='land'){preview();return}['ob','app'].forEach(s=>$('s-'+
 function sc(id){$(id).scrollIntoView({behavior:'smooth'})}
 const T=(id,t,d,x)=>({id,t,d,x:x||10});
 const STEPS=[
-{id:'roast',n:'01',t:'Roast',s:'Stress-test the idea',d:'Find weaknesses and wrong assumptions before you spend money.',k:[T('st_r1','Complete one roast','Use the Roast tool with any persona.',20),T('st_r2','Name your biggest assumption','The one thing that must be true for this to work.'),T('st_r3','Write down your top 2 risks','What is most likely to kill this idea?')]},
+{id:'idea',n:'01',t:'Idea',s:'Define it clearly',d:'Get the idea out of your head and into words you can test.',k:[T('st_i1','Describe your idea in one sentence','What you sell, to whom, and why they would care.'),T('st_i2','Name who it is for','Be specific: not "everyone".'),T('st_i3','Name the problem it solves','What are they struggling with today?'),T('st_i4','Write down your biggest assumption','The one thing that must be true for this to work.')]},
 {id:'validate',n:'02',t:'Validate',s:"Prove there's demand",d:'Talk to real people. AI organises the process, you do the real work.',k:[T('st_v1','Pick the 3 assumptions to test','Rank them by risk.'),T('st_v2','Talk to 5 potential customers','Real conversations, not friends, not surveys.',25),T('st_v3','Record what you learned','Did they confirm the problem? Would they pay? What surprised you?'),T('st_v4','Decide: continue, adjust or pivot','Based on evidence, not gut feeling.')]},
 {id:'bizmodel',n:'03',t:'Business Model',s:'Make the numbers work',d:'Define what you sell, to whom, and how you make money.',k:[T('st_b1','Define what you sell','What exactly does the customer get?'),T('st_b2','Define your customer segment','Be specific.'),T('st_b3','Sketch your revenue model','One-time, recurring, commission?'),T('st_b4','Estimate unit economics','Cost to deliver vs. what you can charge.')]},
 {id:'setup',n:'04',t:'Setup',s:'Get ready to operate',d:'Legal, tax and practical steps for your country.',k:[T('st_s1','Choose your legal structure','Based on your country and expected revenue.'),T('st_s2','Register your business','Complete registration in your country.'),T('st_s3','Sort your tax obligations','VAT, income tax, deadlines.'),T('st_s4','Open a business bank account','Separate business and personal money.')]},
@@ -191,7 +229,7 @@ const STEPS=[
 {id:'launch_a',n:'07A',t:'Launch Readiness',s:'Get ready to sell',d:'Make sure you can deliver and get paid.',k:[T('st_la1','Confirm you can deliver','A product or service ready to hand over.'),T('st_la2','Set up a way to get paid','Stripe, transfer, invoice.'),T('st_la3','Set up customer communication','Email, WhatsApp or similar.'),T('st_la4','Do a dry run','Go through it as a customer. Fix what breaks.',25)]},
 {id:'launch_b',n:'07B',t:'Go-to-Market',s:'Reach them with the right offer',d:'Turn your strategy into real outreach. Your first customer is claimed on the Overview.',k:[T('st_lb1','Write your offer and sales message','What, for whom, at what price, why now.'),T('st_lb2','Create a simple landing page or offer','Somewhere to send people.'),T('st_lb3','Contact your first 10 potential customers','Direct outreach, not social media posts.',25),T('st_lb5','Track results and adjust','What worked, what to change next week.')]}];
 const S=Object.fromEntries(STEPS.map(s=>[s.id,s]));
-const PH=[{n:'Idea',i:'<i class="ti ti-bulb"></i>',b:'Stress-tested',d:'Finish the Roast step',s:['roast']},{n:'Validate',i:'<i class="ti ti-search"></i>',b:'Evidence collected',d:'Finish Validate and Business Model',s:['validate','bizmodel']},{n:'Build / Setup',i:'<i class="ti ti-tools"></i>',b:'Foundations laid',d:'Finish Setup, Customers and Pricing',s:['setup','customers','pricing']},{n:'Launch',i:'<i class="ti ti-rocket"></i>',b:'Open for business',d:'Finish Launch Readiness and Go-to-Market',s:['launch_a','launch_b']},{n:'First customer',i:'<i class="ti ti-coin"></i>',b:'First Customer',d:'Land a real paying customer',s:[]}];
+const PH=[{n:'Idea',i:'<i class="ti ti-bulb"></i>',b:'Idea defined',d:'Finish the Idea step',s:['idea']},{n:'Validate',i:'<i class="ti ti-search"></i>',b:'Evidence collected',d:'Finish Validate and Business Model',s:['validate','bizmodel']},{n:'Build / Setup',i:'<i class="ti ti-tools"></i>',b:'Foundations laid',d:'Finish Setup, Customers and Pricing',s:['setup','customers','pricing']},{n:'Launch',i:'<i class="ti ti-rocket"></i>',b:'Open for business',d:'Finish Launch Readiness and Go-to-Market',s:['launch_a','launch_b']},{n:'First customer',i:'<i class="ti ti-coin"></i>',b:'First Customer',d:'Land a real paying customer',s:[]}];
 const sp=s=>{const t=s.k.length,d=s.k.filter(x=>DONE.has(x.id)).length;return{d,t,p:Math.round(d/t*100)}};
 const sdone=s=>{const x=sp(s);return x.d===x.t};
 const unl=i=>i===0||sp(STEPS[i-1]).p>=75;
@@ -202,7 +240,7 @@ function xp(){let x=0;STEPS.forEach(s=>s.k.forEach(t=>{if(DONE.has(t.id))x+=t.x}
 function selB(el,v){document.querySelectorAll('.bo').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');BV=v}
 function selP(p){PS=p;['investor','competitor','friend'].forEach(x=>$('pe-'+x).classList.toggle('sel',x===p))}
 // Guest preview: the app is visible, but everything except Overview is gated.
-function gate(){const on=GUEST&&PG!=='ov'&&PG!=='home';$('gate').style.display=on?'flex':'none';$('pgw').classList.toggle('gated',on)}
+function gate(){$('pgw').classList.toggle('wide',PG==='home');const on=GUEST&&PG!=='ov'&&PG!=='home';$('gate').style.display=on?'flex':'none';$('pgw').classList.toggle('gated',on)}
 function guestUI(){
  $('gbanner').style.display=GUEST?'flex':'none';
  $('lo-out').style.display=GUEST?'none':'';$('lo-in').style.display=GUEST?'':'none';
@@ -265,21 +303,23 @@ async function cc(sys,usr){
  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:sys,user:usr})});
  const d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');return d.text}
 const SYS=()=>`You are ${BRAND}, a brutally honest business advisor for first-time founders. Founder: ${P.n}, country: ${P.c}, budget: ${P.b}, market: ${P.m}, commitment: ${P.cm}. Idea: ${P.idea}. Be specific to ${P.c}'s economy, culture and legal system. Respect the budget. No bullet points, no markdown, short paragraphs, under 300 words. End with one specific action for this week.`;
-const G={roast:'What are the 2 most dangerous assumptions in this idea and what would kill it fastest?',validate:'Create a validation plan: who to talk to, where to find them, and 3 specific interview questions that do not pitch the solution.',bizmodel:'Suggest the best revenue model, what to charge, and rough unit economics.',setup:'Give the legal structure, registration steps, taxes and first-30-days checklist for my country. Flag what needs a professional.',customers:'Define the ideal first customer, 5 specific places to find them, and the best channel for my budget.',pricing:'Recommend a specific price range with rough margins and the biggest pricing mistake in this market.',launch_a:'What is the minimum setup I need to take a first payment and deliver? Be specific to my business type.',launch_b:'Give a day-by-day 7-day launch plan with real outreach and a draft first message.'};
+const G={idea:'Help me sharpen this idea: restate it in one sentence, name the specific target customer and the problem, and point out the biggest assumption.',validate:'Create a validation plan: who to talk to, where to find them, and 3 specific interview questions that do not pitch the solution.',bizmodel:'Suggest the best revenue model, what to charge, and rough unit economics.',setup:'Give the legal structure, registration steps, taxes and first-30-days checklist for my country. Flag what needs a professional.',customers:'Define the ideal first customer, 5 specific places to find them, and the best channel for my budget.',pricing:'Recommend a specific price range with rough margins and the biggest pricing mistake in this market.',launch_a:'What is the minimum setup I need to take a first payment and deliver? Be specific to my business type.',launch_b:'Give a day-by-day 7-day launch plan with real outreach and a draft first message.'};
 async function runAI(){if(GUEST)return;$('aib').disabled=true;$('ail').classList.add('on');$('aio').style.display='none';
  try{$('aitx').textContent=await cc(SYS(),G[STEPS[CI].id])}catch(e){$('aitx').textContent='Error: '+e.message}
  $('aio').style.display='block';$('aib').disabled=false;$('ail').classList.remove('on')}
 const PERS={investor:['THE BRUTAL INVESTOR','You are a brutal venture investor. Would you put money into this? Destroy weak assumptions with market reality. Ruthless, specific, under 220 words, no bullet points. End with the one question the founder cannot answer.'],
  competitor:['YOUR COMPETITOR','You are an established competitor in this market. Explain how you would destroy this new entrant and why their advantages are not advantages. Confident, specific, under 220 words, no bullet points. End with what they would need to do to threaten you.'],
  friend:['YOUR HONEST FRIEND','You are the founder\'s honest best friend. Are they actually being realistic? Funny, blunt, caring, under 220 words, no bullet points. End with one genuine piece of advice.']};
+let LASTAS='';
+function addAssumption(){if(GUEST||!LASTAS)return;const v=S.validate;
+ if(!v.k.some(x=>x.id==='st_vx'))v.k.splice(1,0,T('st_vx','Test: '+LASTAS,'From your roast. Get evidence for this before spending money.',25));
+ $('ri').textContent='Added to your Validate step.';refresh()}
 async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS[PS];
  $('rb').disabled=true;$('rl').classList.add('on');$('rc').style.display='none';
  try{const r=await cc(p[1]+` Founder is in ${P.c} with budget ${P.b}.`,`Idea: ${P.idea}\nBiggest assumption: ${as||'not given'}`);
-  $('rf').textContent=p[0]+' SAYS...';$('rt').textContent=r;DONE.add('st_r1');
-  let msg='Roast step ticked off.';
-  if(as){const v=S.validate;if(!v.k.some(x=>x.id==='st_vx'))v.k.splice(1,0,T('st_vx','Test: '+as,'Detected by the roast. Get evidence for this before spending money.',25));
-   msg='<b>Major assumption detected.</b> New mission added to Validate: test "'+as.replace(/</g,'&lt;')+'" with real people.'}
-  $('ri').innerHTML=msg;$('rc').style.display='block';refresh()}
+  $('rf').textContent=p[0]+' SAYS...';$('rt').textContent=r;LASTAS=as;
+  $('ri').innerHTML=as?'Just for fun, but useful. <button class="btn g" style="width:auto;padding:6px 12px;margin-left:8px" onclick="addAssumption()">Add this assumption to my Validate step</button>':'Just for fun. A roast never changes your progress.';
+  $('rc').style.display='block'}
  catch(e){$('rt').textContent='Error: '+e.message;$('rc').style.display='block'}
  $('rb').disabled=false;$('rl').classList.remove('on')}
 
