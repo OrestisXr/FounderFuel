@@ -6,8 +6,7 @@
 <title>FounderFuel</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-:root{--bg:#0D1117;--sur:#161B22;--s2:#1C2333;--b1:#21262D;--b2:#30363D;--tx:#E6EDF3;--mu:#7D8590;--cy:#2DD4BF;--cd:#0D2D2A;--or:#D85A30;--od:#2A1208;--gr:#3FB950;--gd:#0D2A14;color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--bg:#F0F4F8;--sur:#fff;--s2:#F5F8FA;--b1:#DDE3EA;--b2:#C8D0DA;--tx:#1A2028;--mu:#5A6678;--cy:#0D9488;--cd:#E0F7F5;--od:#FDF0EB;--gr:#1A7F37;--gd:#DCFCE7;color-scheme:light}}
+:root{--bg:#F6F8FB;--sur:#fff;--s2:#F1F4F9;--b1:#E1E6EE;--b2:#CBD3E0;--tx:#0B1B3A;--mu:#5B6B85;--cy:#0B2A5B;--cd:#E8EFFB;--or:#D85A30;--od:#FDF0EB;--gr:#1B7F4B;--gd:#E6F4EC;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px}
 .scr{display:none}.scr.on{display:block}
@@ -21,7 +20,7 @@ textarea{resize:vertical;min-height:70px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bo{background:var(--s2);border:.5px solid var(--b2);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:13px;font-weight:500}
 .bo.sel{border-color:var(--cy);background:var(--cd)}
-.btn{width:100%;padding:11px;font-size:14px;font-weight:600;background:var(--cy);color:#0D1117;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
+.btn{width:100%;padding:11px;font-size:14px;font-weight:600;background:var(--cy);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
 .btn:disabled{opacity:.4}.btn.o{background:var(--or);color:#fff}.btn.g{background:transparent;color:var(--tx);border:.5px solid var(--b2)}
 .err{color:var(--or);font-size:13px;margin-bottom:8px}
 .h1{font-size:21px;font-weight:600}.sub{font-size:13px;color:var(--mu);margin:2px 0 1rem}.mu{color:var(--mu)}
@@ -35,7 +34,7 @@ textarea{resize:vertical;min-height:70px}
 .sec h2{font-size:clamp(22px,4vw,32px);letter-spacing:-.5px;margin-bottom:.6rem}.sec p{color:var(--mu);line-height:1.7;margin-bottom:1.5rem}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;text-align:left}
 .gc{background:var(--sur);border:.5px solid var(--b1);border-radius:12px;padding:1rem;font-size:13px;color:var(--mu);line-height:1.6}.gc b{display:block;color:var(--tx);margin-bottom:4px;font-size:14px}
-.gc.pop{border-color:var(--cy)}.pp{font-size:30px;font-weight:700;color:var(--tx);margin:4px 0}.pp small{font-size:13px;font-weight:400;color:var(--mu)}
+.gc.pop{border-color:var(--cy)}.gc b i{color:var(--cy);margin-right:6px;font-size:16px;vertical-align:-2px}.pp{font-size:30px;font-weight:700;color:var(--tx);margin:4px 0}.pp small{font-size:13px;font-weight:400;color:var(--mu)}
 .alt{background:var(--sur);border-top:.5px solid var(--b1);border-bottom:.5px solid var(--b1)}
 .ft{padding:1.5rem;text-align:center;color:var(--mu);font-size:12px;border-top:.5px solid var(--b1)}
 .ob{max-width:480px;margin:0 auto;padding:1.5rem 1rem}.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -65,7 +64,7 @@ textarea{resize:vertical;min-height:70px}
 .pn.done:before{background:var(--gr)}.pn.cur:before{background:var(--cy)}
 .pc{width:42px;height:42px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--s2);border:2px solid var(--b2);position:relative;z-index:1}
 .pn.done .pc{border-color:var(--gr);background:var(--gd);color:var(--gr);font-weight:700}
-.pn.cur .pc{border-color:var(--cy);background:var(--cd);box-shadow:0 0 0 4px rgba(45,212,191,.15)}.pn.lock .pc{opacity:.45}
+.pn.cur .pc{border-color:var(--cy);background:var(--cd);box-shadow:0 0 0 4px rgba(11,42,91,.14)}.pn.lock .pc{opacity:.45}
 .pl{font-size:11px;font-weight:600}.ps{font-size:10px;color:var(--mu)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.stats .c{padding:22px}.stats .big{color:var(--cy)}
 .ac.on{border-color:var(--cy);background:var(--cd)}.ac.on .at{color:var(--cy)}
@@ -74,7 +73,7 @@ textarea{resize:vertical;min-height:70px}
 .js{background:var(--sur);border:.5px solid var(--b1);border-radius:12px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:6px}
 .js:hover{border-color:var(--cy)}.js.cur{border-color:var(--cy);background:var(--cd)}.js.done{border-color:var(--gr);background:var(--gd)}.js.lock{opacity:.5;cursor:not-allowed}
 .jn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mu);flex-shrink:0}
-.js.cur .jn{background:var(--cy);border-color:var(--cy);color:#0D1117}.js.done .jn{background:var(--gr);border-color:var(--gr);color:#fff}
+.js.cur .jn{background:var(--cy);border-color:var(--cy);color:#fff}.js.done .jn{background:var(--gr);border-color:var(--gr);color:#fff}
 .jt{font-size:13px;font-weight:600}.jd{font-size:11px;color:var(--mu);margin-top:2px}.ph{margin:1.1rem 0 .5rem;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
 .tk{display:flex;gap:10px;padding:10px 12px;background:var(--s2);border:.5px solid transparent;border-radius:8px;margin-bottom:7px;cursor:pointer}
 .tk.done{background:var(--gd);border-color:var(--gr)}.tk.done .tt{text-decoration:line-through;color:var(--gr)}
@@ -90,7 +89,7 @@ textarea{resize:vertical;min-height:70px}
 .toast{position:fixed;bottom:1rem;right:1rem;background:var(--gr);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;opacity:0;transform:translateY(60px);transition:all .3s;z-index:9}.toast.on{opacity:1;transform:none}
 .pgw.gated .pg.on{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
-.gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
 @media(max-width:700px){.side{position:fixed;z-index:20;left:0;top:0}.pgw{padding:16px}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -106,7 +105,7 @@ textarea{resize:vertical;min-height:70px}
  <div class="card"><div class="cl">Your idea</div><textarea id="o-idea" placeholder="e.g. A SaaS tool for small gyms to manage memberships, €49/month, targeting independent gym owners in Europe."></textarea></div>
  <div class="card"><div class="cl">Investment budget</div><div class="bg">
   <div class="bo" onclick="selB(this,'€0–€1k')">€0 – €1k</div><div class="bo" onclick="selB(this,'€1k–€5k')">€1k – €5k</div><div class="bo" onclick="selB(this,'€5k–€20k')">€5k – €20k</div><div class="bo" onclick="selB(this,'€20k–€100k')">€20k – €100k</div><div class="bo" onclick="selB(this,'€100k+')">€100k+</div></div></div>
- <div class="err" id="ob-err"></div><button class="btn" onclick="startApp()">⚡ Start my journey</button>
+ <div class="err" id="ob-err"></div><button class="btn" onclick="startApp()">Start my journey →</button>
 </div></div>
 
 <div id="s-app" class="scr on"><div class="app">
@@ -131,18 +130,18 @@ textarea{resize:vertical;min-height:70px}
 
  <div class="hero"><h1>The worst business is the one that <em>never started.</em></h1>
   <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
-  <div class="path"><div class="pn"><div class="pc">💡</div><div class="pl">Idea</div></div><div class="pn"><div class="pc">🔎</div><div class="pl">Validate</div></div><div class="pn"><div class="pc">🛠️</div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc">🚀</div><div class="pl">Launch</div></div><div class="pn"><div class="pc">💰</div><div class="pl">First customer</div></div></div>
-  <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">⚡ Start for free</button><button class="btn g" onclick="sc('l-how')">See how it works</button></div>
+  <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
+  <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">Start for free →</button><button class="btn g" onclick="sc('l-how')">See how it works</button></div>
   <div style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · Preview the app without signing up</div></div>
  <div class="sec alt" id="l-how"><h2>You have the idea. You keep putting it off.</h2><p>It's not laziness. The moment you try to start, a hundred questions hit you at once and none of them have a clear answer.</p>
-  <div class="g"><div class="gc"><b>📋 What legal structure do I need?</b>Every country is different. Most advice online is vague, American, or wrong for you.</div><div class="gc"><b>💸 What will this actually cost?</b>Nobody tells you the real number, and guessing wrong is expensive.</div><div class="gc"><b>🎯 Who is going to buy this?</b>You have a customer in mind but no idea how to reach them.</div></div></div>
- <div class="sec" id="l-roast"><h2>🔥 Think your idea is good? Prove it.</h2><p>Our AI plays devil's advocate so the real world doesn't have to. Pick a roaster. Whichever you pick, it won't spare you: if your idea needs work it will say so, and if it's strong it will say that too, without making it easy.</p>
-  <div class="g"><div class="gc"><b>💼 The Brutal Investor</b>Would I put money into this?</div><div class="gc"><b>⚔️ Your Competitor</b>How would I destroy you?</div><div class="gc"><b>😏 The Honest Friend</b>Are you actually being realistic?</div></div></div>
+  <div class="g"><div class="gc"><b><i class="ti ti-file-text"></i> What legal structure do I need?</b>Every country is different. Most advice online is vague, American, or wrong for you.</div><div class="gc"><b><i class="ti ti-cash"></i> What will this actually cost?</b>Nobody tells you the real number, and guessing wrong is expensive.</div><div class="gc"><b><i class="ti ti-target"></i> Who is going to buy this?</b>You have a customer in mind but no idea how to reach them.</div></div></div>
+ <div class="sec" id="l-roast"><h2><i class="ti ti-flame" style="color:var(--or)"></i> Think your idea is good? Prove it.</h2><p>Our AI plays devil's advocate so the real world doesn't have to. Pick a roaster. Whichever you pick, it won't spare you: if your idea needs work it will say so, and if it's strong it will say that too, without making it easy.</p>
+  <div class="g"><div class="gc"><b><i class="ti ti-briefcase"></i> The Brutal Investor</b>Would I put money into this?</div><div class="gc"><b><i class="ti ti-swords"></i> Your Competitor</b>How would I destroy you?</div><div class="gc"><b><i class="ti ti-mood-smile"></i> The Honest Friend</b>Are you actually being realistic?</div></div></div>
  <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
   <div class="g"><div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view</div>
   <div class="gc pop"><b>Founder · most popular</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup</div>
   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features</div></div></div>
- <div class="sec"><h2>Your idea is waiting.<br>So what are you doing?</h2><p>Stop reading about starting a business. Start one.</p><div class="acts"><button class="btn o" onclick="show('ob')">⚡ Start for free</button></div></div>
+ <div class="sec"><h2>Your idea is waiting.<br>So what are you doing?</h2><p>Stop reading about starting a business. Start one.</p><div class="acts"><button class="btn o" onclick="show('ob')">Start for free →</button></div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders</div>
 
   </div>
@@ -165,11 +164,11 @@ textarea{resize:vertical;min-height:70px}
   <div id="pg-ach" class="pg"><div class="pt">Achievements</div><div class="ps2">Track your progress and unlock rewards as you build</div>
    <div class="stats"><div class="c"><div class="big" id="a1">0</div><div class="mu">Unlocked</div></div><div class="c"><div class="big" style="color:var(--tx)" id="a2">5</div><div class="mu">Total</div></div></div><div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="agrid"></div></div>
   <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div>
-   <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">⚡ Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
-   <div class="ai" id="aio"><div class="ail">⚡ AI guidance</div><div class="aib" id="aitx"></div></div></div>
-  <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)">🔥 Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. Results feed into your roadmap.</div>
-   <div class="pr"><div class="pe sel" id="pe-investor" onclick="selP('investor')">💼<b>Brutal Investor</b>Would I invest?</div><div class="pe" id="pe-competitor" onclick="selP('competitor')">⚔️<b>Your Competitor</b>How would I beat you?</div><div class="pe" id="pe-friend" onclick="selP('friend')">😏<b>Honest Friend</b>Are you realistic?</div></div>
-   <div class="card"><div class="f"><label>Your biggest assumption</label><input id="r-as" placeholder="e.g. Gym owners will pay €49/month"></div><button class="btn o" id="rb" onclick="runRoast()">🔥 Roast me</button></div>
+   <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
+   <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div></div></div>
+  <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)"><i class="ti ti-flame"></i> Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. Results feed into your roadmap.</div>
+   <div class="pr"><div class="pe sel" id="pe-investor" onclick="selP('investor')"><i class="ti ti-briefcase" style="font-size:20px"></i><b>Brutal Investor</b>Would I invest?</div><div class="pe" id="pe-competitor" onclick="selP('competitor')"><i class="ti ti-swords" style="font-size:20px"></i><b>Your Competitor</b>How would I beat you?</div><div class="pe" id="pe-friend" onclick="selP('friend')"><i class="ti ti-mood-smile" style="font-size:20px"></i><b>Honest Friend</b>Are you realistic?</div></div>
+   <div class="card"><div class="f"><label>Your biggest assumption</label><input id="r-as" placeholder="e.g. Gym owners will pay €49/month"></div><button class="btn o" id="rb" onclick="runRoast()"><i class="ti ti-flame"></i> Roast me</button></div>
    <div class="ld" id="rl">Preparing the roast...</div><div class="rc" id="rc"><div class="ail" id="rf"></div><div class="aib" id="rt"></div><div class="imp" id="ri"></div></div></div>
  </div></div></div></div>
 
@@ -183,16 +182,16 @@ function show(x){if(x==='land'){preview();return}['ob','app'].forEach(s=>$('s-'+
 function sc(id){$(id).scrollIntoView({behavior:'smooth'})}
 const T=(id,t,d,x)=>({id,t,d,x:x||10});
 const STEPS=[
-{id:'roast',n:'01',t:'Roast',s:'Stress-test the idea',i:'🔥',d:'Find weaknesses and wrong assumptions before you spend money.',k:[T('st_r1','Complete one roast','Use the Roast tool with any persona.',20),T('st_r2','Name your biggest assumption','The one thing that must be true for this to work.'),T('st_r3','Write down your top 2 risks','What is most likely to kill this idea?')]},
-{id:'validate',n:'02',t:'Validate',s:"Prove there's demand",i:'🎯',d:'Talk to real people. AI organises the process, you do the real work.',k:[T('st_v1','Pick the 3 assumptions to test','Rank them by risk.'),T('st_v2','Talk to 5 potential customers','Real conversations, not friends, not surveys.',25),T('st_v3','Record what you learned','Did they confirm the problem? Would they pay? What surprised you?'),T('st_v4','Decide: continue, adjust or pivot','Based on evidence, not gut feeling.')]},
-{id:'bizmodel',n:'03',t:'Business Model',s:'Make the numbers work',i:'💡',d:'Define what you sell, to whom, and how you make money.',k:[T('st_b1','Define what you sell','What exactly does the customer get?'),T('st_b2','Define your customer segment','Be specific.'),T('st_b3','Sketch your revenue model','One-time, recurring, commission?'),T('st_b4','Estimate unit economics','Cost to deliver vs. what you can charge.')]},
-{id:'setup',n:'04',t:'Setup',s:'Get ready to operate',i:'📋',d:'Legal, tax and practical steps for your country.',k:[T('st_s1','Choose your legal structure','Based on your country and expected revenue.'),T('st_s2','Register your business','Complete registration in your country.'),T('st_s3','Sort your tax obligations','VAT, income tax, deadlines.'),T('st_s4','Open a business bank account','Separate business and personal money.')]},
-{id:'customers',n:'05',t:'Customers',s:'Find the right people',i:'👥',d:'Decide who to approach and where they are.',k:[T('st_c1','Define your ideal customer (ICP)','Who is the most likely first buyer?'),T('st_c2','Find where they spend time','Communities, platforms, events.'),T('st_c3','Build a list of 20 potential customers','Real names or accounts you can reach.',25),T('st_c4','Choose your main channel','Based on your budget and model.')]},
-{id:'pricing',n:'06',t:'Pricing',s:'Price it profitably',i:'💵',d:'Set a price based on market, costs and willingness to pay.',k:[T('st_p1','Research competitor pricing','What do customers pay today?'),T('st_p2','Calculate your costs','Cost to deliver once.'),T('st_p3','Test willingness to pay','Ask 3 potential customers.',25),T('st_p4','Set your launch price','A number you can defend.')]},
-{id:'launch_a',n:'07A',t:'Launch Readiness',s:'Get ready to sell',i:'🚀',d:'Make sure you can deliver and get paid.',k:[T('st_la1','Confirm you can deliver','A product or service ready to hand over.'),T('st_la2','Set up a way to get paid','Stripe, transfer, invoice.'),T('st_la3','Set up customer communication','Email, WhatsApp or similar.'),T('st_la4','Do a dry run','Go through it as a customer. Fix what breaks.',25)]},
-{id:'launch_b',n:'07B',t:'Go-to-Market',s:'Reach them with the right offer',i:'📨',d:'Turn your strategy into real outreach. Your first customer is claimed on the Overview.',k:[T('st_lb1','Write your offer and sales message','What, for whom, at what price, why now.'),T('st_lb2','Create a simple landing page or offer','Somewhere to send people.'),T('st_lb3','Contact your first 10 potential customers','Direct outreach, not social media posts.',25),T('st_lb5','Track results and adjust','What worked, what to change next week.')]}];
+{id:'roast',n:'01',t:'Roast',s:'Stress-test the idea',d:'Find weaknesses and wrong assumptions before you spend money.',k:[T('st_r1','Complete one roast','Use the Roast tool with any persona.',20),T('st_r2','Name your biggest assumption','The one thing that must be true for this to work.'),T('st_r3','Write down your top 2 risks','What is most likely to kill this idea?')]},
+{id:'validate',n:'02',t:'Validate',s:"Prove there's demand",d:'Talk to real people. AI organises the process, you do the real work.',k:[T('st_v1','Pick the 3 assumptions to test','Rank them by risk.'),T('st_v2','Talk to 5 potential customers','Real conversations, not friends, not surveys.',25),T('st_v3','Record what you learned','Did they confirm the problem? Would they pay? What surprised you?'),T('st_v4','Decide: continue, adjust or pivot','Based on evidence, not gut feeling.')]},
+{id:'bizmodel',n:'03',t:'Business Model',s:'Make the numbers work',d:'Define what you sell, to whom, and how you make money.',k:[T('st_b1','Define what you sell','What exactly does the customer get?'),T('st_b2','Define your customer segment','Be specific.'),T('st_b3','Sketch your revenue model','One-time, recurring, commission?'),T('st_b4','Estimate unit economics','Cost to deliver vs. what you can charge.')]},
+{id:'setup',n:'04',t:'Setup',s:'Get ready to operate',d:'Legal, tax and practical steps for your country.',k:[T('st_s1','Choose your legal structure','Based on your country and expected revenue.'),T('st_s2','Register your business','Complete registration in your country.'),T('st_s3','Sort your tax obligations','VAT, income tax, deadlines.'),T('st_s4','Open a business bank account','Separate business and personal money.')]},
+{id:'customers',n:'05',t:'Customers',s:'Find the right people',d:'Decide who to approach and where they are.',k:[T('st_c1','Define your ideal customer (ICP)','Who is the most likely first buyer?'),T('st_c2','Find where they spend time','Communities, platforms, events.'),T('st_c3','Build a list of 20 potential customers','Real names or accounts you can reach.',25),T('st_c4','Choose your main channel','Based on your budget and model.')]},
+{id:'pricing',n:'06',t:'Pricing',s:'Price it profitably',d:'Set a price based on market, costs and willingness to pay.',k:[T('st_p1','Research competitor pricing','What do customers pay today?'),T('st_p2','Calculate your costs','Cost to deliver once.'),T('st_p3','Test willingness to pay','Ask 3 potential customers.',25),T('st_p4','Set your launch price','A number you can defend.')]},
+{id:'launch_a',n:'07A',t:'Launch Readiness',s:'Get ready to sell',d:'Make sure you can deliver and get paid.',k:[T('st_la1','Confirm you can deliver','A product or service ready to hand over.'),T('st_la2','Set up a way to get paid','Stripe, transfer, invoice.'),T('st_la3','Set up customer communication','Email, WhatsApp or similar.'),T('st_la4','Do a dry run','Go through it as a customer. Fix what breaks.',25)]},
+{id:'launch_b',n:'07B',t:'Go-to-Market',s:'Reach them with the right offer',d:'Turn your strategy into real outreach. Your first customer is claimed on the Overview.',k:[T('st_lb1','Write your offer and sales message','What, for whom, at what price, why now.'),T('st_lb2','Create a simple landing page or offer','Somewhere to send people.'),T('st_lb3','Contact your first 10 potential customers','Direct outreach, not social media posts.',25),T('st_lb5','Track results and adjust','What worked, what to change next week.')]}];
 const S=Object.fromEntries(STEPS.map(s=>[s.id,s]));
-const PH=[{n:'Idea',i:'💡',b:'Stress-tested',d:'Finish the Roast step',s:['roast']},{n:'Validate',i:'🔎',b:'Evidence collected',d:'Finish Validate and Business Model',s:['validate','bizmodel']},{n:'Build / Setup',i:'🛠️',b:'Foundations laid',d:'Finish Setup, Customers and Pricing',s:['setup','customers','pricing']},{n:'Launch',i:'🚀',b:'Open for business',d:'Finish Launch Readiness and Go-to-Market',s:['launch_a','launch_b']},{n:'First customer',i:'💰',b:'First Customer',d:'Land a real paying customer',s:[]}];
+const PH=[{n:'Idea',i:'<i class="ti ti-bulb"></i>',b:'Stress-tested',d:'Finish the Roast step',s:['roast']},{n:'Validate',i:'<i class="ti ti-search"></i>',b:'Evidence collected',d:'Finish Validate and Business Model',s:['validate','bizmodel']},{n:'Build / Setup',i:'<i class="ti ti-tools"></i>',b:'Foundations laid',d:'Finish Setup, Customers and Pricing',s:['setup','customers','pricing']},{n:'Launch',i:'<i class="ti ti-rocket"></i>',b:'Open for business',d:'Finish Launch Readiness and Go-to-Market',s:['launch_a','launch_b']},{n:'First customer',i:'<i class="ti ti-coin"></i>',b:'First Customer',d:'Land a real paying customer',s:[]}];
 const sp=s=>{const t=s.k.length,d=s.k.filter(x=>DONE.has(x.id)).length;return{d,t,p:Math.round(d/t*100)}};
 const sdone=s=>{const x=sp(s);return x.d===x.t};
 const unl=i=>i===0||sp(STEPS[i-1]).p>=75;
@@ -236,9 +235,9 @@ function refresh(){
  $('o1').textContent=pc+'%';$('obar').style.width=pc+'%';$('o1s').textContent=dn+' of '+tot+' milestones done';
  $('xpv').textContent=x+' XP';$('lvl').textContent='Level '+(Math.floor(x/200)+1);$('xbar').style.width=(x%200)/2+'%';$('xps').textContent=(200-x%200)+' XP to next level';
  $('path-d').innerHTML=pathHTML();$('path-j').innerHTML=pathHTML();
- const s=STEPS[curIdx()],y=sp(s);$('nmt').textContent=s.i+' '+s.t;$('nmd').textContent=s.s+' · '+y.d+' / '+y.t+' tasks done. '+s.d;
+ const s=STEPS[curIdx()],y=sp(s);$('nmt').textContent=s.t;$('nmd').textContent=s.s+' · '+y.d+' / '+y.t+' tasks done. '+s.d;
  const now=PH.map((_,i)=>i).filter(phDone);
- now.filter(i=>!SEEN.has(i)).forEach(i=>toast('🏅 '+PH[i].b+' · +'+(PH[i].s.length?100:500)+' XP'+(i<4?' · Next: '+PH[i+1].n:'')));
+ now.filter(i=>!SEEN.has(i)).forEach(i=>toast('Badge unlocked: '+PH[i].b+' · +'+(PH[i].s.length?100:500)+' XP'+(i<4?' · Next: '+PH[i+1].n:'')));
  SEEN=new Set(now);
  const last=now.length?PH[now[now.length-1]]:null;$('la').textContent=last?last.b:'None yet';$('lad').textContent=last?last.d:'Complete a phase to unlock your first badge.';
  $('fc-form').style.display=FC?'none':'block';$('fc-done').style.display=FC?'block':'none';
@@ -248,13 +247,13 @@ function refresh(){
  side();
  $('jl').innerHTML=PH.map(ph=>{
   const head=`<div class="ph">${ph.i} ${ph.n}</div>`;
-  if(!ph.s.length)return head+`<div class="js ${FC?'done':'lock'}"><div class="jn">${FC?'✓':'💰'}</div><div><div class="jt">Your first paying customer</div><div class="jd">${FC?'Achieved.':'Claim it on the Overview once a real customer has paid you.'}</div></div></div>`;
+  if(!ph.s.length)return head+`<div class="js ${FC?'done':'lock'}"><div class="jn">${FC?'✓':'<i class="ti ti-coin"></i>'}</div><div><div class="jt">Your first paying customer</div><div class="jd">${FC?'Achieved.':'Claim it on the Overview once a real customer has paid you.'}</div></div></div>`;
   return head+ph.s.map(id=>{const i=STEPS.findIndex(z=>z.id===id),z=S[id],u=unl(i),d=sdone(z),c=!d&&u&&i===curIdx(),q=sp(z);
-   return `<div class="js ${d?'done':c?'cur':!u?'lock':''}" ${u?`onclick="openStep(${i})"`:''}><div class="jn">${d?'✓':z.n}</div><div style="flex:1"><div class="jt">${z.t} <span style="font-weight:400;color:var(--mu)">— ${z.s}</span></div><div class="jd">${!u?'🔒 Complete 75% of the previous step to unlock':q.d+'/'+q.t+' tasks · '+z.d}</div></div></div>`}).join('')}).join('')}
+   return `<div class="js ${d?'done':c?'cur':!u?'lock':''}" ${u?`onclick="openStep(${i})"`:''}><div class="jn">${d?'✓':z.n}</div><div style="flex:1"><div class="jt">${z.t} <span style="font-weight:400;color:var(--mu)">— ${z.s}</span></div><div class="jd">${!u?'<i class="ti ti-lock"></i> Complete 75% of the previous step to unlock':q.d+'/'+q.t+' tasks · '+z.d}</div></div></div>`}).join('')}).join('')}
 function claimFC(){if(GUEST){$('fc-e').textContent='Create a free account to claim this.';return}const w=$('fc-w').value.trim(),a=parseFloat($('fc-a').value);
  if(!w||!(a>0)){$('fc-e').textContent='Add who paid and how much. Real payments only.';return}
  $('fc-e').textContent='';FC={w,a};refresh()}
-function openStep(i){CI=i;const s=STEPS[i];$('sn').textContent='Step '+s.n;$('stt').textContent=s.i+' '+s.t;$('sd').textContent=s.d;$('aio').style.display='none';renderTasks();go('step')}
+function openStep(i){CI=i;const s=STEPS[i];$('sn').textContent='Step '+s.n;$('stt').textContent=s.t;$('sd').textContent=s.d;$('aio').style.display='none';renderTasks();go('step')}
 function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck">${DONE.has(t.id)?'✓':''}</div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('')}
 function tog(id){if(GUEST)return;const t=STEPS[CI].k.find(z=>z.id===id);
  if(DONE.has(id))DONE.delete(id);else{DONE.add(id);if(t.x>=25)toast('+'+t.x+' XP · real-world action')}
@@ -270,16 +269,16 @@ const G={roast:'What are the 2 most dangerous assumptions in this idea and what 
 async function runAI(){if(GUEST)return;$('aib').disabled=true;$('ail').classList.add('on');$('aio').style.display='none';
  try{$('aitx').textContent=await cc(SYS(),G[STEPS[CI].id])}catch(e){$('aitx').textContent='Error: '+e.message}
  $('aio').style.display='block';$('aib').disabled=false;$('ail').classList.remove('on')}
-const PERS={investor:['💼 THE BRUTAL INVESTOR','You are a brutal venture investor. Would you put money into this? Destroy weak assumptions with market reality. Ruthless, specific, under 220 words, no bullet points. End with the one question the founder cannot answer.'],
- competitor:['⚔️ YOUR COMPETITOR','You are an established competitor in this market. Explain how you would destroy this new entrant and why their advantages are not advantages. Confident, specific, under 220 words, no bullet points. End with what they would need to do to threaten you.'],
- friend:['😏 YOUR HONEST FRIEND','You are the founder\'s honest best friend. Are they actually being realistic? Funny, blunt, caring, under 220 words, no bullet points. End with one genuine piece of advice.']};
+const PERS={investor:['THE BRUTAL INVESTOR','You are a brutal venture investor. Would you put money into this? Destroy weak assumptions with market reality. Ruthless, specific, under 220 words, no bullet points. End with the one question the founder cannot answer.'],
+ competitor:['YOUR COMPETITOR','You are an established competitor in this market. Explain how you would destroy this new entrant and why their advantages are not advantages. Confident, specific, under 220 words, no bullet points. End with what they would need to do to threaten you.'],
+ friend:['YOUR HONEST FRIEND','You are the founder\'s honest best friend. Are they actually being realistic? Funny, blunt, caring, under 220 words, no bullet points. End with one genuine piece of advice.']};
 async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS[PS];
  $('rb').disabled=true;$('rl').classList.add('on');$('rc').style.display='none';
  try{const r=await cc(p[1]+` Founder is in ${P.c} with budget ${P.b}.`,`Idea: ${P.idea}\nBiggest assumption: ${as||'not given'}`);
   $('rf').textContent=p[0]+' SAYS...';$('rt').textContent=r;DONE.add('st_r1');
   let msg='Roast step ticked off.';
-  if(as){const v=S.validate;if(!v.k.some(x=>x.id==='st_vx'))v.k.splice(1,0,T('st_vx','⚠️ Test: '+as,'Detected by the roast. Get evidence for this before spending money.',25));
-   msg='<b>⚠️ Major assumption detected.</b> New mission added to Validate: test "'+as.replace(/</g,'&lt;')+'" with real people.'}
+  if(as){const v=S.validate;if(!v.k.some(x=>x.id==='st_vx'))v.k.splice(1,0,T('st_vx','Test: '+as,'Detected by the roast. Get evidence for this before spending money.',25));
+   msg='<b>Major assumption detected.</b> New mission added to Validate: test "'+as.replace(/</g,'&lt;')+'" with real people.'}
   $('ri').innerHTML=msg;$('rc').style.display='block';refresh()}
  catch(e){$('rt').textContent='Error: '+e.message;$('rc').style.display='block'}
  $('rb').disabled=false;$('rl').classList.remove('on')}
