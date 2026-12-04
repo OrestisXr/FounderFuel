@@ -120,6 +120,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 .mkm{flex:1;padding:18px;min-width:0}.mkm h4{font-size:17px;letter-spacing:-.02em;margin-bottom:2px}.mkm .s{font-size:12px;color:var(--mu);margin-bottom:14px}
 .mkg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.mkg .c{padding:12px;box-shadow:none;gap:3px;font-size:12px}.mkg b{font-size:18px}
 @media(max-width:700px){.mks{display:none}.mkg{grid-template-columns:1fr}.hero{padding-top:3rem}}
+.sq{padding:16px 18px;border-radius:12px;border:1px solid var(--b1);background:var(--sur);box-shadow:0 1px 2px rgba(11,27,58,.04)}.sq h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.sq ul{padding-left:18px;line-height:1.7}.sq p{line-height:1.6}
 .pgw.gated .pg.on{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
 .gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
@@ -148,8 +149,12 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
    <div class="ni act" id="n-home" onclick="go('home')"><i class="ti ti-home"></i>Home</div>
    <div class="ni" id="n-ov" onclick="go('ov')"><i class="ti ti-gauge"></i>Overview</div>
    <div class="ni" id="n-journey" onclick="go('journey')"><i class="ti ti-map"></i>My Journey</div>
+      <div class="nl">Journey steps</div><div id="sidesteps"></div>
+   <div class="nl">Tools <span style="text-transform:none;letter-spacing:0">(optional)</span></div>
+   <div class="ni" id="n-swot" onclick="go('swot')"><i class="ti ti-layout-grid"></i>SWOT analysis</div>
+   <div class="ni" id="n-market" onclick="go('market')"><i class="ti ti-chart-bar"></i>Market overview</div>
+   <div class="ni" id="n-fin" onclick="go('fin')"><i class="ti ti-calculator"></i>Financial calculator</div>
    <div class="ni rn" id="n-roast" onclick="go('roast')"><i class="ti ti-flame"></i>Roast my idea</div>
-   <div class="nl">Journey steps</div><div id="sidesteps"></div>
    <div class="nl">Account &amp; support</div>
    <div class="ni" id="n-ach" onclick="go('ach')"><i class="ti ti-trophy"></i>Achievements</div>
    <div class="ni" onclick="show('ob')"><i class="ti ti-user-edit"></i>Edit profile</div>
@@ -204,6 +209,20 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div>
    <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
    <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div></div></div>
+  <div id="pg-swot" class="pg"><div class="pt">SWOT analysis</div><div class="ps2">Strengths, weaknesses, opportunities and threats, built from your idea, country and budget. Optional, and it never affects your progress.</div>
+   <div class="card"><div class="row"><div class="f"><label>What do you already have going for you?</label><textarea id="sw-s" placeholder="Skills, contacts, savings, experience..."></textarea></div><div class="f"><label>What worries you most?</label><textarea id="sw-w" placeholder="Money, time, competition, doubts..."></textarea></div></div><button class="btn" id="sw-btn" onclick="runSwot()">Build my SWOT</button></div>
+   <div class="ld" id="sw-ld">Building your SWOT...</div><div id="sw-out" style="display:none"></div></div>
+  <div id="pg-market" class="pg"><div class="pt">Market overview</div><div class="ps2">A qualitative picture of who your customers could be, who you would compete with and how crowded it looks. Optional, and it never affects your progress.</div>
+   <div class="imp" style="margin-bottom:16px"><b>AI estimate, not data.</b> It has no live market data and gives no statistics. Use it to know what to research, not as a source.</div>
+   <div class="card"><div class="f"><label>Anything specific to cover? (optional)</label><input id="mk-x" placeholder="e.g. focus on independent gyms in Athens"></div><button class="btn" id="mk-btn" onclick="runMarket()">Generate overview</button></div>
+   <div class="ld" id="mk-ld">Looking at the market...</div><div id="mk-out" style="display:none"></div></div>
+  <div id="pg-fin" class="pg"><div class="pt">Financial calculator</div><div class="ps2">Put in your own numbers and see what they imply. This is plain arithmetic on your assumptions, not a forecast. Optional, and it never affects your progress.</div>
+   <div class="card"><div class="row"><div class="f"><label>Price per sale (€)</label><input id="f-price" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Cost to deliver one sale (€)</label><input id="f-var" type="number" min="0" oninput="fcalc()"></div></div>
+    <div class="row"><div class="f"><label>Fixed costs per month (€)</label><input id="f-fix" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Sales you expect per month</label><input id="f-sales" type="number" min="0" oninput="fcalc()"></div></div>
+    <div class="f"><label>Money you can put in (€)</label><input id="f-bud" type="number" min="0" oninput="fcalc()"></div></div>
+   <div class="gr3" id="fr"></div>
+   <button class="btn g" id="fs-btn" style="width:auto;padding:9px 16px" onclick="sanity()">Ask AI to sanity-check my assumptions</button><div class="ld" id="fs-ld">Checking...</div>
+   <div class="ai" id="fs-out"><div class="ail">AI sanity check</div><div class="aib" id="fs-tx"></div></div></div>
   <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)"><i class="ti ti-flame"></i> Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. It's optional, a bit of fun, and it never affects your progress.</div>
    <div class="pr"><div class="pe sel" id="pe-investor" onclick="selP('investor')"><i class="ti ti-briefcase" style="font-size:20px"></i><b>Brutal Investor</b>Would I invest?</div><div class="pe" id="pe-competitor" onclick="selP('competitor')"><i class="ti ti-swords" style="font-size:20px"></i><b>Your Competitor</b>How would I beat you?</div><div class="pe" id="pe-friend" onclick="selP('friend')"><i class="ti ti-mood-smile" style="font-size:20px"></i><b>Honest Friend</b>Are you realistic?</div></div>
    <div class="card"><div class="f"><label>Your biggest assumption</label><input id="r-as" placeholder="e.g. Gym owners will pay €49/month"></div><button class="btn o" id="rb" onclick="runRoast()"><i class="ti ti-flame"></i> Roast me</button></div>
@@ -260,7 +279,7 @@ function startApp(){
  $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
  show('app');guestUI();refresh();go('ov')}
 function go(p){PG=p;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));$('pg-'+p).classList.add('on');
- ['home','ov','journey','roast','ach'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();if(innerWidth<=700)$('side').classList.add('hide')}
+ ['home','ov','journey','roast','swot','market','fin','ach'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();if(innerWidth<=700)$('side').classList.add('hide')}
 function side(){$('sidesteps').innerHTML=STEPS.map((z,i)=>{const u=unl(i),dn=sdone(z);
  return `<div class="ni ${PG==='step'&&CI===i?'act':''} ${u?'':'lk'}" ${u?`onclick="openStep(${i})"`:''}><span class="num">${z.n}</span>${z.t}<i class="ti ${dn?'ti-check':u?'':'ti-lock'}" style="margin-left:auto;font-size:15px"></i></div>`}).join('')}
 function pathHTML(){const cid=STEPS[curIdx()].id;
@@ -323,6 +342,41 @@ async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS
  catch(e){$('rt').textContent='Error: '+e.message;$('rc').style.display='block'}
  $('rb').disabled=false;$('rl').classList.remove('on')}
 
+
+// ---- optional tools: SWOT, market overview, financial calculator (none affect progress) ----
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pj=t=>{try{return JSON.parse(t.replace(/^```(?:json)?\s*|\s*```$/g,'').trim())}catch(e){const m=t.match(/\{[\s\S]*\}/);try{return m?JSON.parse(m[0]):null}catch(e2){return null}}};
+const ctx=()=>`You are ${BRAND}, a brutally honest advisor for first-time founders. Founder context: country ${P.c}, budget ${P.b}, target market ${P.m}, commitment ${P.cm}. Idea: ${P.idea}. Return ONLY valid JSON, with no markdown and no text outside the JSON.`;
+const li=(x,a,b)=>typeof x==='string'?'<li>'+esc(x)+'</li>':'<li><b>'+esc(x&&x[a])+'</b>: '+esc(x&&x[b])+'</li>';
+const ul=(arr,a,b)=>'<ul>'+(Array.isArray(arr)?arr:[]).map(x=>li(x,a,b)).join('')+'</ul>';
+async function runTool(btnId,ldId,outId,sys,usr,render){
+ if(GUEST)return;$(btnId).disabled=true;$(ldId).classList.add('on');$(outId).style.display='none';
+ try{const raw=await cc(sys,usr);const d=pj(raw);$(outId).innerHTML=d?render(d):'<div class="card"><div class="aib">'+esc(raw)+'</div></div>'}
+ catch(e){$(outId).innerHTML='<div class="card">Error: '+esc(e.message)+'</div>'}
+ $(outId).style.display='block';$(btnId).disabled=false;$(ldId).classList.remove('on')}
+const GRID='<div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">';
+const swRender=d=>GRID+[['Strengths','strengths','var(--gr)'],['Weaknesses','weaknesses','var(--or)'],['Opportunities','opportunities','var(--cy)'],['Threats','threats','#B42318']].map(q=>`<div class="sq" style="border-top:3px solid ${q[2]}"><h4>${q[0]}</h4>${ul(d[q[1]])}</div>`).join('')+'</div><div class="sq" style="border-top:3px solid var(--cy)"><h4>Do this next</h4>'+ul(d.actions)+'</div>';
+function runSwot(){runTool('sw-btn','sw-ld','sw-out',ctx(),`Strengths the founder mentioned: ${$('sw-s').value.trim()||'none given'}. Worries: ${$('sw-w').value.trim()||'none given'}. Build a SWOT specific to this founder. Max 4 short items per quadrant. No generic filler: every item must tie to the country, budget, idea or what the founder said. Then 3 concrete actions, each tied to a weakness or threat. JSON shape: {"strengths":[],"weaknesses":[],"opportunities":[],"threats":[],"actions":[]}`,swRender)}
+const mkRender=d=>{const s=d.saturation||{};return GRID+'<div class="sq"><h4>Who your customers could be</h4>'+ul(d.segments,'name','why')+'</div><div class="sq"><h4>Competitors and substitutes</h4>'+ul(d.competitors,'who','note')+'</div><div class="sq"><h4>How crowded it looks: '+esc(String(s.level||'unknown').toLowerCase())+'</h4><p>'+esc(s.why)+'</p></div><div class="sq"><h4>Trends to watch</h4>'+ul(d.trends)+'</div></div><div class="sq" style="border-top:3px solid var(--or)"><h4>Verify this yourself</h4>'+ul(d.verify)+'</div>'};
+function runMarket(){runTool('mk-btn','mk-ld','mk-out',ctx(),`${$('mk-x').value.trim()?'Focus: '+$('mk-x').value.trim()+'. ':''}Give a QUALITATIVE market overview. Do NOT give market size, growth rates, prices, percentages or any statistics. Only name a real company if you are very confident it exists and is relevant; otherwise describe the type of competitor. Max 4 items per list. JSON shape: {"segments":[{"name":"","why":""}],"competitors":[{"who":"","note":""}],"saturation":{"level":"low|medium|high","why":""},"trends":[],"verify":["what to check yourself and where to look"]}`,mkRender)}
+function fcalc(){
+ const n=id=>parseFloat($(id).value)||0,p=n('f-price'),v=n('f-var'),x=n('f-fix'),s=n('f-sales'),b=n('f-bud'),el=$('fr');
+ if(!(p>0)){el.innerHTML='<div class="mu" style="grid-column:1/-1">Enter your price per sale to see what your numbers imply.</div>';return}
+ const card=(l,val,sub)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:24px">${val}</div><div class="mu">${sub||''}</div></div>`,eur=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),m=p-v;
+ let o=card('Margin per sale','€'+m.toFixed(2),Math.round(m/p*100)+'% of the price');
+ if(m<=0){o+='<div class="imp" style="grid-column:1/-1"><b>At these numbers you lose money on every sale.</b> Raise the price or cut the cost per sale before anything else.</div>'}
+ else{const be=Math.ceil(x/m);o+=card('Break-even',be+' sales / month','to cover '+eur(x)+' of fixed costs');
+  if(s>0){const pr=s*m-x;o+=card('Monthly result at '+s+' sales',eur(pr),pr<0?'a loss at this volume':'a profit at this volume');
+   if(pr<0&&b>0)o+=card('Runway',(b/-pr).toFixed(1)+' months','before '+eur(b)+' runs out at this rate')}
+  o+='<div class="imp" style="grid-column:1/-1">Break-even needs <b>'+be+' sales a month</b>. Ask yourself honestly whether you can reach that in your first months, and what you have evidence for.</div>'}
+ el.innerHTML=o}
+async function sanity(){
+ if(GUEST)return;const g=id=>parseFloat($(id).value)||0,p=g('f-price'),v=g('f-var'),x=g('f-fix'),s=g('f-sales'),b=g('f-bud');if(!(p>0))return;
+ $('fs-btn').disabled=true;$('fs-ld').classList.add('on');$('fs-out').style.display='none';
+ try{$('fs-tx').textContent=await cc(SYS(),`The founder's own numbers: price €${p} per sale, cost €${v} per sale, fixed costs €${x}/month, expects ${s} sales/month, budget €${b}. Margin per sale is €${(p-v).toFixed(2)}${p>v?', break-even about '+Math.ceil(x/(p-v))+' sales/month':''}. Say honestly whether these assumptions look realistic for this idea in ${P.c}, and name the single weakest assumption. Do not invent market statistics or forecasts. Under 120 words.`)}
+ catch(e){$('fs-tx').textContent='Error: '+e.message}
+ $('fs-out').style.display='block';$('fs-btn').disabled=false;$('fs-ld').classList.remove('on')}
+fcalc();
 document.title=BRAND;
 preview();
 document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=BRAND);
