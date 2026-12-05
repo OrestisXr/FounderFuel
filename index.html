@@ -121,6 +121,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 .mkg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.mkg .c{padding:12px;box-shadow:none;gap:3px;font-size:12px}.mkg b{font-size:18px}
 @media(max-width:700px){.mks{display:none}.mkg{grid-template-columns:1fr}.hero{padding-top:3rem}}
 .sq{padding:16px 18px;border-radius:12px;border:1px solid var(--b1);background:var(--sur);box-shadow:0 1px 2px rgba(11,27,58,.04)}.sq h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.sq ul{padding-left:18px;line-height:1.7}.sq p{line-height:1.6}
+.sec>.hws{max-width:720px;margin:0 auto;text-align:left}.hw{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--b1);border-radius:12px;background:var(--sur);margin-bottom:10px;box-shadow:0 1px 2px rgba(11,27,58,.04),0 6px 18px rgba(11,27,58,.04)}.hw .ico2{margin:0;flex-shrink:0}.hw b{display:block;font-size:15px;margin-bottom:3px}.hw div div{color:var(--mu);line-height:1.6}
 .pgw.gated .pg.on{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
 .gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
@@ -144,7 +145,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 
 <div id="s-app" class="scr on"><div class="app">
  <aside class="side" id="side">
-  <div class="sh"><svg width="38" height="38" viewBox="0 0 56 56"><rect width="56" height="56" rx="13" fill="#1A1A1A"/><polygon points="32,8 18,30 27,30 24,48 38,26 29,26" fill="#D85A30"/></svg><div><b data-brand></b><div>Founder Portal</div></div></div>
+  <div class="sh" style="cursor:pointer" onclick="go('home')" title="Home"><svg width="38" height="38" viewBox="0 0 56 56"><rect width="56" height="56" rx="13" fill="#1A1A1A"/><polygon points="32,8 18,30 27,30 24,48 38,26 29,26" fill="#D85A30"/></svg><div><b data-brand></b><div>Founder Portal</div></div></div>
   <div class="snv">
    <div class="ni act" id="n-home" onclick="go('home')"><i class="ti ti-home"></i>Home</div>
    <div class="ni" id="n-ov" onclick="go('ov')"><i class="ti ti-gauge"></i>Overview</div>
@@ -161,7 +162,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   </div>
   <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div><i class="ti ti-logout" id="lo-out" style="cursor:pointer;color:var(--mu);font-size:18px;display:none" onclick="show('land')"></i><i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="show('ob')"></i></div>
  </aside>
- <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px;margin-left:auto" onclick="show('ob')">Create free account</button></div>
+ <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn g" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px;margin-left:auto" onclick="show('ob')">Create free account</button></div>
  <div class="gate" id="gate"><div class="c"><i class="ti ti-lock" style="font-size:32px;color:var(--cy)"></i><div style="font-size:18px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="show('ob')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="show('ob')">I already have an account</div></div></div>
  <div class="pgw" id="pgw">
   <div id="pg-home" class="pg on">
@@ -169,7 +170,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <div class="hero"><div class="eyebrow">For first-time founders</div><h1>The worst business is the one that <em>never started.</em></h1>
   <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
   <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
-  <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">Start for free →</button><button class="btn g" onclick="sc('l-how')">See how it works</button></div>
+  <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">Start for free →</button><button class="btn g" onclick="sc('l-steps')">See how it works</button></div>
   <div style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · Preview the app without signing up</div></div>
  <div class="mk"><div class="mkf"><div class="mkbar"><i></i><i></i><i></i><span>Example founder · sample data</span></div>
   <div class="mkb"><div class="mks"><div class="on">Overview</div><div>My Journey</div><div style="color:var(--or)">Roast my idea</div><div>01 Idea</div><div>02 Validate</div><div class="lk">03 Business Model</div><div class="lk">04 Setup</div><div>Achievements</div></div>
@@ -178,13 +179,26 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
    <div class="mkg"><div class="c"><div class="ch">Progress</div><b>38%</b><div class="bar"><i style="width:38%"></i></div></div><div class="c"><div class="ch">Next move</div><b style="font-size:13px;line-height:1.3">Talk to 5 potential customers</b></div><div class="c"><div class="ch">XP</div><b>215</b>Level 2</div></div></div></div></div></div>
  <div class="sec alt" id="l-how"><h2>You have the idea. You keep putting it off.</h2><p>It's not laziness. The moment you try to start, a hundred questions hit you at once and none of them have a clear answer.</p>
   <div class="g"><div class="gc"><span class="ico2"><i class="ti ti-file-text"></i></span><b>What legal structure do I need?</b>Every country is different. Most advice online is vague, American, or wrong for you.</div><div class="gc"><span class="ico2"><i class="ti ti-cash"></i></span><b>What will this actually cost?</b>Nobody tells you the real number, and guessing wrong is expensive.</div><div class="gc"><span class="ico2"><i class="ti ti-target"></i></span><b>Who is going to buy this?</b>You have a customer in mind but no idea how to reach them.</div></div></div>
- <div class="sec" id="l-roast"><h2><i class="ti ti-flame" style="color:var(--or)"></i> Think your idea is good? Prove it.</h2><p>Our AI plays devil's advocate so the real world doesn't have to. Pick a roaster. Whichever you pick, it won't spare you: if your idea needs work it will say so, and if it's strong it will say that too, without making it easy.</p>
-  <div class="g"><div class="gc"><span class="ico2"><i class="ti ti-briefcase"></i></span><b>The Brutal Investor</b>Would I put money into this?</div><div class="gc"><span class="ico2"><i class="ti ti-swords"></i></span><b>Your Competitor</b>How would I destroy you?</div><div class="gc"><span class="ico2"><i class="ti ti-mood-smile"></i></span><b>The Honest Friend</b>Are you actually being realistic?</div></div></div>
- <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
+ <div class="sec" id="l-steps"><h2>One clear step at a time.</h2><p>The AI organises the work and tells you what to do next. You do the real work in the real world. Each phase unlocks the next one.</p>
+  <div class="hws">
+   <div class="hw"><span class="ico2"><i class="ti ti-bulb"></i></span><div><b>1 · Idea</b><div>Put it into words you can test: who it is for, what problem it solves, and the one assumption everything depends on.</div></div></div>
+   <div class="hw"><span class="ico2"><i class="ti ti-search"></i></span><div><b>2 · Validate</b><div>Talk to real potential customers. The AI builds your plan and your questions, you go and ask, then record what you learned. After that you shape the business model around the evidence.</div></div></div>
+   <div class="hw"><span class="ico2"><i class="ti ti-tools"></i></span><div><b>3 · Build and set up</b><div>The legal and tax steps for your country, finding the right first customers, and a price you can defend.</div></div></div>
+   <div class="hw"><span class="ico2"><i class="ti ti-rocket"></i></span><div><b>4 · Launch</b><div>Check that you can deliver and get paid, then reach your first customers with a real offer and real outreach.</div></div></div>
+   <div class="hw"><span class="ico2"><i class="ti ti-coin"></i></span><div><b>5 · First customer</b><div>The finish line: someone pays you real money. You can only claim it when it is real.</div></div></div>
+  </div></div>
+ <div class="sec alt" id="l-tools"><h2>Optional tools for a second opinion</h2><p>Use them whenever you want. They never affect your progress.</p>
+  <div class="g">
+   <div class="gc"><span class="ico2"><i class="ti ti-layout-grid"></i></span><b>SWOT analysis</b>Strengths, weaknesses, opportunities and threats, built from your idea, country and budget.</div>
+   <div class="gc"><span class="ico2"><i class="ti ti-chart-bar"></i></span><b>Market overview</b>Who your customers could be and how crowded it looks. No made-up statistics.</div>
+   <div class="gc"><span class="ico2"><i class="ti ti-calculator"></i></span><b>Financial calculator</b>Your own numbers, plain arithmetic: break-even and runway, no forecasts.</div>
+   <div class="gc"><span class="ico2" style="background:var(--od);color:var(--or)"><i class="ti ti-flame"></i></span><b>Roast my idea</b>Our AI plays devil's advocate so the real world doesn't have to. Pick a brutal investor, a competitor or an honest friend. It won't spare you.</div>
+  </div></div>
+ <div class="sec" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
   <div class="g"><div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view</div>
   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup</div>
   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features</div></div></div>
- <div class="sec"><h2>Your idea is waiting.<br>So what are you doing?</h2><p>Stop reading about starting a business. Start one.</p><div class="acts"><button class="btn o" onclick="show('ob')">Start for free →</button></div></div>
+ <div class="sec alt"><h2>Your idea is waiting.<br>So what are you doing?</h2><p>Stop reading about starting a business. Start one.</p><div class="acts"><button class="btn o" onclick="show('ob')">Start for free →</button></div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders</div>
 
   </div>
@@ -279,7 +293,7 @@ function startApp(){
  $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
  show('app');guestUI();refresh();go('ov')}
 function go(p){PG=p;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));$('pg-'+p).classList.add('on');
- ['home','ov','journey','roast','swot','market','fin','ach'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();if(innerWidth<=700)$('side').classList.add('hide')}
+ ['home','ov','journey','roast','swot','market','fin','ach'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();$('tb-home').style.visibility=p==='home'?'hidden':'visible';scrollTo(0,0);if(innerWidth<=700)$('side').classList.add('hide')}
 function side(){$('sidesteps').innerHTML=STEPS.map((z,i)=>{const u=unl(i),dn=sdone(z);
  return `<div class="ni ${PG==='step'&&CI===i?'act':''} ${u?'':'lk'}" ${u?`onclick="openStep(${i})"`:''}><span class="num">${z.n}</span>${z.t}<i class="ti ${dn?'ti-check':u?'':'ti-lock'}" style="margin-left:auto;font-size:15px"></i></div>`}).join('')}
 function pathHTML(){const cid=STEPS[curIdx()].id;
