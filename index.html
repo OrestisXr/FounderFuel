@@ -22,7 +22,7 @@ textarea{resize:vertical;min-height:70px}
 .bo{background:var(--s2);border:.5px solid var(--b2);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:13px;font-weight:500}
 .bo.sel{border-color:var(--cy);background:var(--cd)}
 .btn{width:100%;padding:11px;font-size:14px;font-weight:600;background:var(--cy);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
-.btn:disabled{opacity:.4}.btn.o{background:var(--or);color:#fff}.btn.g{background:transparent;color:var(--tx);border:.5px solid var(--b2)}
+.btn:disabled{opacity:.4}.btn.o{background:var(--or);color:#fff}.btn.gh{background:transparent;color:var(--tx);border:.5px solid var(--b2)}
 .err{color:var(--or);font-size:13px;margin-bottom:8px}
 .h1{font-size:21px;font-weight:600}.sub{font-size:13px;color:var(--mu);margin:2px 0 1rem}.mu{color:var(--mu)}
 .nv{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:.5px solid var(--b1);position:sticky;top:0;background:var(--bg);z-index:5}
@@ -93,11 +93,11 @@ textarea{resize:vertical;min-height:70px}
 .pgw{margin:0 auto}.pgw.wide{max-width:none;padding:0}
 #pg-home{position:relative;isolation:isolate}
 #pg-home:before{content:'';position:absolute;left:0;right:0;top:0;height:620px;z-index:-1;background:radial-gradient(60% 55% at 50% 0%,rgba(11,42,91,.10),transparent 72%),linear-gradient(var(--b1) 1px,transparent 1px) 0 0/52px 52px,linear-gradient(90deg,var(--b1) 1px,transparent 1px) 0 0/52px 52px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
-.hero{max-width:820px;padding:4.5rem 1.25rem 1.5rem}
+.hero{max-width:820px;padding:3rem 1.25rem 1.5rem}
 .hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.05}
 .eyebrow{display:inline-block;padding:5px 13px;border:1px solid var(--b2);border-radius:20px;background:var(--sur);color:var(--mu);font-size:12px;font-weight:500;margin-bottom:20px;box-shadow:0 1px 2px rgba(11,27,58,.05)}
 .tag{letter-spacing:-.02em}
-.sec{max-width:none;padding:4.5rem 1.25rem}
+.sec{max-width:none;padding:2.75rem 1.25rem}
 .sec>h2,.sec>p{max-width:640px;margin-left:auto;margin-right:auto}.sec>.g{max-width:940px;margin:0 auto}
 .sec h2{font-weight:700;letter-spacing:-.03em}
 .c,.card,.gc{box-shadow:0 1px 2px rgba(11,27,58,.04),0 6px 18px rgba(11,27,58,.04)}
@@ -107,7 +107,7 @@ textarea{resize:vertical;min-height:70px}
 .gc.pop{position:relative;box-shadow:0 14px 36px rgba(11,42,91,.16)}
 .pill{position:absolute;top:-10px;right:14px;background:var(--cy);color:#fff;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px}
 .btn{transition:transform .15s,box-shadow .15s,opacity .15s}
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px rgba(11,42,91,.25)}.btn.o:hover:not(:disabled){box-shadow:0 8px 18px rgba(216,90,48,.32)}.btn.g:hover{box-shadow:0 4px 12px rgba(11,27,58,.08)}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px rgba(11,42,91,.25)}.btn.o:hover:not(:disabled){box-shadow:0 8px 18px rgba(216,90,48,.32)}.btn.gh:hover{box-shadow:0 4px 12px rgba(11,27,58,.08)}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 .ni{transition:background .15s,color .15s}
 .mk{max-width:900px;margin:34px auto 0;padding:0 1.25rem}
@@ -122,6 +122,11 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 @media(max-width:700px){.mks{display:none}.mkg{grid-template-columns:1fr}.hero{padding-top:3rem}}
 .sq{padding:16px 18px;border-radius:12px;border:1px solid var(--b1);background:var(--sur);box-shadow:0 1px 2px rgba(11,27,58,.04)}.sq h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.sq ul{padding-left:18px;line-height:1.7}.sq p{line-height:1.6}
 .sec>.hws{max-width:720px;margin:0 auto;text-align:left}.hw{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--b1);border-radius:12px;background:var(--sur);margin-bottom:10px;box-shadow:0 1px 2px rgba(11,27,58,.04),0 6px 18px rgba(11,27,58,.04)}.hw .ico2{margin:0;flex-shrink:0}.hw b{display:block;font-size:15px;margin-bottom:3px}.hw div div{color:var(--mu);line-height:1.6}
+.g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;max-width:980px;margin:0 auto;text-align:left}.g5 .gc{padding:1.1rem}.g5 .gc b{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:22px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border:1px solid var(--b2);border-radius:20px;background:var(--sur);color:var(--tx);cursor:pointer;font:inherit;font-weight:500;transition:transform .15s,box-shadow .15s,border-color .15s}
+.chip:hover{transform:translateY(-1px);border-color:var(--cy);box-shadow:0 6px 16px rgba(11,27,58,.10)}.chip i{color:var(--cy)}.chip.or i{color:var(--or)}
+.gc .btn{margin-top:16px}
 .pgw.gated .pg.on{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
 .gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
@@ -162,7 +167,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   </div>
   <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div><i class="ti ti-logout" id="lo-out" style="cursor:pointer;color:var(--mu);font-size:18px;display:none" onclick="show('land')"></i><i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="show('ob')"></i></div>
  </aside>
- <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn g" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px;margin-left:auto" onclick="show('ob')">Create free account</button></div>
+ <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px;margin-left:auto" onclick="show('ob')">Create free account</button></div>
  <div class="gate" id="gate"><div class="c"><i class="ti ti-lock" style="font-size:32px;color:var(--cy)"></i><div style="font-size:18px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="show('ob')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="show('ob')">I already have an account</div></div></div>
  <div class="pgw" id="pgw">
   <div id="pg-home" class="pg on">
@@ -170,35 +175,23 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <div class="hero"><div class="eyebrow">For first-time founders</div><h1>The worst business is the one that <em>never started.</em></h1>
   <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
   <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
-  <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">Start for free →</button><button class="btn g" onclick="sc('l-steps')">See how it works</button></div>
-  <div style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · Preview the app without signing up</div></div>
- <div class="mk"><div class="mkf"><div class="mkbar"><i></i><i></i><i></i><span>Example founder · sample data</span></div>
-  <div class="mkb"><div class="mks"><div class="on">Overview</div><div>My Journey</div><div style="color:var(--or)">Roast my idea</div><div>01 Idea</div><div>02 Validate</div><div class="lk">03 Business Model</div><div class="lk">04 Setup</div><div>Achievements</div></div>
-  <div class="mkm"><h4>Welcome, Alex</h4><div class="s">Gym membership SaaS · Greece · €1k–€5k</div>
-   <div class="path"><div class="pn d"><div class="pc"><i class="ti ti-check"></i></div><div class="pl">Idea</div></div><div class="pn cur"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn lock"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Setup</div></div><div class="pn lock"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn lock"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
-   <div class="mkg"><div class="c"><div class="ch">Progress</div><b>38%</b><div class="bar"><i style="width:38%"></i></div></div><div class="c"><div class="ch">Next move</div><b style="font-size:13px;line-height:1.3">Talk to 5 potential customers</b></div><div class="c"><div class="ch">XP</div><b>215</b>Level 2</div></div></div></div></div></div>
- <div class="sec alt" id="l-how"><h2>You have the idea. You keep putting it off.</h2><p>It's not laziness. The moment you try to start, a hundred questions hit you at once and none of them have a clear answer.</p>
-  <div class="g"><div class="gc"><span class="ico2"><i class="ti ti-file-text"></i></span><b>What legal structure do I need?</b>Every country is different. Most advice online is vague, American, or wrong for you.</div><div class="gc"><span class="ico2"><i class="ti ti-cash"></i></span><b>What will this actually cost?</b>Nobody tells you the real number, and guessing wrong is expensive.</div><div class="gc"><span class="ico2"><i class="ti ti-target"></i></span><b>Who is going to buy this?</b>You have a customer in mind but no idea how to reach them.</div></div></div>
- <div class="sec" id="l-steps"><h2>One clear step at a time.</h2><p>The AI organises the work and tells you what to do next. You do the real work in the real world. Each phase unlocks the next one.</p>
-  <div class="hws">
-   <div class="hw"><span class="ico2"><i class="ti ti-bulb"></i></span><div><b>1 · Idea</b><div>Put it into words you can test: who it is for, what problem it solves, and the one assumption everything depends on.</div></div></div>
-   <div class="hw"><span class="ico2"><i class="ti ti-search"></i></span><div><b>2 · Validate</b><div>Talk to real potential customers. The AI builds your plan and your questions, you go and ask, then record what you learned. After that you shape the business model around the evidence.</div></div></div>
-   <div class="hw"><span class="ico2"><i class="ti ti-tools"></i></span><div><b>3 · Build and set up</b><div>The legal and tax steps for your country, finding the right first customers, and a price you can defend.</div></div></div>
-   <div class="hw"><span class="ico2"><i class="ti ti-rocket"></i></span><div><b>4 · Launch</b><div>Check that you can deliver and get paid, then reach your first customers with a real offer and real outreach.</div></div></div>
-   <div class="hw"><span class="ico2"><i class="ti ti-coin"></i></span><div><b>5 · First customer</b><div>The finish line: someone pays you real money. You can only claim it when it is real.</div></div></div>
-  </div></div>
- <div class="sec alt" id="l-tools"><h2>Optional tools for a second opinion</h2><p>Use them whenever you want. They never affect your progress.</p>
+  <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">Start for free →</button><button class="btn gh" onclick="go('ov')">Preview the app</button></div>
+  <div style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · <a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a></div></div>
+ <div class="sec" id="l-steps"><h2>From idea to first customer, in five steps</h2><p>The AI organises the work. You do the real work in the real world.</p>
+  <div class="g5">
+   <div class="gc"><span class="ico2"><i class="ti ti-bulb"></i></span><b>1 · Idea</b>Put it into words you can test.</div>
+   <div class="gc"><span class="ico2"><i class="ti ti-search"></i></span><b>2 · Validate</b>Talk to real customers and record what you learn.</div>
+   <div class="gc"><span class="ico2"><i class="ti ti-tools"></i></span><b>3 · Build and set up</b>Legal steps, first customers, a price you can defend.</div>
+   <div class="gc"><span class="ico2"><i class="ti ti-rocket"></i></span><b>4 · Launch</b>Check you can deliver and get paid, then reach your first buyers.</div>
+   <div class="gc"><span class="ico2"><i class="ti ti-coin"></i></span><b>5 · First customer</b>Someone pays you real money. Claimed only when it is real.</div>
+  </div>
+  <div class="chips"><span class="mu">Optional tools:</span><button class="chip" onclick="go('swot')"><i class="ti ti-layout-grid"></i>SWOT analysis</button><button class="chip" onclick="go('market')"><i class="ti ti-chart-bar"></i>Market overview</button><button class="chip" onclick="go('fin')"><i class="ti ti-calculator"></i>Financial calculator</button><button class="chip or" onclick="go('roast')"><i class="ti ti-flame"></i>Roast my idea</button></div></div>
+ <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
   <div class="g">
-   <div class="gc"><span class="ico2"><i class="ti ti-layout-grid"></i></span><b>SWOT analysis</b>Strengths, weaknesses, opportunities and threats, built from your idea, country and budget.</div>
-   <div class="gc"><span class="ico2"><i class="ti ti-chart-bar"></i></span><b>Market overview</b>Who your customers could be and how crowded it looks. No made-up statistics.</div>
-   <div class="gc"><span class="ico2"><i class="ti ti-calculator"></i></span><b>Financial calculator</b>Your own numbers, plain arithmetic: break-even and runway, no forecasts.</div>
-   <div class="gc"><span class="ico2" style="background:var(--od);color:var(--or)"><i class="ti ti-flame"></i></span><b>Roast my idea</b>Our AI plays devil's advocate so the real world doesn't have to. Pick a brutal investor, a competitor or an honest friend. It won't spare you.</div>
+   <div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view<button class="btn gh" onclick="show('ob')">Start free</button></div>
+   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" onclick="show('ob')">Choose Founder</button></div>
+   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features<button class="btn gh" onclick="show('ob')">Choose Yearly</button></div>
   </div></div>
- <div class="sec" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
-  <div class="g"><div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view</div>
-  <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup</div>
-  <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features</div></div></div>
- <div class="sec alt"><h2>Your idea is waiting.<br>So what are you doing?</h2><p>Stop reading about starting a business. Start one.</p><div class="acts"><button class="btn o" onclick="show('ob')">Start for free →</button></div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders</div>
 
   </div>
@@ -235,7 +228,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
     <div class="row"><div class="f"><label>Fixed costs per month (€)</label><input id="f-fix" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Sales you expect per month</label><input id="f-sales" type="number" min="0" oninput="fcalc()"></div></div>
     <div class="f"><label>Money you can put in (€)</label><input id="f-bud" type="number" min="0" oninput="fcalc()"></div></div>
    <div class="gr3" id="fr"></div>
-   <button class="btn g" id="fs-btn" style="width:auto;padding:9px 16px" onclick="sanity()">Ask AI to sanity-check my assumptions</button><div class="ld" id="fs-ld">Checking...</div>
+   <button class="btn gh" id="fs-btn" style="width:auto;padding:9px 16px" onclick="sanity()">Ask AI to sanity-check my assumptions</button><div class="ld" id="fs-ld">Checking...</div>
    <div class="ai" id="fs-out"><div class="ail">AI sanity check</div><div class="aib" id="fs-tx"></div></div></div>
   <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)"><i class="ti ti-flame"></i> Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. It's optional, a bit of fun, and it never affects your progress.</div>
    <div class="pr"><div class="pe sel" id="pe-investor" onclick="selP('investor')"><i class="ti ti-briefcase" style="font-size:20px"></i><b>Brutal Investor</b>Would I invest?</div><div class="pe" id="pe-competitor" onclick="selP('competitor')"><i class="ti ti-swords" style="font-size:20px"></i><b>Your Competitor</b>How would I beat you?</div><div class="pe" id="pe-friend" onclick="selP('friend')"><i class="ti ti-mood-smile" style="font-size:20px"></i><b>Honest Friend</b>Are you realistic?</div></div>
@@ -351,7 +344,7 @@ async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS
  $('rb').disabled=true;$('rl').classList.add('on');$('rc').style.display='none';
  try{const r=await cc(p[1]+` Founder is in ${P.c} with budget ${P.b}.`,`Idea: ${P.idea}\nBiggest assumption: ${as||'not given'}`);
   $('rf').textContent=p[0]+' SAYS...';$('rt').textContent=r;LASTAS=as;
-  $('ri').innerHTML=as?'Just for fun, but useful. <button class="btn g" style="width:auto;padding:6px 12px;margin-left:8px" onclick="addAssumption()">Add this assumption to my Validate step</button>':'Just for fun. A roast never changes your progress.';
+  $('ri').innerHTML=as?'Just for fun, but useful. <button class="btn gh" style="width:auto;padding:6px 12px;margin-left:8px" onclick="addAssumption()">Add this assumption to my Validate step</button>':'Just for fun. A roast never changes your progress.';
   $('rc').style.display='block'}
  catch(e){$('rt').textContent='Error: '+e.message;$('rc').style.display='block'}
  $('rb').disabled=false;$('rl').classList.remove('on')}
