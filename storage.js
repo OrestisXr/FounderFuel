@@ -3,7 +3,7 @@
 //   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 //   <script src="storage.js"></script>
 
-const SUPABASE_URL = 'https://vootapinuhxkagmjmyzi.supabase.co';
+const SUPABASE_URL = 'https://vootapinuhxkagmjmyzi.supabase.co.';
 const SUPABASE_ANON_KEY = 'sb_publishable_ZHMzKKE5J_fj0shd05UWjw_YbAoS9Dl'; // public by design; Row Level Security protects the data
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
