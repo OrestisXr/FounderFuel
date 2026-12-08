@@ -410,7 +410,26 @@ function fcalc(){
   if(s>0){const pr=s*m-x;o+=card('Monthly result at '+s+' sales',eur(pr),pr<0?'a loss at this volume':'a profit at this volume');
    if(pr<0&&b>0)o+=card('Runway',(b/-pr).toFixed(1)+' months','before '+eur(b)+' runs out at this rate')}
   o+='<div class="imp" style="grid-column:1/-1">Break-even needs <b>'+be+' sales a month</b>. Ask yourself honestly whether you can reach that in your first months, and what you have evidence for.</div>'}
- el.innerHTML=o}
+ el.innerHTML=o+fcharts(p,v,x,s,b,m,eur)}
+function lineChart(title,series,xmax,xl,marks,fmtY){
+ const W=560,H=230,L=52,R=14,T=14,B=34;let ys=series.flatMap(s=>s.pts.map(q=>q[1]));let lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(hi===lo)hi=lo+1;
+ const X=a=>L+a/xmax*(W-L-R),Y=a=>T+(hi-a)/(hi-lo)*(H-T-B);
+ let g='';for(let i=0;i<=4;i++){const val=lo+(hi-lo)*i/4,y=Y(val);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--bd,#e3e8ef)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mu)">${fmtY(val)}</text>`}
+ for(let i=0;i<=4;i++){const a=xmax*i/4;g+=`<text x="${X(a)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mu)">${Math.round(a)}</text>`}
+ g+=`<text x="${(L+W-R)/2}" y="${H-1}" text-anchor="middle" font-size="11" fill="var(--mu)">${xl}</text>`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mu)" stroke-width="1.2"/>`;
+ let lg='';series.forEach((s,i)=>{g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`;lg+=`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px"><i style="width:12px;height:3px;background:${s.c};display:inline-block;border-radius:2px"></i>${s.n}</span>`});
+ (marks||[]).forEach((m,mi)=>{g+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${H-B}" stroke="${m.c}" stroke-dasharray="4 3"/>`;if(m.y!=null)g+=`<circle cx="${X(m.x)}" cy="${Y(m.y)}" r="4.5" fill="${m.c}"/>`;g+=`<text x="${Math.min(X(m.x)+6,W-R-4)}" y="${T+10+mi*14}" font-size="11" font-weight="600" fill="${m.c}" ${X(m.x)>W-130?'text-anchor="end" dx="-12"':''}>${m.l}</text>`});
+ return `<div class="c" style="grid-column:1/-1"><div class="ch">${title}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${title}">${g}</svg><div class="mu" style="font-size:12px;margin-top:6px">${lg}</div></div>`}
+function fcharts(p,v,x,s,b,m,eur){
+ const k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(Math.abs(z)>=10000?0:1)+'k':Math.round(Math.abs(z)));
+ const be=m>0?Math.ceil(x/m):0;let N=Math.max(10,Math.ceil(Math.max(be*1.6,s*1.4)));
+ const pts=f=>[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(i=>[N*i/20,f(N*i/20)]);
+ const marks=[];if(m>0)marks.push({x:be,y:p*be,c:'#1B7F4B',l:'Break-even: '+be});if(s>0)marks.push({x:Math.min(s,N),c:'#0B2A5B',l:'You expect: '+s});
+ let o=lineChart('Revenue vs total costs by sales per month',[{n:'Revenue',c:'#1B7F4B',pts:pts(n=>p*n)},{n:'Total costs',c:'#D85A30',pts:pts(n=>x+v*n)}],N,'Sales per month',marks,k);
+ if(s>0&&b>0){const mo=s*m-x,cp=[...Array(13).keys()].map(t=>[t,b+mo*t]);const out=mo<0?b/-mo:null;
+  o+=lineChart('Your money over the next 12 months at '+s+' sales/month',[{n:'Cash left',c:mo<0?'#D85A30':'#0B2A5B',pts:cp}],12,'Months from now',out&&out<=12?[{x:out,y:0,c:'#D85A30',l:'Runs out: month '+out.toFixed(1)}]:[],k)}
+ return o+'<div class="mu" style="grid-column:1/-1;font-size:12px">Charts use only the numbers you typed in. They are arithmetic, not a forecast.</div>'}
 async function sanity(){
  if(GUEST)return;const g=id=>parseFloat($(id).value)||0,p=g('f-price'),v=g('f-var'),x=g('f-fix'),s=g('f-sales'),b=g('f-bud');if(!(p>0))return;
  $('fs-btn').disabled=true;$('fs-ld').classList.add('on');$('fs-out').style.display='none';
