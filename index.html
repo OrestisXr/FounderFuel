@@ -163,7 +163,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
    <div class="ni rn" id="n-roast" onclick="go('roast')"><i class="ti ti-flame"></i>Roast my idea</div>
    <div class="nl">Account &amp; support</div>
    <div class="ni" id="n-ach" onclick="go('ach')"><i class="ti ti-trophy"></i>Achievements</div>
-   <div class="ni" onclick="show('ob')"><i class="ti ti-user-edit"></i>Edit profile</div>
+   <div class="ni" id="n-profile" onclick="editProfile()"><i class="ti ti-user-edit"></i>Edit profile</div>
   </div>
   <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div><i class="ti ti-logout" id="lo-out" style="cursor:pointer;color:var(--mu);font-size:18px;display:none" onclick="show('land')"></i><i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="show('ob')"></i></div>
  </aside>
@@ -175,12 +175,12 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <div class="hero"><div class="eyebrow">For first-time founders</div><h1>The worst business is the one that <em>never started.</em></h1>
   <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
   <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
-  <div class="acts" style="margin-top:1.4rem"><button class="btn" onclick="show('ob')">Start for free →</button><button class="btn gh" onclick="go('ov')">Preview the app</button></div>
-  <div style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · <a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a></div></div>
+  <div class="acts" style="margin-top:1.4rem"><button class="btn" id="h-c1" onclick="show('ob')">Start for free →</button><button class="btn gh" id="h-c2" onclick="go('ov')">Preview the app</button></div>
+  <div id="h-note" style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · <a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a></div></div>
  <div class="sec" id="l-steps"><h2>From idea to first customer, in five steps</h2><p>The AI organises the work. You do the real work in the real world.</p>
   <div class="g5">
    <div class="gc"><span class="ico2"><i class="ti ti-bulb"></i></span><b>1 · Idea</b>Put it into words you can test.</div>
-   <div class="gc"><span class="ico2"><i class="ti ti-search"></i></span><b>2 · Validate</b>Talk to real customers and record what you learn.</div>
+   <div class="gc"><span class="ico2"><i class="ti ti-search"></i></span><b>2 · Validate</b>Talk to real people about the problem and record what you learn.</div>
    <div class="gc"><span class="ico2"><i class="ti ti-tools"></i></span><b>3 · Build and set up</b>Legal steps, first customers, a price you can defend.</div>
    <div class="gc"><span class="ico2"><i class="ti ti-rocket"></i></span><b>4 · Launch</b>Check you can deliver and get paid, then reach your first buyers.</div>
    <div class="gc"><span class="ico2"><i class="ti ti-coin"></i></span><b>5 · First customer</b>Someone pays you real money. Claimed only when it is real.</div>
@@ -188,9 +188,9 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   <div class="chips"><span class="mu">Optional tools:</span><button class="chip" onclick="go('swot')"><i class="ti ti-layout-grid"></i>SWOT analysis</button><button class="chip" onclick="go('market')"><i class="ti ti-chart-bar"></i>Market overview</button><button class="chip" onclick="go('fin')"><i class="ti ti-calculator"></i>Financial calculator</button><button class="chip or" onclick="go('roast')"><i class="ti ti-flame"></i>Roast my idea</button></div></div>
  <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
   <div class="g">
-   <div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view<button class="btn gh" onclick="show('ob')">Start free</button></div>
-   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" onclick="show('ob')">Choose Founder</button></div>
-   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features<button class="btn gh" onclick="show('ob')">Choose Yearly</button></div>
+   <div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view<button class="btn gh" id="pr-free" onclick="choose('free')">Start free</button></div>
+   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" onclick="choose('founder')">Choose Founder</button></div>
+   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features<button class="btn gh" onclick="choose('yearly')">Choose Yearly</button></div>
   </div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders</div>
 
@@ -204,7 +204,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
     <div class="c"><div class="ch"><i class="ti ti-bolt"></i>XP &amp; level</div><div class="big" id="xpv">0 XP</div><div id="lvl" style="font-weight:600"></div><div class="bar"><i id="xbar" style="width:0"></i></div><div class="mu" id="xps"></div></div>
    </div>
    <div class="gr3">
-    <div class="c"><div class="ch"><i class="ti ti-bulb"></i>Your idea</div><div id="idea" style="line-height:1.6"></div><div class="mu" id="imeta" style="font-size:13px"></div><div class="lk2" onclick="show('ob')">Edit profile →</div></div>
+    <div class="c"><div class="ch"><i class="ti ti-bulb"></i>Your idea</div><div id="idea" style="line-height:1.6"></div><div class="mu" id="imeta" style="font-size:13px"></div><div class="lk2" onclick="editProfile()">Edit profile →</div></div>
     <div class="c"><div class="ch"><i class="ti ti-trophy"></i>Latest achievement</div><div style="font-size:18px;font-weight:600" id="la"></div><div class="mu" id="lad"></div><div class="lk2" onclick="go('ach')">All achievements →</div></div>
     <div class="c" id="fc"><div class="ch"><i class="ti ti-coin"></i>First customer</div>
      <div id="fc-form"><div class="mu" style="font-size:12px;line-height:1.5;margin-bottom:8px">Only for real money from a real customer, not a friend doing you a favour.</div><div class="f"><input id="fc-w" placeholder="Who paid?"></div><div class="f"><input id="fc-a" type="number" min="1" placeholder="Amount (€)"></div><div class="err" id="fc-e"></div><button class="btn o" onclick="claimFC()">I got my first paying customer</button></div>
@@ -213,9 +213,16 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   <div id="pg-journey" class="pg"><div class="pt">My Journey</div><div class="ps2" id="jidea"></div><div class="c" style="margin-bottom:8px"><div id="path-j"></div></div><div id="jl"></div></div>
   <div id="pg-ach" class="pg"><div class="pt">Achievements</div><div class="ps2">Track your progress and unlock rewards as you build</div>
    <div class="stats"><div class="c"><div class="big" id="a1">0</div><div class="mu">Unlocked</div></div><div class="c"><div class="big" style="color:var(--tx)" id="a2">5</div><div class="mu">Total</div></div></div><div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="agrid"></div></div>
-  <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div>
+  <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
    <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
    <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div></div></div>
+  <div id="pg-profile" class="pg"><div class="pt">Edit profile</div><div class="ps2">Changes apply to your whole journey and to the AI right away.</div>
+   <div class="card" style="max-width:640px"><div class="row f"><div><label>First name</label><input id="p-name"></div><div><label>Country</label><select id="p-country"></select></div></div>
+    <div class="row f"><div><label>Commitment</label><select id="p-commit"></select></div><div><label>Target market</label><select id="p-market"></select></div></div>
+    <div class="f"><label>Investment budget</label><select id="p-budget"><option>€0–€1k</option><option>€1k–€5k</option><option>€5k–€20k</option><option>€20k–€100k</option><option>€100k+</option></select></div>
+    <div class="f"><label>Your idea</label><textarea id="p-idea" style="min-height:110px"></textarea></div>
+    <div class="err" id="p-err"></div>
+    <div style="display:flex;gap:10px"><button class="btn" style="width:auto;padding:10px 22px" onclick="saveProfile()">Save</button><button class="btn gh" style="width:auto;padding:10px 22px" onclick="leaveProfile()">Cancel</button></div></div></div>
   <div id="pg-swot" class="pg"><div class="pt">SWOT analysis</div><div class="ps2">Strengths, weaknesses, opportunities and threats, built from your idea, country and budget. Optional, and it never affects your progress.</div>
    <div class="card"><div class="row"><div class="f"><label>What do you already have going for you?</label><textarea id="sw-s" placeholder="Skills, contacts, savings, experience..."></textarea></div><div class="f"><label>What worries you most?</label><textarea id="sw-w" placeholder="Money, time, competition, doubts..."></textarea></div></div><button class="btn" id="sw-btn" onclick="runSwot()">Build my SWOT</button></div>
    <div class="ld" id="sw-ld">Building your SWOT...</div><div id="sw-out" style="display:none"></div></div>
@@ -247,7 +254,7 @@ function sc(id){$(id).scrollIntoView({behavior:'smooth'})}
 const T=(id,t,d,x)=>({id,t,d,x:x||10});
 const STEPS=[
 {id:'idea',n:'01',t:'Idea',s:'Define it clearly',d:'Get the idea out of your head and into words you can test.',k:[T('st_i1','Describe your idea in one sentence','What you sell, to whom, and why they would care.'),T('st_i2','Name who it is for','Be specific: not "everyone".'),T('st_i3','Name the problem it solves','What are they struggling with today?'),T('st_i4','Write down your biggest assumption','The one thing that must be true for this to work.')]},
-{id:'validate',n:'02',t:'Validate',s:"Prove there's demand",d:'Talk to real people. AI organises the process, you do the real work.',k:[T('st_v1','Pick the 3 assumptions to test','Rank them by risk.'),T('st_v2','Talk to 5 potential customers','Real conversations, not friends, not surveys.',25),T('st_v3','Record what you learned','Did they confirm the problem? Would they pay? What surprised you?'),T('st_v4','Decide: continue, adjust or pivot','Based on evidence, not gut feeling.')]},
+{id:'validate',n:'02',t:'Validate',s:"Prove there's demand",d:'Talk to real people. AI organises the process, you do the real work.',k:[T('st_v1','Pick the 3 assumptions to test','Rank them by risk.'),T('st_v2','Talk to 5 people about your idea','Early conversations, not a pitch. Ask how they deal with the problem today and what frustrates them.',25),T('st_v3','Record what you learned','Did they confirm the problem? Would they pay? What surprised you?'),T('st_v4','Decide: continue, adjust or pivot','Based on evidence, not gut feeling.')]},
 {id:'bizmodel',n:'03',t:'Business Model',s:'Make the numbers work',d:'Define what you sell, to whom, and how you make money.',k:[T('st_b1','Define what you sell','What exactly does the customer get?'),T('st_b2','Define your customer segment','Be specific.'),T('st_b3','Sketch your revenue model','One-time, recurring, commission?'),T('st_b4','Estimate unit economics','Cost to deliver vs. what you can charge.')]},
 {id:'setup',n:'04',t:'Setup',s:'Get ready to operate',d:'Legal, tax and practical steps for your country.',k:[T('st_s1','Choose your legal structure','Based on your country and expected revenue.'),T('st_s2','Register your business','Complete registration in your country.'),T('st_s3','Sort your tax obligations','VAT, income tax, deadlines.'),T('st_s4','Open a business bank account','Separate business and personal money.')]},
 {id:'customers',n:'05',t:'Customers',s:'Find the right people',d:'Decide who to approach and where they are.',k:[T('st_c1','Define your ideal customer (ICP)','Who is the most likely first buyer?'),T('st_c2','Find where they spend time','Communities, platforms, events.'),T('st_c3','Build a list of 20 potential customers','Real names or accounts you can reach.',25),T('st_c4','Choose your main channel','Based on your budget and model.')]},
@@ -271,11 +278,27 @@ function guestUI(){
  $('gbanner').style.display=GUEST?'flex':'none';
  $('lo-out').style.display=GUEST?'none':'';$('lo-in').style.display=GUEST?'':'none';
  $('pl').textContent=GUEST?'Preview':'Free';$('tb-cta').style.display=GUEST?'':'none';
+ $('h-c1').textContent=GUEST?'Start for free →':'Go to my journey →';$('h-c1').onclick=()=>GUEST?show('ob'):go('journey');
+ $('h-c2').textContent=GUEST?'Preview the app':'Open overview';
+ $('h-note').innerHTML=(GUEST?'No credit card required':'Welcome back, '+esc(P.n))+' · <a onclick="sc(\'l-price\')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a>';
+ $('pr-free').textContent=GUEST?'Start free':'Your current plan';$('pr-free').disabled=!GUEST;
  if(GUEST){$('av').textContent='?';$('nm').textContent='Guest';$('hi').textContent='Welcome to '+BRAND;
   $('idea').textContent='Create an account to add your idea and get a plan built around it.';$('imeta').textContent='';
   $('jidea').textContent='A preview of your journey from idea to first customer.'}
  gate()}
 function preview(){GUEST=true;PG='home';show('app');guestUI();refresh();go('home')}
+let PREV='ov',PROFILE_OPEN=false;
+function applyProfile(){const n=P.n,idea=P.idea;$('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
+ $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;$('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m}
+function fillProfile(){$('p-country').innerHTML=$('o-country').innerHTML;$('p-commit').innerHTML=$('o-commit').innerHTML;$('p-market').innerHTML=$('o-market').innerHTML;
+ $('p-name').value=P.n||'';$('p-country').value=P.c||'';$('p-commit').value=P.cm||'full-time';$('p-market').value=P.m||'local';$('p-budget').value=P.b||'€1k–€5k';$('p-idea').value=P.idea||'';$('p-err').textContent=''}
+function editProfile(){if(GUEST||!P.n){show('ob');return}if(PG!=='profile')PREV=PG;fillProfile();go('profile');history.pushState({p:'profile'},'');PROFILE_OPEN=true}
+function closeProfile(){PROFILE_OPEN=false;go(PREV||'ov')}
+function leaveProfile(){const had=PROFILE_OPEN;closeProfile();if(had&&history.state&&history.state.p==='profile')history.back()}
+function saveProfile(){const g=id=>$(id).value.trim(),n=g('p-name'),c=g('p-country'),idea=g('p-idea');
+ if(!n||!c||!idea){$('p-err').textContent='Name, country and idea are required.';return}
+ P={n,c,idea,cm:g('p-commit'),m:g('p-market'),b:g('p-budget')};BV=P.b;applyProfile();guestUI();refresh();toast('Profile updated');leaveProfile()}
+window.addEventListener('popstate',()=>{if(PROFILE_OPEN)closeProfile()});
 function startApp(){
  const g=id=>$(id).value.trim(),n=g('o-name'),c=g('o-country'),idea=g('o-idea');
  const miss=!n?'your name':!c?'your country':!idea?'your idea':!BV?'an investment budget':'';
@@ -285,8 +308,8 @@ function startApp(){
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;
  $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
  show('app');guestUI();refresh();go('ov')}
-function go(p){PG=p;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));$('pg-'+p).classList.add('on');
- ['home','ov','journey','roast','swot','market','fin','ach'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();$('tb-home').style.visibility=p==='home'?'hidden':'visible';scrollTo(0,0);if(innerWidth<=700)$('side').classList.add('hide')}
+function go(p){PG=p;if(p!=='profile')PROFILE_OPEN=false;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));$('pg-'+p).classList.add('on');
+ ['home','ov','journey','roast','swot','market','fin','ach','profile'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();$('tb-home').style.visibility=p==='home'?'hidden':'visible';scrollTo(0,0);if(innerWidth<=700)$('side').classList.add('hide')}
 function side(){$('sidesteps').innerHTML=STEPS.map((z,i)=>{const u=unl(i),dn=sdone(z);
  return `<div class="ni ${PG==='step'&&CI===i?'act':''} ${u?'':'lk'}" ${u?`onclick="openStep(${i})"`:''}><span class="num">${z.n}</span>${z.t}<i class="ti ${dn?'ti-check':u?'':'ti-lock'}" style="margin-left:auto;font-size:15px"></i></div>`}).join('')}
 function pathHTML(){const cid=STEPS[curIdx()].id;
@@ -318,7 +341,12 @@ function claimFC(){if(GUEST){$('fc-e').textContent='Create a free account to cla
  if(!w||!(a>0)){$('fc-e').textContent='Add who paid and how much. Real payments only.';return}
  $('fc-e').textContent='';FC={w,a};refresh()}
 function openStep(i){CI=i;const s=STEPS[i];$('sn').textContent='Step '+s.n;$('stt').textContent=s.t;$('sd').textContent=s.d;$('aio').style.display='none';renderTasks();go('step')}
-function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck">${DONE.has(t.id)?'✓':''}</div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('')}
+function nextBar(){const el=$('nextbar'),s=STEPS[CI];
+ if(GUEST||!sdone(s)){el.style.display='none';return}
+ const nx=STEPS[CI+1];el.style.display='block';
+ el.innerHTML='<div class="c" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;border-color:var(--gr);background:var(--gd)"><div style="flex:1;min-width:200px"><b>Step complete.</b><div class="mu">'+(nx?'Ready for the next one?':'You finished every step. Claim your first customer on the Overview when it happens.')+'</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="'+(nx?'openStep('+(CI+1)+')':"go('ov')")+'">'+(nx?'Next step: '+nx.t+' →':'Back to overview')+'</button></div>'}
+function choose(plan){if(GUEST){show('ob');return}if(plan==='free'){go('journey');return}toast('Paid plans are not available yet. You are on the free plan for now.')}
+function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck">${DONE.has(t.id)?'✓':''}</div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('');nextBar()}
 function tog(id){if(GUEST)return;const t=STEPS[CI].k.find(z=>z.id===id);
  if(DONE.has(id))DONE.delete(id);else{DONE.add(id);if(t.x>=25)toast('+'+t.x+' XP · real-world action')}
  renderTasks();refresh()}
@@ -327,7 +355,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTi
 // The browser never sees the API key: it talks to our own /api/chat function.
 async function cc(sys,usr){
  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:sys,user:usr})});
- const d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');return d.text}
+ const d=await r.json();if(!r.ok){throw new Error(d.error==='Server is not configured'?'The AI is not connected yet: the API key is missing on the server.':(d.error||'Request failed'))}return d.text}
 const SYS=()=>`You are ${BRAND}, a brutally honest business advisor for first-time founders. Founder: ${P.n}, country: ${P.c}, budget: ${P.b}, market: ${P.m}, commitment: ${P.cm}. Idea: ${P.idea}. Be specific to ${P.c}'s economy, culture and legal system. Respect the budget. No bullet points, no markdown, short paragraphs, under 300 words. End with one specific action for this week.`;
 const G={idea:'Help me sharpen this idea: restate it in one sentence, name the specific target customer and the problem, and point out the biggest assumption.',validate:'Create a validation plan: who to talk to, where to find them, and 3 specific interview questions that do not pitch the solution.',bizmodel:'Suggest the best revenue model, what to charge, and rough unit economics.',setup:'Give the legal structure, registration steps, taxes and first-30-days checklist for my country. Flag what needs a professional.',customers:'Define the ideal first customer, 5 specific places to find them, and the best channel for my budget.',pricing:'Recommend a specific price range with rough margins and the biggest pricing mistake in this market.',launch_a:'What is the minimum setup I need to take a first payment and deliver? Be specific to my business type.',launch_b:'Give a day-by-day 7-day launch plan with real outreach and a draft first message.'};
 async function runAI(){if(GUEST)return;$('aib').disabled=true;$('ail').classList.add('on');$('aio').style.display='none';
