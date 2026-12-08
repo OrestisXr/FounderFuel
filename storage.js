@@ -43,6 +43,8 @@ function snapshot() {
     vx: vx ? vx.t : null,
     trial: TRIAL,
     my: MY,
+    del: DEL,
+    conv: CONV,
   };
 }
 
@@ -53,6 +55,8 @@ function hydrate(s) {
   (s.done || []).forEach((id) => DONE.add(id));
   FC = s.fc || null;
   MY = s.my || {};
+  DEL = s.del || {};
+  CONV = s.conv || [];
   TRIAL = s.trial || new Date().toISOString(); // accounts from before trials get their 2 weeks from now
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
   if (s.vx) {
@@ -183,7 +187,7 @@ async function afterAuth() {
 
 async function doLogout() {
   if (sb) await sb.auth.signOut();
-  SESSION = null; P = {}; FC = null; TRIAL = null; MY = {}; DONE.clear(); SEEN = new Set(); BV = '';
+  SESSION = null; P = {}; FC = null; TRIAL = null; MY = {}; DEL = {}; CONV = []; DONE.clear(); SEEN = new Set(); BV = '';
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
   ['o-name', 'o-idea'].forEach((id) => { $(id).value = ''; });
   $('o-country').value = '';
