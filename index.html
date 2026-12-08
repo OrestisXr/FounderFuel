@@ -36,7 +36,6 @@ textarea{resize:vertical;min-height:70px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;text-align:left}
 .gc{background:var(--sur);border:.5px solid var(--b1);border-radius:12px;padding:1rem;font-size:13px;color:var(--mu);line-height:1.6}.gc b{display:block;color:var(--tx);margin-bottom:4px;font-size:14px}
 .gc.pop{border-color:var(--cy)}.gc b i{color:var(--cy);margin-right:6px;font-size:16px;vertical-align:-2px}.pp{font-size:30px;font-weight:700;color:var(--tx);margin:4px 0}.pp small{font-size:13px;font-weight:400;color:var(--mu)}
-.trial-tag{display:inline-block;background:var(--gd);color:var(--gr);font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;margin:4px 0 8px}
 .alt{background:var(--sur);border-top:.5px solid var(--b1);border-bottom:.5px solid var(--b1)}
 .ft{padding:1.5rem;text-align:center;color:var(--mu);font-size:12px;border-top:.5px solid var(--b1)}
 .ob{max-width:480px;margin:0 auto;padding:1.5rem 1rem}.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -52,7 +51,7 @@ textarea{resize:vertical;min-height:70px}
 .su{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:.5px solid var(--b1)}
 .av{width:34px;height:34px;border-radius:50%;background:var(--cd);color:var(--cy);display:flex;align-items:center;justify-content:center;font-weight:700}
 .plan{display:inline-flex;gap:4px;align-items:center;font-size:11px;background:var(--s2);padding:2px 8px;border-radius:10px;color:var(--mu)}
-.main{flex:1;min-width:0;position:relative}.tb{height:48px;border-bottom:.5px solid var(--b1);display:flex;align-items:center;padding:0 16px;gap:8px}
+.main{flex:1;min-width:0;position:relative}.tb{height:48px;border-bottom:.5px solid var(--b1);display:flex;align-items:center;padding:0 16px}
 .pgw{padding:24px 28px;max-width:1100px}.pg{display:none}.pg.on{display:block}
 .pt{font-size:28px;font-weight:700;letter-spacing:-.5px}.ps2{color:var(--mu);margin:4px 0 20px}
 .gr3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:16px}
@@ -88,12 +87,7 @@ textarea{resize:vertical;min-height:70px}
 .pe{background:var(--s2);border:.5px solid var(--b2);border-radius:10px;padding:.8rem;text-align:center;cursor:pointer;font-size:12px}.pe.sel{border-color:var(--or);background:var(--od)}.pe b{display:block;margin:2px 0}
 .rc{border:1px solid var(--or);border-radius:12px;padding:1.1rem;margin-top:1rem;background:var(--sur);display:none}
 .imp{background:var(--od);border:.5px solid var(--or);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12px;color:var(--mu);line-height:1.6}
-.toast{position:fixed;bottom:1rem;right:1rem;background:var(--gr);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;opacity:0;transform:translateY(60px);transition:all .3s;z-index:30}.toast.on{opacity:1;transform:none}
-
-/* Login Modal */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(11,27,58,.45);backdrop-filter:blur(2px);z-index:25;align-items:center;justify-content:center;padding:16px}
-.modal-bg.on{display:flex}
-.modal{background:var(--sur);border:.5px solid var(--b1);border-radius:14px;padding:1.5rem;width:100%;max-width:400px;box-shadow:0 20px 45px rgba(11,27,58,.2)}
+.toast{position:fixed;bottom:1rem;right:1rem;background:var(--gr);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;opacity:0;transform:translateY(60px);transition:all .3s;z-index:9}.toast.on{opacity:1;transform:none}
 
 /* polish */
 .pgw{margin:0 auto}.pgw.wide{max-width:none;padding:0}
@@ -142,38 +136,16 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 <body>
 <div class="toast" id="toast"></div>
 
-<!-- Login Modal -->
-<div class="modal-bg" id="auth-modal" onclick="if(event.target===this)closeAuth()">
- <div class="modal">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-   <div class="h1" id="auth-title">Welcome back</div>
-   <i class="ti ti-x" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="closeAuth()"></i>
-  </div>
-  <div class="sub" id="auth-sub">Log in to load your saved idea and progress.</div>
-  <div class="f"><label>Email</label><input id="au-email" type="email" placeholder="you@example.com"></div>
-  <div class="f"><label>Password</label><input id="au-pass" type="password" placeholder="••••••••"></div>
-  <div class="err" id="au-err"></div>
-  <button class="btn" id="au-btn" onclick="submitAuth()">Log in</button>
-  <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--mu)">
-   Don't have an account? <a style="color:var(--cy);font-weight:600;cursor:pointer" onclick="closeAuth();openSignup()">Create free account</a>
-  </div>
- </div>
-</div>
-
 <div id="s-ob" class="scr"><div class="ob">
  <button class="back" onclick="show('land')">← Back</button>
  <div class="h1">Tell us about your idea</div><div class="sub">A few details so every step is built around your country, budget and idea.</div>
- <div class="card"><div class="cl">Account details</div>
-  <div class="row f"><div><label>Email</label><input id="o-email" type="email" placeholder="you@example.com"></div><div><label>Password</label><input id="o-pass" type="password" placeholder="Min. 6 characters"></div></div>
- </div>
  <div class="card"><div class="cl">Who are you?</div>
   <div class="row f"><div><label>First name</label><input id="o-name" placeholder="e.g. Alex"></div><div><label>Country</label><select id="o-country"><option value="">Select...</option><option>Greece</option><option>Cyprus</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Ireland</option><option>Sweden</option><option>Finland</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other</option></select></div></div>
   <div class="row"><div><label>Commitment</label><select id="o-commit"><option value="full-time">Full-time</option><option value="side hustle">Side hustle</option><option value="side now, full-time soon">Side → full-time</option></select></div><div><label>Target market</label><select id="o-market"><option value="local">Local</option><option value="national">National</option><option value="European">European</option><option value="global">Global</option></select></div></div></div>
  <div class="card"><div class="cl">Your idea</div><textarea id="o-idea" placeholder="e.g. A SaaS tool for small gyms to manage memberships, €49/month, targeting independent gym owners in Europe."></textarea></div>
  <div class="card"><div class="cl">Investment budget</div><div class="bg">
   <div class="bo" onclick="selB(this,'€0–€1k')">€0 – €1k</div><div class="bo" onclick="selB(this,'€1k–€5k')">€1k – €5k</div><div class="bo" onclick="selB(this,'€5k–€20k')">€5k – €20k</div><div class="bo" onclick="selB(this,'€20k–€100k')">€20k – €100k</div><div class="bo" onclick="selB(this,'€100k+')">€100k+</div></div></div>
- <div class="err" id="ob-err"></div><button class="btn" id="ob-btn" onclick="startApp()">Create account &amp; start →</button>
- <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--mu)">Already have an account? <a style="color:var(--cy);font-weight:600;cursor:pointer" onclick="openAuth()">Log in</a></div>
+ <div class="err" id="ob-err"></div><button class="btn" onclick="startApp()">Start my journey →</button>
 </div></div>
 
 <div id="s-app" class="scr on"><div class="app">
@@ -193,31 +165,17 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
    <div class="ni" id="n-ach" onclick="go('ach')"><i class="ti ti-trophy"></i>Achievements</div>
    <div class="ni" id="n-profile" onclick="editProfile()"><i class="ti ti-user-edit"></i>Edit profile</div>
   </div>
-  <div class="su">
-   <div class="av" id="av">A</div>
-   <div style="flex:1;min-width:0"><div id="nm" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div>
-   <i class="ti ti-logout" id="lo-out" title="Log out" style="cursor:pointer;color:var(--or);font-size:18px;display:none" onclick="doLogout()"></i>
-   <i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="openAuth()"></i>
-  </div>
+  <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div><i class="ti ti-logout" id="lo-out" style="cursor:pointer;color:var(--mu);font-size:18px;display:none" onclick="show('land')"></i><i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="show('ob')"></i></div>
  </aside>
- <div class="main">
-  <div class="tb">
-   <i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i>
-   <button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:4px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button>
-   <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-    <button class="btn gh" id="tb-login" style="width:auto;padding:7px 14px" onclick="openAuth()">Log in</button>
-    <button class="btn" id="tb-cta" style="width:auto;padding:7px 14px" onclick="openSignup()">Create free account</button>
-    <button class="btn gh" id="tb-logout" style="width:auto;padding:7px 14px;display:none;color:var(--or);border-color:var(--b2)" onclick="doLogout()"><i class="ti ti-logout" style="margin-right:4px"></i>Log out</button>
-   </div>
-  </div>
- <div class="gate" id="gate"><div class="c"><i class="ti ti-lock" style="font-size:32px;color:var(--cy)"></i><div style="font-size:18px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="openSignup()">Create free account</button><div class="lk2" style="padding-top:4px" onclick="openAuth()">I already have an account (Log in)</div></div></div>
+ <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px;margin-left:auto" onclick="show('ob')">Create free account</button></div>
+ <div class="gate" id="gate"><div class="c"><i class="ti ti-lock" style="font-size:32px;color:var(--cy)"></i><div style="font-size:18px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="show('ob')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="show('ob')">I already have an account</div></div></div>
  <div class="pgw" id="pgw">
   <div id="pg-home" class="pg on">
 
  <div class="hero"><div class="eyebrow">For first-time founders</div><h1>The worst business is the one that <em>never started.</em></h1>
   <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
   <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
-  <div class="acts" style="margin-top:1.4rem"><button class="btn" id="h-c1" onclick="openSignup()">Start for free →</button><button class="btn gh" id="h-c2" onclick="go('ov')">Preview the app</button></div>
+  <div class="acts" style="margin-top:1.4rem"><button class="btn" id="h-c1" onclick="show('ob')">Start for free →</button><button class="btn gh" id="h-c2" onclick="go('ov')">Preview the app</button></div>
   <div id="h-note" style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · <a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a></div></div>
  <div class="sec" id="l-steps"><h2>From idea to first customer, in five steps</h2><p>The AI organises the work. You do the real work in the real world.</p>
   <div class="g5">
@@ -231,14 +189,14 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
   <div class="g">
    <div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view<button class="btn gh" id="pr-free" onclick="choose('free')">Start free</button></div>
-   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div><div class="trial-tag">2-week free trial included</div><br>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" id="pr-founder" onclick="choose('founder')">Start 2-week free trial</button></div>
-   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features<button class="btn gh" id="pr-yearly" onclick="choose('yearly')">Choose Yearly</button></div>
+   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" onclick="choose('founder')">Choose Founder</button></div>
+   <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features<button class="btn gh" onclick="choose('yearly')">Choose Yearly</button></div>
   </div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders</div>
 
   </div>
   <div id="pg-ov" class="pg"><div class="pt" id="hi"></div><div class="ps2">Your journey from idea to first customer. Progress, next move and achievements, all in one place.</div>
-   <div class="c" id="gbanner" style="margin-bottom:16px;border-color:var(--cy);flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>You're previewing the app.</b><div class="mu" style="margin-top:2px">Create a free account to save your progress and unlock every step.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="openSignup()">Create free account</button></div>
+   <div class="c" id="gbanner" style="margin-bottom:16px;border-color:var(--cy);flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>You're previewing the app.</b><div class="mu" style="margin-top:2px">Create a free account to save your progress and unlock every step.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="show('ob')">Create free account</button></div>
    <div class="c" style="margin-bottom:16px"><div class="ch"><i class="ti ti-route"></i>Your path</div><div id="path-d"></div></div>
    <div class="gr3">
     <div class="c"><div class="ch"><i class="ti ti-chart-donut"></i>Overall progress</div><div class="big" id="o1">0%</div><div class="bar"><i id="obar" style="width:0"></i></div><div class="mu" id="o1s"></div><div class="lk2" onclick="go('journey')">Open journey →</div></div>
@@ -289,7 +247,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 // Change the product name here, in ONE place.
 const BRAND='Kinitro';
 
-let P={},BV='',PS='investor',CI=0,PG='ov',FC=null,GUEST=true,SEEN=new Set(),PLAN='free',TRIAL_END=null,PENDING_PLAN=null;const DONE=new Set();
+let P={},BV='',PS='investor',CI=0,PG='ov',FC=null,GUEST=true,SEEN=new Set();const DONE=new Set();
 const $=id=>document.getElementById(id);
 function show(x){if(x==='land'){preview();return}['ob','app'].forEach(s=>$('s-'+s).classList.toggle('on',s===x))}
 function sc(id){$(id).scrollIntoView({behavior:'smooth'})}
@@ -314,177 +272,41 @@ const phPct=i=>{if(!PH[i].s.length)return FC?100:0;let d=0,t=0;PH[i].s.forEach(i
 function xp(){let x=0;STEPS.forEach(s=>s.k.forEach(t=>{if(DONE.has(t.id))x+=t.x}));PH.forEach((p,i)=>{if(phDone(i))x+=p.s.length?100:500});return x}
 function selB(el,v){document.querySelectorAll('.bo').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');BV=v}
 function selP(p){PS=p;['investor','competitor','friend'].forEach(x=>$('pe-'+x).classList.toggle('sel',x===p))}
-
-// Persistence helpers (works seamlessly alongside storage.js + localStorage fallback)
-function persistState(){
- if(GUEST||!P.n)return;
- const payload={P,DONE:[...DONE],FC,SEEN:[...SEEN],PLAN,TRIAL_END};
- try{
-  localStorage.setItem('kinitro_state',JSON.stringify(payload));
-  if(P.email)localStorage.setItem('kinitro_user_'+P.email.toLowerCase(),JSON.stringify(payload));
- }catch(e){}
- if(typeof window.saveUserState==='function'){
-  try{window.saveUserState(payload)}catch(e){}
- }
-}
-
-function hydrateState(data){
- if(!data||!data.P||!data.P.n)return false;
- P=data.P;BV=P.b||'';
- DONE.clear();(data.DONE||[]).forEach(id=>DONE.add(id));
- SEEN=new Set(data.SEEN||[]);
- FC=data.FC||null;
- PLAN=data.PLAN||'free';
- TRIAL_END=data.TRIAL_END||null;
- GUEST=false;
- applyProfile();
- guestUI();
- refresh();
- show('app');
- go('ov');
- return true;
-}
-
-function openSignup(){
- if(!GUEST&&P.n){go('ov');return}
- show('ob');
-}
-
-function openAuth(){
- $('au-err').textContent='';
- $('auth-modal').classList.add('on');
- setTimeout(()=>$('au-email').focus(),50);
-}
-function closeAuth(){
- $('auth-modal').classList.remove('on');
-}
-
-async function submitAuth(){
- const email=$('au-email').value.trim().toLowerCase();
- const pass=$('au-pass').value;
- if(!email){$('au-err').textContent='Please enter your email.';return}
- $('au-err').textContent='';
- $('au-btn').disabled=true;
-
- try{
-  if(typeof window.sbLogin==='function'){
-   const res=await window.sbLogin(email,pass);
-   if(res&&res.error)throw new Error(res.error.message||res.error);
-   if(res&&res.data&&hydrateState(res.data)){closeAuth();toast('Welcome back, '+P.n+'!');return}
-  }
-  const raw=localStorage.getItem('kinitro_user_'+email)||localStorage.getItem('kinitro_state');
-  if(raw){
-   const parsed=JSON.parse(raw);
-   if(parsed&&parsed.P&&(!parsed.P.email||parsed.P.email.toLowerCase()===email)){
-    localStorage.setItem('kinitro_active_session','1');
-    hydrateState(parsed);
-    if(PENDING_PLAN==='founder'){activateFounderTrial();PENDING_PLAN=null}
-    closeAuth();
-    toast('Welcome back, '+P.n+'!');
-    return;
-   }
-  }
-  $('au-err').textContent='No saved account found for this email. Create a free account first.';
- }catch(e){
-  $('au-err').textContent=e.message||'Login failed';
- }finally{
-  $('au-btn').disabled=false;
- }
-}
-
-async function doLogout(){
- if(typeof window.sbLogout==='function'){
-  try{await window.sbLogout()}catch(e){}
- }
- try{localStorage.removeItem('kinitro_active_session')}catch(e){}
- P={};BV='';FC=null;PLAN='free';TRIAL_END=null;
- DONE.clear();SEEN.clear();
- preview();
- toast('Logged out');
-}
-
-function activateFounderTrial(){
- PLAN='founder_trial';
- const d=new Date();
- d.setDate(d.getDate()+14);
- TRIAL_END=d.toISOString();
- persistState();
- guestUI();
- toast('2-week Founder free trial activated!');
-}
-
+// Guest preview: the app is visible, but everything except Overview is gated.
 function gate(){$('pgw').classList.toggle('wide',PG==='home');const on=GUEST&&PG!=='ov'&&PG!=='home';$('gate').style.display=on?'flex':'none';$('pgw').classList.toggle('gated',on)}
 function guestUI(){
  $('gbanner').style.display=GUEST?'flex':'none';
- $('lo-out').style.display=GUEST?'none':'';
- $('lo-in').style.display=GUEST?'':'none';
- $('tb-login').style.display=GUEST?'':'none';
- $('tb-cta').style.display=GUEST?'':'none';
- $('tb-logout').style.display=GUEST?'none':'';
-
- let planLabel='Preview';
- if(!GUEST){
-  if(PLAN==='founder_trial'){
-   const days=TRIAL_END?Math.max(1,Math.ceil((new Date(TRIAL_END)-new Date())/(1000*60*60*24))):14;
-   planLabel='Founder Trial ('+days+'d left)';
-  }else if(PLAN==='founder'){planLabel='Founder'}
-  else if(PLAN==='yearly'){planLabel='Yearly'}
-  else{planLabel='Free'}
- }
- $('pl').textContent=planLabel;
-
- $('h-c1').textContent=GUEST?'Start for free →':'Go to my journey →';$('h-c1').onclick=()=>GUEST?openSignup():go('journey');
+ $('lo-out').style.display=GUEST?'none':'';$('lo-in').style.display=GUEST?'':'none';
+ $('pl').textContent=GUEST?'Preview':'Free';$('tb-cta').style.display=GUEST?'':'none';
+ $('h-c1').textContent=GUEST?'Start for free →':'Go to my journey →';$('h-c1').onclick=()=>GUEST?show('ob'):go('journey');
  $('h-c2').textContent=GUEST?'Preview the app':'Open overview';
  $('h-note').innerHTML=(GUEST?'No credit card required':'Welcome back, '+esc(P.n))+' · <a onclick="sc(\'l-price\')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a>';
- $('pr-free').textContent=GUEST?'Start free':(PLAN==='free'?'Your current plan':'Free plan');$('pr-free').disabled=!GUEST&&PLAN==='free';
- if($('pr-founder')){
-  const isTrial=PLAN==='founder_trial'||PLAN==='founder';
-  $('pr-founder').textContent=isTrial?'Trial Active (2 weeks)':'Start 2-week free trial';
-  $('pr-founder').disabled=isTrial;
- }
+ $('pr-free').textContent=GUEST?'Start free':'Your current plan';$('pr-free').disabled=!GUEST;
  if(GUEST){$('av').textContent='?';$('nm').textContent='Guest';$('hi').textContent='Welcome to '+BRAND;
   $('idea').textContent='Create an account to add your idea and get a plan built around it.';$('imeta').textContent='';
   $('jidea').textContent='A preview of your journey from idea to first customer.'}
  gate()}
 function preview(){GUEST=true;PG='home';show('app');guestUI();refresh();go('home')}
 let PREV='ov',PROFILE_OPEN=false;
-function applyProfile(){const n=P.n||'Founder',idea=P.idea||'';$('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
+function applyProfile(){const n=P.n,idea=P.idea;$('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;$('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m}
 function fillProfile(){$('p-country').innerHTML=$('o-country').innerHTML;$('p-commit').innerHTML=$('o-commit').innerHTML;$('p-market').innerHTML=$('o-market').innerHTML;
  $('p-name').value=P.n||'';$('p-country').value=P.c||'';$('p-commit').value=P.cm||'full-time';$('p-market').value=P.m||'local';$('p-budget').value=P.b||'€1k–€5k';$('p-idea').value=P.idea||'';$('p-err').textContent=''}
-function editProfile(){if(GUEST||!P.n){openSignup();return}if(PG!=='profile')PREV=PG;fillProfile();go('profile');history.pushState({p:'profile'},'');PROFILE_OPEN=true}
+function editProfile(){if(GUEST||!P.n){show('ob');return}if(PG!=='profile')PREV=PG;fillProfile();go('profile');history.pushState({p:'profile'},'');PROFILE_OPEN=true}
 function closeProfile(){PROFILE_OPEN=false;go(PREV||'ov')}
 function leaveProfile(){const had=PROFILE_OPEN;closeProfile();if(had&&history.state&&history.state.p==='profile')history.back()}
 function saveProfile(){const g=id=>$(id).value.trim(),n=g('p-name'),c=g('p-country'),idea=g('p-idea');
  if(!n||!c||!idea){$('p-err').textContent='Name, country and idea are required.';return}
- P={...P,n,c,idea,cm:g('p-commit'),m:g('p-market'),b:g('p-budget')};BV=P.b;applyProfile();guestUI();refresh();persistState();toast('Profile updated');leaveProfile()}
+ P={n,c,idea,cm:g('p-commit'),m:g('p-market'),b:g('p-budget')};BV=P.b;applyProfile();guestUI();refresh();toast('Profile updated');leaveProfile()}
 window.addEventListener('popstate',()=>{if(PROFILE_OPEN)closeProfile()});
-async function startApp(){
- const g=id=>$(id).value.trim(),email=g('o-email').toLowerCase(),pass=$('o-pass').value,n=g('o-name'),c=g('o-country'),idea=g('o-idea');
+function startApp(){
+ const g=id=>$(id).value.trim(),n=g('o-name'),c=g('o-country'),idea=g('o-idea');
  const miss=!n?'your name':!c?'your country':!idea?'your idea':!BV?'an investment budget':'';
  if(miss){$('ob-err').textContent='Please add '+miss+' to continue.';return}
- $('ob-err').textContent='';
- $('ob-btn').disabled=true;
-
- P={email,n,c,idea,cm:g('o-commit'),m:g('o-market'),b:BV};
- GUEST=false;
-
- if(typeof window.sbSignup==='function'&&email&&pass){
-  try{
-   const res=await window.sbSignup(email,pass,{P,DONE:[...DONE],FC,SEEN:[...SEEN],PLAN,TRIAL_END});
-   if(res&&res.error)throw new Error(res.error.message||res.error);
-  }catch(e){
-   $('ob-err').textContent=e.message||'Could not create account';
-   $('ob-btn').disabled=false;
-   return;
-  }
- }
-
- $('ob-btn').disabled=false;
- try{localStorage.setItem('kinitro_active_session','1')}catch(e){}
- applyProfile();
- if(PENDING_PLAN==='founder'){activateFounderTrial();PENDING_PLAN=null}
- persistState();
+ $('ob-err').textContent='';P={n,c,idea,cm:g('o-commit'),m:g('o-market'),b:BV};GUEST=false;
+ $('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
+ $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;
+ $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
  show('app');guestUI();refresh();go('ov')}
 function go(p){PG=p;if(p!=='profile')PROFILE_OPEN=false;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));$('pg-'+p).classList.add('on');
  ['home','ov','journey','roast','swot','market','fin','ach','profile'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();$('tb-home').style.visibility=p==='home'?'hidden':'visible';scrollTo(0,0);if(innerWidth<=700)$('side').classList.add('hide')}
@@ -517,31 +339,20 @@ function refresh(){
    return `<div class="js ${d?'done':c?'cur':!u?'lock':''}" ${u?`onclick="openStep(${i})"`:''}><div class="jn">${d?'✓':z.n}</div><div style="flex:1"><div class="jt">${z.t} <span style="font-weight:400;color:var(--mu)">— ${z.s}</span></div><div class="jd">${!u?'<i class="ti ti-lock"></i> Complete 75% of the previous step to unlock':q.d+'/'+q.t+' tasks · '+z.d}</div></div></div>`}).join('')}).join('')}
 function claimFC(){if(GUEST){$('fc-e').textContent='Create a free account to claim this.';return}const w=$('fc-w').value.trim(),a=parseFloat($('fc-a').value);
  if(!w||!(a>0)){$('fc-e').textContent='Add who paid and how much. Real payments only.';return}
- $('fc-e').textContent='';FC={w,a};refresh();persistState()}
+ $('fc-e').textContent='';FC={w,a};refresh()}
 function openStep(i){CI=i;const s=STEPS[i];$('sn').textContent='Step '+s.n;$('stt').textContent=s.t;$('sd').textContent=s.d;$('aio').style.display='none';renderTasks();go('step')}
 function nextBar(){const el=$('nextbar'),s=STEPS[CI];
  if(GUEST||!sdone(s)){el.style.display='none';return}
  const nx=STEPS[CI+1];el.style.display='block';
  el.innerHTML='<div class="c" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;border-color:var(--gr);background:var(--gd)"><div style="flex:1;min-width:200px"><b>Step complete.</b><div class="mu">'+(nx?'Ready for the next one?':'You finished every step. Claim your first customer on the Overview when it happens.')+'</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="'+(nx?'openStep('+(CI+1)+')':"go('ov')")+'">'+(nx?'Next step: '+nx.t+' →':'Back to overview')+'</button></div>'}
-function choose(plan){
- if(GUEST){
-  PENDING_PLAN=plan==='founder'?'founder':null;
-  openSignup();
-  return;
- }
- if(plan==='free'){go('journey');return}
- if(plan==='founder'){
-  activateFounderTrial();
-  go('ov');
-  return;
- }
- toast('Yearly billing is coming soon. You can start your 2-week Founder free trial now!')}
+function choose(plan){if(GUEST){show('ob');return}if(plan==='free'){go('journey');return}toast('Paid plans are not available yet. You are on the free plan for now.')}
 function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck">${DONE.has(t.id)?'✓':''}</div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('');nextBar()}
 function tog(id){if(GUEST)return;const t=STEPS[CI].k.find(z=>z.id===id);
  if(DONE.has(id))DONE.delete(id);else{DONE.add(id);if(t.x>=25)toast('+'+t.x+' XP · real-world action')}
- renderTasks();refresh();persistState()}
+ renderTasks();refresh()}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)}
 
+// The browser never sees the API key: it talks to our own /api/chat function.
 async function cc(sys,usr){
  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:sys,user:usr})});
  const d=await r.json();if(!r.ok){throw new Error(d.error==='Server is not configured'?'The AI is not connected yet: the API key is missing on the server.':(d.error||'Request failed'))}return d.text}
@@ -556,7 +367,7 @@ const PERS={investor:['THE BRUTAL INVESTOR','You are a brutal venture investor. 
 let LASTAS='';
 function addAssumption(){if(GUEST||!LASTAS)return;const v=S.validate;
  if(!v.k.some(x=>x.id==='st_vx'))v.k.splice(1,0,T('st_vx','Test: '+LASTAS,'From your roast. Get evidence for this before spending money.',25));
- $('ri').textContent='Added to your Validate step.';refresh();persistState()}
+ $('ri').textContent='Added to your Validate step.';refresh()}
 async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS[PS];
  $('rb').disabled=true;$('rl').classList.add('on');$('rc').style.display='none';
  try{const r=await cc(p[1]+` Founder is in ${P.c} with budget ${P.b}.`,`Idea: ${P.idea}\nBiggest assumption: ${as||'not given'}`);
@@ -566,6 +377,8 @@ async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS
  catch(e){$('rt').textContent='Error: '+e.message;$('rc').style.display='block'}
  $('rb').disabled=false;$('rl').classList.remove('on')}
 
+
+// ---- optional tools: SWOT, market overview, financial calculator (none affect progress) ----
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const pj=t=>{try{return JSON.parse(t.replace(/^```(?:json)?\s*|\s*```$/g,'').trim())}catch(e){const m=t.match(/\{[\s\S]*\}/);try{return m?JSON.parse(m[0]):null}catch(e2){return null}}};
 const ctx=()=>`You are ${BRAND}, a brutally honest advisor for first-time founders. Founder context: country ${P.c}, budget ${P.b}, target market ${P.m}, commitment ${P.cm}. Idea: ${P.idea}. Return ONLY valid JSON, with no markdown and no text outside the JSON.`;
@@ -600,18 +413,8 @@ async function sanity(){
  $('fs-out').style.display='block';$('fs-btn').disabled=false;$('fs-ld').classList.remove('on')}
 fcalc();
 document.title=BRAND;
+preview();
 document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=BRAND);
-
-// Auto-restore active session on page reload so the user isn't asked for their idea again
-(function boot(){
- try{
-  if(localStorage.getItem('kinitro_active_session')==='1'){
-   const saved=localStorage.getItem('kinitro_state');
-   if(saved&&hydrateState(JSON.parse(saved)))return;
-  }
- }catch(e){}
- preview();
-})();
 </script>
 
 <!-- Login + progress saving. Fill in your Supabase URL and anon key inside storage.js -->
