@@ -362,7 +362,8 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTi
 
 // The browser never sees the API key: it talks to our own /api/chat function.
 async function cc(sys,usr){
- const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:sys,user:usr})});
+ let tk='';try{if(typeof sb!=='undefined'&&sb){const s=(await sb.auth.getSession()).data.session;tk=s?s.access_token:''}}catch(e){}
+ const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify({system:sys,user:usr})});
  const d=await r.json();if(!r.ok){throw new Error(d.error==='Server is not configured'?'The AI is not connected yet: the API key is missing on the server.':(d.error||'Request failed'))}return d.text}
 const LN=()=>` LANGUAGE: Reply in the same language the founder used to write their idea (${P.idea}). If their latest input is in a different language, use that one instead. Keep any JSON keys exactly as specified in English; only the values are in the founder's language.`;
 const SYS=()=>`You are ${BRAND}, a brutally honest business advisor for first-time founders. Founder: ${P.n}, country: ${P.c}, budget: ${P.b}, market: ${P.m}, commitment: ${P.cm}. Idea: ${P.idea}. Be specific to ${P.c}'s economy, culture and legal system. Respect the budget. No bullet points, no markdown, short paragraphs, under 300 words. End with one specific action for this week.`+LN();
