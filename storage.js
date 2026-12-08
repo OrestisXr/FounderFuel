@@ -45,6 +45,7 @@ function snapshot() {
     my: MY,
     del: DEL,
     conv: CONV,
+    hist: HIST,
   };
 }
 
@@ -57,6 +58,8 @@ function hydrate(s) {
   MY = s.my || {};
   DEL = s.del || {};
   CONV = s.conv || [];
+  HIST = Object.assign({ swot: [], market: [], roast: [] }, s.hist || {});
+  histAll();
   TRIAL = s.trial || new Date().toISOString(); // accounts from before trials get their 2 weeks from now
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
   if (s.vx) {
@@ -187,7 +190,7 @@ async function afterAuth() {
 
 async function doLogout() {
   if (sb) await sb.auth.signOut();
-  SESSION = null; P = {}; FC = null; TRIAL = null; MY = {}; DEL = {}; CONV = []; DONE.clear(); SEEN = new Set(); BV = '';
+  SESSION = null; P = {}; FC = null; TRIAL = null; MY = {}; DEL = {}; CONV = []; HIST = { swot: [], market: [], roast: [] }; histAll(); DONE.clear(); SEEN = new Set(); BV = '';
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
   ['o-name', 'o-idea'].forEach((id) => { $(id).value = ''; });
   $('o-country').value = '';
