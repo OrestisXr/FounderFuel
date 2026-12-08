@@ -435,7 +435,7 @@ function guestUI(){
 
  $('h-c1').textContent=GUEST?'Start for free →':'Go to my journey →';$('h-c1').onclick=()=>GUEST?openSignup():go('journey');
  $('h-c2').textContent=GUEST?'Preview the app':'Open overview';
- $('h-note').innerHTML=(GUEST?'No credit card required':'Welcome back, '+esc(P.n))+' · <a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a>';
+ $('h-note').innerHTML=(GUEST?'No credit card required':'Welcome back, '+esc(P.n))+' · <a onclick="sc(\'l-price\')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a>';
  $('pr-free').textContent=GUEST?'Start free':(PLAN==='free'?'Your current plan':'Free plan');$('pr-free').disabled=!GUEST&&PLAN==='free';
  if($('pr-founder')){
   const isTrial=PLAN==='founder_trial'||PLAN==='founder';
@@ -552,15 +552,14 @@ async function runAI(){if(GUEST)return;$('aib').disabled=true;$('ail').classList
  $('aio').style.display='block';$('aib').disabled=false;$('ail').classList.remove('on')}
 const PERS={investor:['THE BRUTAL INVESTOR','You are a brutal venture investor. Would you put money into this? Destroy weak assumptions with market reality. Ruthless, specific, under 220 words, no bullet points. End with the one question the founder cannot answer.'],
  competitor:['YOUR COMPETITOR','You are an established competitor in this market. Explain how you would destroy this new entrant and why their advantages are not advantages. Confident, specific, under 220 words, no bullet points. End with what they would need to do to threaten you.'],
- friend:['YOUR HONEST FRIEND','You are the founder's honest best friend. Are they actually being realistic? Funny, blunt, caring, under 220 words, no bullet points. End with one genuine piece of advice.']};
+ friend:['YOUR HONEST FRIEND','You are the founder\'s honest best friend. Are they actually being realistic? Funny, blunt, caring, under 220 words, no bullet points. End with one genuine piece of advice.']};
 let LASTAS='';
 function addAssumption(){if(GUEST||!LASTAS)return;const v=S.validate;
  if(!v.k.some(x=>x.id==='st_vx'))v.k.splice(1,0,T('st_vx','Test: '+LASTAS,'From your roast. Get evidence for this before spending money.',25));
  $('ri').textContent='Added to your Validate step.';refresh();persistState()}
 async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS[PS];
  $('rb').disabled=true;$('rl').classList.add('on');$('rc').style.display='none';
- try{const r=await cc(p[1]+` Founder is in ${P.c} with budget ${P.b}.`,`Idea: ${P.idea}
-Biggest assumption: ${as||'not given'}`);
+ try{const r=await cc(p[1]+` Founder is in ${P.c} with budget ${P.b}.`,`Idea: ${P.idea}\nBiggest assumption: ${as||'not given'}`);
   $('rf').textContent=p[0]+' SAYS...';$('rt').textContent=r;LASTAS=as;
   $('ri').innerHTML=as?'Just for fun, but useful. <button class="btn gh" style="width:auto;padding:6px 12px;margin-left:8px" onclick="addAssumption()">Add this assumption to my Validate step</button>':'Just for fun. A roast never changes your progress.';
   $('rc').style.display='block'}
