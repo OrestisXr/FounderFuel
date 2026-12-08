@@ -33,12 +33,19 @@ function isLimited(ip) {
 }
 
 async function getUser(token) {
-  const r = await fetch(SB_URL() + '/auth/v1/user', {
-    headers: { apikey: SB_ANON(), authorization: 'Bearer ' + token },
-  });
-  if (!r.ok) return null;
-  const u = await r.json();
-  return u && u.id ? u : null;
+  // Try every key the project has, so a legacy/new key mismatch cannot lock everyone out.
+  const keys = [
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, process.env.SUPABASE_ANON_KEY,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, process.env.SUPABASE_PUBLISHABLE_KEY, SB_SERVICE(),
+  ].filter(Boolean);
+  for (const k of [...new Set(keys)]) {
+    try {
+      const r = await fetch(SB_URL() + '/auth/v1/user', { headers: { apikey: k, authorization: 'Bearer ' + token } });
+      if (r.ok) { const u = await r.json(); if (u && u.id) return u; }
+      else console.error('auth check failed', r.status, String(k).slice(0, 12));
+    } catch (e) { console.error('auth check error', e.message); }
+  }
+  return null;
 }
 
 async function inTrial(userId) {
