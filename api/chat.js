@@ -9,9 +9,10 @@ const LIMIT_FOUNDER = parseInt(process.env.LIMIT_FOUNDER || '150', 10);
 const TRIAL_DAYS = 14;
 
 const env = (...names) => { for (const n of names) if (process.env[n]) return process.env[n]; return ''; };
-const SB_URL = () => env('SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL').replace(/\/+$/, '');
-const SB_ANON = () => env('NEXT_PUBLIC_SUPABASE_ANON_KEY', 'SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
-const SB_SERVICE = () => env('SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEY');
+// KINITRO_* variables win, so the Supabase project used by the site is always the one checked.
+const SB_URL = () => env('KINITRO_SUPABASE_URL', 'SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL').replace(/\/+$/, '');
+const SB_ANON = () => env('KINITRO_SUPABASE_PUBLISHABLE', 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
+const SB_SERVICE = () => env('KINITRO_SUPABASE_SECRET', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEY');
 
 function svcHeaders() {
   const k = SB_SERVICE();
@@ -35,7 +36,7 @@ function isLimited(ip) {
 async function getUser(token) {
   // Try every key the project has, so a legacy/new key mismatch cannot lock everyone out.
   const keys = [
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, process.env.SUPABASE_ANON_KEY,
+    process.env.KINITRO_SUPABASE_PUBLISHABLE, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, process.env.SUPABASE_ANON_KEY,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, process.env.SUPABASE_PUBLISHABLE_KEY, SB_SERVICE(),
   ].filter(Boolean);
   for (const k of [...new Set(keys)]) {
