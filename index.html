@@ -213,7 +213,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   <div id="pg-journey" class="pg"><div class="pt">My Journey</div><div class="ps2" id="jidea"></div><div class="c" style="margin-bottom:8px"><div id="path-j"></div></div><div id="jl"></div></div>
   <div id="pg-ach" class="pg"><div class="pt">Achievements</div><div class="ps2">Track your progress and unlock rewards as you build</div>
    <div class="stats"><div class="c"><div class="big" id="a1">0</div><div class="mu">Unlocked</div></div><div class="c"><div class="big" style="color:var(--tx)" id="a2">5</div><div class="mu">Total</div></div></div><div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="agrid"></div></div>
-  <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
+  <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="stx"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
    <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
    <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div></div></div>
   <div id="pg-profile" class="pg"><div class="pt">Edit profile</div><div class="ps2">Changes apply to your whole journey and to the AI right away.</div>
@@ -233,7 +233,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   <div id="pg-fin" class="pg"><div class="pt">Financial calculator</div><div class="ps2">Put in your own numbers and see what they imply. This is plain arithmetic on your assumptions, not a forecast. Optional, and it never affects your progress.</div>
    <div class="card"><div class="row"><div class="f"><label>Price per sale (€)</label><input id="f-price" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Cost to deliver one sale (€)</label><input id="f-var" type="number" min="0" oninput="fcalc()"></div></div>
     <div class="row"><div class="f"><label>Fixed costs per month (€)</label><input id="f-fix" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Sales you expect per month</label><input id="f-sales" type="number" min="0" oninput="fcalc()"></div></div>
-    <div class="f"><label>Money you can put in (€)</label><input id="f-bud" type="number" min="0" oninput="fcalc()"></div></div>
+    <div class="row"><div class="f"><label>Money you can put in (€)</label><input id="f-bud" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Monthly profit you would like (€, optional)</label><input id="f-goal" type="number" min="0" oninput="fcalc()"></div></div></div>
    <div class="gr3" id="fr"></div>
    <button class="btn gh" id="fs-btn" style="width:auto;padding:9px 16px" onclick="sanity()">Ask AI to sanity-check my assumptions</button><div class="ld" id="fs-ld">Checking...</div>
    <div class="ai" id="fs-out"><div class="ail">AI sanity check</div><div class="aib" id="fs-tx"></div></div></div>
@@ -401,7 +401,7 @@ function runSwot(){runTool('sw-btn','sw-ld','sw-out',ctx(),`Strengths the founde
 const mkRender=d=>{const s=d.saturation||{};return GRID+'<div class="sq"><h4>Who your customers could be</h4>'+ul(d.segments,'name','why')+'</div><div class="sq"><h4>Competitors and substitutes</h4>'+ul(d.competitors,'who','note')+'</div><div class="sq"><h4>How crowded it looks: '+esc(String(s.level||'unknown').toLowerCase())+'</h4><p>'+esc(s.why)+'</p></div><div class="sq"><h4>Trends to watch</h4>'+ul(d.trends)+'</div></div><div class="sq" style="border-top:3px solid var(--or)"><h4>Verify this yourself</h4>'+ul(d.verify)+'</div>'};
 function runMarket(){runTool('mk-btn','mk-ld','mk-out',ctx(),`${$('mk-x').value.trim()?'Focus: '+$('mk-x').value.trim()+'. ':''}Give a QUALITATIVE market overview. Do NOT give market size, growth rates, prices, percentages or any statistics. Only name a real company if you are very confident it exists and is relevant; otherwise describe the type of competitor. Max 4 items per list. JSON shape: {"segments":[{"name":"","why":""}],"competitors":[{"who":"","note":""}],"saturation":{"level":"low|medium|high","why":""},"trends":[],"verify":["what to check yourself and where to look"]}`,mkRender)}
 function fcalc(){
- const n=id=>parseFloat($(id).value)||0,p=n('f-price'),v=n('f-var'),x=n('f-fix'),s=n('f-sales'),b=n('f-bud'),el=$('fr');
+ const n=id=>parseFloat($(id).value)||0,p=n('f-price'),v=n('f-var'),x=n('f-fix'),s=n('f-sales'),b=n('f-bud'),gl=n('f-goal'),el=$('fr');
  if(!(p>0)){el.innerHTML='<div class="mu" style="grid-column:1/-1">Enter your price per sale to see what your numbers imply.</div>';return}
  const card=(l,val,sub)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:24px">${val}</div><div class="mu">${sub||''}</div></div>`,eur=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),m=p-v;
  let o=card('Margin per sale','€'+m.toFixed(2),Math.round(m/p*100)+'% of the price');
@@ -409,8 +409,9 @@ function fcalc(){
  else{const be=Math.ceil(x/m);o+=card('Break-even',be+' sales / month','to cover '+eur(x)+' of fixed costs');
   if(s>0){const pr=s*m-x;o+=card('Monthly result at '+s+' sales',eur(pr),pr<0?'a loss at this volume':'a profit at this volume');
    if(pr<0&&b>0)o+=card('Runway',(b/-pr).toFixed(1)+' months','before '+eur(b)+' runs out at this rate')}
+  if(gl>0)o+=card('Your profit goal','~'+Math.ceil((x+gl)/m)+' sales / month','to make '+eur(gl)+' a month after fixed costs');
   o+='<div class="imp" style="grid-column:1/-1">Break-even needs <b>'+be+' sales a month</b>. Ask yourself honestly whether you can reach that in your first months, and what you have evidence for.</div>'}
- el.innerHTML=o+fcharts(p,v,x,s,b,m,eur)}
+ el.innerHTML=o+fcharts(p,v,x,s,b,m,eur,gl)}
 function lineChart(title,series,xmax,xl,marks,fmtY){
  const W=560,H=230,L=52,R=14,T=14,B=34;let ys=series.flatMap(s=>s.pts.map(q=>q[1]));let lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(hi===lo)hi=lo+1;
  const X=a=>L+a/xmax*(W-L-R),Y=a=>T+(hi-a)/(hi-lo)*(H-T-B);
@@ -421,11 +422,11 @@ function lineChart(title,series,xmax,xl,marks,fmtY){
  let lg='';series.forEach((s,i)=>{g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`;lg+=`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px"><i style="width:12px;height:3px;background:${s.c};display:inline-block;border-radius:2px"></i>${s.n}</span>`});
  (marks||[]).forEach((m,mi)=>{g+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${H-B}" stroke="${m.c}" stroke-dasharray="4 3"/>`;if(m.y!=null)g+=`<circle cx="${X(m.x)}" cy="${Y(m.y)}" r="4.5" fill="${m.c}"/>`;g+=`<text x="${Math.min(X(m.x)+6,W-R-4)}" y="${T+10+mi*14}" font-size="11" font-weight="600" fill="${m.c}" ${X(m.x)>W-130?'text-anchor="end" dx="-12"':''}>${m.l}</text>`});
  return `<div class="c" style="grid-column:1/-1"><div class="ch">${title}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${title}">${g}</svg><div class="mu" style="font-size:12px;margin-top:6px">${lg}</div></div>`}
-function fcharts(p,v,x,s,b,m,eur){
+function fcharts(p,v,x,s,b,m,eur,gl){
  const k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(Math.abs(z)>=10000?0:1)+'k':Math.round(Math.abs(z)));
- const be=m>0?Math.ceil(x/m):0;let N=Math.max(10,Math.ceil(Math.max(be*1.6,s*1.4)));
+ const be=m>0?Math.ceil(x/m):0,gs=m>0&&gl>0?Math.ceil((x+gl)/m):0;let N=Math.max(10,Math.ceil(Math.max(be*1.6,s*1.4,gs*1.2)));
  const pts=f=>[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(i=>[N*i/20,f(N*i/20)]);
- const marks=[];if(m>0)marks.push({x:be,y:p*be,c:'#1B7F4B',l:'Break-even: '+be});if(s>0)marks.push({x:Math.min(s,N),c:'#0B2A5B',l:'You expect: '+s});
+ const marks=[];if(m>0)marks.push({x:be,y:p*be,c:'#1B7F4B',l:'Break-even: '+be});if(s>0)marks.push({x:Math.min(s,N),c:'#0B2A5B',l:'You expect: '+s});if(gs>0)marks.push({x:gs,y:p*gs,c:'#7A4FD0',l:'Goal: '+gs});
  let o=lineChart('Revenue vs total costs by sales per month',[{n:'Revenue',c:'#1B7F4B',pts:pts(n=>p*n)},{n:'Total costs',c:'#D85A30',pts:pts(n=>x+v*n)}],N,'Sales per month',marks,k);
  if(s>0&&b>0){const mo=s*m-x,cp=[...Array(13).keys()].map(t=>[t,b+mo*t]);const out=mo<0?b/-mo:null;
   o+=lineChart('Your money over the next 12 months at '+s+' sales/month',[{n:'Cash left',c:mo<0?'#D85A30':'#0B2A5B',pts:cp}],12,'Months from now',out&&out<=12?[{x:out,y:0,c:'#D85A30',l:'Runs out: month '+out.toFixed(1)}]:[],k)}
@@ -436,6 +437,28 @@ async function sanity(){
  try{$('fs-tx').textContent=await cc(SYS(),`The founder's own numbers: price €${p} per sale, cost €${v} per sale, fixed costs €${x}/month, expects ${s} sales/month, budget €${b}. Margin per sale is €${(p-v).toFixed(2)}${p>v?', break-even about '+Math.ceil(x/(p-v))+' sales/month':''}. Say honestly whether these assumptions look realistic for this idea in ${P.c}, and name the single weakest assumption. Do not invent market statistics or forecasts. Under 120 words.`)}
  catch(e){$('fs-tx').textContent='Error: '+e.message}
  $('fs-out').style.display='block';$('fs-btn').disabled=false;$('fs-ld').classList.remove('on')}
+
+let MY={},WV={};
+function barRows(rows,fmt){const mx=Math.max(1,...rows.map(r=>r.v>0?r.v:0));return rows.map(r=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${r.l}</b><span style="color:${r.bad?'var(--or)':'var(--mu)'}">${r.bad?'loses money on every sale':fmt(r.v)}</span></div><div style="height:12px;background:var(--bd,#e3e8ef);border-radius:6px;overflow:hidden"><div style="height:100%;width:${r.bad?0:Math.max(3,r.v/mx*100)}%;background:${r.c||'var(--cy)'};border-radius:6px"></div></div></div>`).join('')}
+function wIn(id,l){return `<div class="f"><label>${l}</label><input id="w-${id}" type="number" min="0" value="${WV[id]??''}" oninput="WV['${id}']=this.value;wDraw()"></div>`}
+function wDraw(){const g=k=>parseFloat(WV[k])||0,id=STEPS[CI].id,el=$('wch');if(!el)return;
+ if(id==='bizmodel'){const p=g('p'),c=g('c');if(!(p>0)){el.innerHTML='<div class="mu">Enter a price and what one sale costs you to deliver.</div>';return}
+  const m=p-c,cp=Math.max(0,Math.min(100,c/p*100));
+  el.innerHTML=`<div class="ch">Where each sale's money goes</div><div style="display:flex;height:26px;border-radius:7px;overflow:hidden;margin:8px 0"><div style="width:${cp}%;background:var(--or)"></div><div style="width:${100-cp}%;background:var(--gr)"></div></div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--or)">Cost to deliver €${c.toFixed(2)}</span><span style="color:var(--gr)">${m>0?'You keep €'+m.toFixed(2)+' ('+Math.round(m/p*100)+'%)':'You lose €'+(-m).toFixed(2)}</span></div>`+(m<=0?'<div class="imp" style="margin-top:10px">Every sale loses money. Fix this before anything else.</div>':'')}
+ else{const c=g('c'),f=g('f'),rows=['a','b','d'].map(k=>g(k)).filter(p=>p>0).map(p=>p>c?{l:'€'+p,v:f>0?Math.ceil(f/(p-c)):0,c:'var(--cy)'}:{l:'€'+p,v:0,bad:true});
+  if(!rows.length||!(f>0)){el.innerHTML='<div class="mu">Enter your fixed costs and at least one price to compare.</div>';return}
+  el.innerHTML=`<div class="ch">Sales per month needed to break even, at each price</div>`+barRows(rows,v=>v+' sales / month')+'<div class="mu" style="font-size:12px;margin-top:6px">A higher price needs fewer sales, but only if people really pay it. Test it with real customers. This is arithmetic from your numbers, not a forecast.</div>'}}
+function renderWidget(){const id=STEPS[CI].id,el=$('stx');
+ if(id!=='bizmodel'&&id!=='pricing'){el.innerHTML='';el.dataset.s='';return}
+ if(el.dataset.s===id)return;el.dataset.s=id;
+ el.innerHTML=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-chart-bar"></i>${id==='pricing'?'Compare prices':'Unit economics'}</div><div class="row">${id==='pricing'?wIn('c','Cost to deliver one sale (€)')+wIn('f','Fixed costs per month (€)'):wIn('p','Price per sale (€)')+wIn('c','Cost to deliver one sale (€)')}</div>${id==='pricing'?'<div class="row">'+wIn('a','Price option 1 (€)')+wIn('b','Price option 2 (€)')+wIn('d','Price option 3 (€)')+'</div>':''}<div id="wch"></div></div>`;wDraw()}
+function renderMy(){const el=$('mytasks');if(GUEST){el.innerHTML='';return}const id=STEPS[CI].id,L=MY[id]||[];
+ el.innerHTML=L.map((t,i)=>`<div class="tk ${t.d?'done':''}" style="border-style:dashed" onclick="myTog(${i})"><div class="ck">${t.d?'✓':''}</div><div style="flex:1"><div class="tt">${esc(t.t)}</div><div class="td">Your own task</div></div><i class="ti ti-x" style="color:var(--mu)" onclick="event.stopPropagation();myDel(${i})"></i></div>`).join('')+'<div style="margin:8px 2px" id="my-add"><a style="color:var(--mu);font-size:13px;cursor:pointer" onclick="myAdd()">+ Add your own task</a></div>'}
+function myAdd(){$('my-add').innerHTML='<div style="display:flex;gap:8px"><input id="my-in" maxlength="120" placeholder="Your task" style="flex:1" onkeydown="if(event.key===\'Enter\')mySave()"><button class="btn" style="width:auto;padding:8px 14px" onclick="mySave()">Add</button></div>';$('my-in').focus()}
+function mySave(){const t=$('my-in').value.trim();if(!t)return;const id=STEPS[CI].id;(MY[id]=MY[id]||[]).push({t,d:false});renderMy();refresh()}
+function myTog(i){const L=MY[STEPS[CI].id];L[i].d=!L[i].d;renderMy();refresh()}
+function myDel(i){MY[STEPS[CI].id].splice(i,1);renderMy();refresh()}
+const _rt=renderTasks;renderTasks=function(){_rt();renderMy();renderWidget()};
 fcalc();
 document.title=BRAND;
 preview();
