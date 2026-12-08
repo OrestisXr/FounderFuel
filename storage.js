@@ -1,23 +1,24 @@
-// storage.js — login + progress saving with Supabase.
-// Load it AFTER the app's own <script>, and after supabase-js:
+// storage.js — login, logout and progress saving with Supabase.
+// Needs, in this order, before it: supabase-js, then config.js (your project URL + publishable key).
 //   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+//   <script src="config.js"></script>
 //   <script src="storage.js"></script>
 
-const SUPABASE_URL = 'https://vootapinuhxkagmjmyzi.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ZHMzKKE5J_fj0shd05UWjw_YbAoS9Dl'; // public by design; Row Level Security protects the data
-
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const CFG = window.KINITRO || window.KINITRO_CONFIG || { url: '', key: '' };
+let sb = null;
+try { sb = supabase.createClient(CFG.url, CFG.key); } catch (e) { console.error('Supabase is not configured:', e); }
 let SESSION = null;
+let authMode = 'up';
 
 const FF = {
   async load() {
-    if (!SESSION) return null;
+    if (!sb || !SESSION) return null;
     const { data, error } = await sb.from('progress').select('data').eq('user_id', SESSION.user.id).maybeSingle();
     if (error) throw error;
     return data ? data.data : null;
   },
   async save(state) {
-    if (!SESSION) return;
+    if (!sb || !SESSION) return;
     const { error } = await sb.from('progress').upsert({
       user_id: SESSION.user.id,
       data: state,
@@ -27,6 +28,11 @@ const FF = {
   },
 };
 
+// A copy is also kept in this browser, so a failed sync never makes you retype your idea here.
+const LS_KEY = () => 'kinitro_progress_' + (SESSION ? SESSION.user.id : '');
+const saveLocal = (state) => { try { localStorage.setItem(LS_KEY(), JSON.stringify(state)); } catch (e) {} };
+const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS_KEY())); } catch (e) { return null; } };
+
 // ---- what gets saved ----
 function snapshot() {
   const vx = S.validate.k.find((x) => x.id === 'st_vx');
@@ -35,6 +41,7 @@ function snapshot() {
     done: [...DONE],
     fc: FC,
     vx: vx ? vx.t : null,
+    trial: TRIAL,
   };
 }
 
@@ -44,9 +51,10 @@ function hydrate(s) {
   DONE.clear();
   (s.done || []).forEach((id) => DONE.add(id));
   FC = s.fc || null;
+  TRIAL = s.trial || new Date().toISOString(); // accounts from before trials get their 2 weeks from now
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
   if (s.vx) {
-    S.validate.k.splice(1, 0, T('st_vx', s.vx, 'Detected by the roast. Get evidence for this before spending money.', 25));
+    S.validate.k.splice(1, 0, T('st_vx', s.vx, 'From your roast. Get evidence for this before spending money.', 25));
   }
   return true;
 }
@@ -63,23 +71,44 @@ function fillForm() {
   );
 }
 
-// ---- save automatically after every change (debounced) ----
+// ---- saving: debounced after every change, immediate after profile changes ----
 let saveTimer;
+async function saveNow() {
+  if (!SESSION || !P.n) return;
+  clearTimeout(saveTimer);
+  const state = snapshot();
+  saveLocal(state);
+  try { await FF.save(state); }
+  catch (e) { console.error(e); toast('Could not save to your account: ' + (e.message || 'unknown error')); }
+}
 function scheduleSave() {
   if (!SESSION || !P.n) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => FF.save(snapshot()).catch(console.error), 800);
+  saveTimer = setTimeout(saveNow, 500);
 }
 const _refresh = refresh;
-refresh = function () {
-  _refresh();
-  scheduleSave();
+refresh = function () { _refresh(); scheduleSave(); };
+const _startApp = startApp;
+startApp = function () {
+  _startApp();
+  if (!GUEST) { if (!TRIAL) TRIAL = new Date().toISOString(); guestUI(); saveNow(); }
 };
 
-// ---- screens: landing -> auth -> onboarding -> app ----
+// ---- screens: home -> auth -> onboarding -> app ----
+function renderAuth() {
+  const up = authMode === 'up';
+  $('au-title').textContent = up ? 'Create your account' : 'Welcome back';
+  $('au-sub').textContent = up ? 'So your progress, XP and badges are saved.' : 'Log in to continue your journey.';
+  $('au-go').textContent = up ? 'Create account' : 'Log in';
+  $('au-altq').textContent = up ? 'Already have an account?' : 'New here?';
+  $('au-alt').textContent = up ? 'Log in' : 'Create an account';
+  $('au-err').textContent = '';
+}
+function openAuth(mode) { authMode = mode; renderAuth(); show('auth'); }
+
 show = function (x) {
   if (x === 'land') { preview(); return; }
-  if (x === 'ob' && !SESSION) x = 'auth';
+  if (x === 'ob' && !SESSION) { authMode = 'up'; renderAuth(); x = 'auth'; }
   ['auth', 'ob', 'app'].forEach((s) => {
     const el = document.getElementById('s-' + s);
     if (el) el.classList.toggle('on', s === x);
@@ -89,22 +118,25 @@ show = function (x) {
 document.body.insertAdjacentHTML('beforeend', `
 <div id="s-auth" class="scr"><div class="ob">
   <button class="back" onclick="show('land')">← Back</button>
-  <div class="h1">Create your account</div>
-  <div class="sub">So your progress, XP and badges are saved.</div>
+  <div class="h1" id="au-title"></div>
+  <div class="sub" id="au-sub"></div>
   <div class="card">
     <div class="f"><label>Email</label><input id="au-email" type="email" autocomplete="email"></div>
     <div class="f"><label>Password</label><input id="au-pass" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
     <div class="err" id="au-err"></div>
-    <button class="btn" onclick="authGo('up')">Create account</button>
-    <button class="btn g" style="margin-top:8px" onclick="authGo('in')">I already have an account</button>
+    <button class="btn" id="au-go" onclick="authGo(authMode)"></button>
+    <div class="mu" style="text-align:center;margin-top:14px"><span id="au-altq"></span> <a id="au-alt" style="color:var(--cy);cursor:pointer;font-weight:600" onclick="openAuth(authMode==='up'?'in':'up')"></a></div>
   </div>
 </div></div>`);
+$('au-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') authGo(authMode); });
+renderAuth();
 
 async function authGo(mode) {
   const email = $('au-email').value.trim();
   const password = $('au-pass').value;
   const err = $('au-err');
   err.textContent = '';
+  if (!sb) { err.textContent = 'Login is not configured yet (config.js is missing or wrong).'; return; }
   if (!email || password.length < 8) {
     err.textContent = 'Enter your email and a password of at least 8 characters.';
     return;
@@ -113,34 +145,55 @@ async function authGo(mode) {
     mode === 'up'
       ? await sb.auth.signUp({ email, password })
       : await sb.auth.signInWithPassword({ email, password });
-  if (error) { err.textContent = error.message; return; }
+  if (error) {
+    const m = (error.message || '').toLowerCase();
+    err.textContent =
+      m.includes('invalid login') ? 'Wrong email or password, or there is no account with this email. New here? Create an account.' :
+      m.includes('already registered') ? 'An account with this email already exists. Log in instead.' :
+      m.includes('email not confirmed') ? 'Please confirm your email first, then log in.' :
+      error.message;
+    return;
+  }
+  if (mode === 'up' && data.user && data.user.identities && data.user.identities.length === 0) {
+    err.textContent = 'An account with this email already exists. Log in instead.'; return;
+  }
   if (!data.session) { err.textContent = 'Check your email to confirm your account, then log in.'; return; }
   SESSION = data.session;
+  $('au-pass').value = '';
   await afterAuth();
 }
 
 async function afterAuth() {
-  let saved = null;
-  try { saved = await FF.load(); } catch (e) { console.error(e); }
+  let saved = null, loadErr = '';
+  try { saved = await FF.load(); } catch (e) { console.error(e); loadErr = e.message || 'unknown error'; }
+  if (!saved) saved = loadLocal();
   if (hydrate(saved)) {
     SEEN = new Set(PH.map((_, i) => i).filter(phDone)); // no badge toasts for old progress
     fillForm();
     startApp();
+    go('home'); // returning users land on Home, never on the idea form
   } else {
+    if (!loadErr) toast('Account created. Now tell us about your idea.');
+    $('ob-err').textContent = loadErr ? 'We could not load your saved progress (' + loadErr + ').' : '';
     show('ob');
   }
 }
 
-// logout icon in the sidebar
-document.querySelector('.ti-logout').onclick = async () => {
-  await sb.auth.signOut();
-  SESSION = null; P = {}; FC = null; DONE.clear(); SEEN = new Set();
+async function doLogout() {
+  if (sb) await sb.auth.signOut();
+  SESSION = null; P = {}; FC = null; TRIAL = null; DONE.clear(); SEEN = new Set(); BV = '';
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
+  ['o-name', 'o-idea'].forEach((id) => { $(id).value = ''; });
+  $('o-country').value = '';
+  document.querySelectorAll('.bo').forEach((o) => o.classList.remove('sel'));
   show('land');
-};
+}
+document.querySelector('.ti-logout').onclick = doLogout;
+$('tb-logout').onclick = doLogout;
 
 // returning users skip the landing page
 (async () => {
+  if (!sb) return;
   const { data } = await sb.auth.getSession();
   SESSION = data.session;
   if (SESSION) await afterAuth();

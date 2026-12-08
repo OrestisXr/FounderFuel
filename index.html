@@ -165,17 +165,17 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
    <div class="ni" id="n-ach" onclick="go('ach')"><i class="ti ti-trophy"></i>Achievements</div>
    <div class="ni" id="n-profile" onclick="editProfile()"><i class="ti ti-user-edit"></i>Edit profile</div>
   </div>
-  <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div><i class="ti ti-logout" id="lo-out" style="cursor:pointer;color:var(--mu);font-size:18px;display:none" onclick="show('land')"></i><i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="show('ob')"></i></div>
+  <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div><i class="ti ti-logout" id="lo-out" style="cursor:pointer;color:var(--mu);font-size:18px;display:none" onclick="show('land')"></i><i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="openAuth('in')"></i></div>
  </aside>
- <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px;margin-left:auto" onclick="show('ob')">Create free account</button></div>
- <div class="gate" id="gate"><div class="c"><i class="ti ti-lock" style="font-size:32px;color:var(--cy)"></i><div style="font-size:18px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="show('ob')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="show('ob')">I already have an account</div></div></div>
+ <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn gh" id="tb-login" style="width:auto;padding:7px 14px" onclick="openAuth('in')">Log in</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px" onclick="openAuth('up')">Create free account</button><button class="btn gh" id="tb-logout" style="width:auto;padding:7px 14px;display:none" onclick="logout()">Log out</button></div></div>
+ <div class="gate" id="gate"><div class="c"><i class="ti ti-lock" style="font-size:32px;color:var(--cy)"></i><div style="font-size:18px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="openAuth('up')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="openAuth('in')">I already have an account</div></div></div>
  <div class="pgw" id="pgw">
   <div id="pg-home" class="pg on">
 
  <div class="hero"><div class="eyebrow">For first-time founders</div><h1>The worst business is the one that <em>never started.</em></h1>
   <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
   <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
-  <div class="acts" style="margin-top:1.4rem"><button class="btn" id="h-c1" onclick="show('ob')">Start for free →</button><button class="btn gh" id="h-c2" onclick="go('ov')">Preview the app</button></div>
+  <div class="acts" style="margin-top:1.4rem"><button class="btn" id="h-c1" onclick="openAuth('up')">Start for free →</button><button class="btn gh" id="h-c2" onclick="go('ov')">Preview the app</button></div>
   <div id="h-note" style="font-size:12px;color:var(--mu);margin-top:12px">No credit card required · <a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a></div></div>
  <div class="sec" id="l-steps"><h2>From idea to first customer, in five steps</h2><p>The AI organises the work. You do the real work in the real world.</p>
   <div class="g5">
@@ -189,14 +189,14 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>No credit card to get started.</p>
   <div class="g">
    <div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>3 AI guidance requests / month<br>1 roast / month<br>Full journey view<button class="btn gh" id="pr-free" onclick="choose('free')">Start free</button></div>
-   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" onclick="choose('founder')">Choose Founder</button></div>
+   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div><div style="color:var(--gr);font-weight:600;font-size:13px;margin-bottom:6px">First 2 weeks free, no card needed</div>Unlimited AI guidance<br>Unlimited roasts<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" id="pr-fn" onclick="choose('founder')">Start 2-week free trial</button></div>
    <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>2 months free<br>Priority support<br>Early access to new features<button class="btn gh" onclick="choose('yearly')">Choose Yearly</button></div>
   </div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders</div>
 
   </div>
   <div id="pg-ov" class="pg"><div class="pt" id="hi"></div><div class="ps2">Your journey from idea to first customer. Progress, next move and achievements, all in one place.</div>
-   <div class="c" id="gbanner" style="margin-bottom:16px;border-color:var(--cy);flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>You're previewing the app.</b><div class="mu" style="margin-top:2px">Create a free account to save your progress and unlock every step.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="show('ob')">Create free account</button></div>
+   <div class="c" id="gbanner" style="margin-bottom:16px;border-color:var(--cy);flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>You're previewing the app.</b><div class="mu" style="margin-top:2px">Create a free account to save your progress and unlock every step.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="openAuth('up')">Create free account</button></div>
    <div class="c" style="margin-bottom:16px"><div class="ch"><i class="ti ti-route"></i>Your path</div><div id="path-d"></div></div>
    <div class="gr3">
     <div class="c"><div class="ch"><i class="ti ti-chart-donut"></i>Overall progress</div><div class="big" id="o1">0%</div><div class="bar"><i id="obar" style="width:0"></i></div><div class="mu" id="o1s"></div><div class="lk2" onclick="go('journey')">Open journey →</div></div>
@@ -247,7 +247,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 // Change the product name here, in ONE place.
 const BRAND='Kinitro';
 
-let P={},BV='',PS='investor',CI=0,PG='ov',FC=null,GUEST=true,SEEN=new Set();const DONE=new Set();
+let P={},BV='',PS='investor',CI=0,PG='ov',FC=null,GUEST=true,AUTHMODE='up',SEEN=new Set();const DONE=new Set();
 const $=id=>document.getElementById(id);
 function show(x){if(x==='land'){preview();return}['ob','app'].forEach(s=>$('s-'+s).classList.toggle('on',s===x))}
 function sc(id){$(id).scrollIntoView({behavior:'smooth'})}
@@ -273,15 +273,21 @@ function xp(){let x=0;STEPS.forEach(s=>s.k.forEach(t=>{if(DONE.has(t.id))x+=t.x}
 function selB(el,v){document.querySelectorAll('.bo').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');BV=v}
 function selP(p){PS=p;['investor','competitor','friend'].forEach(x=>$('pe-'+x).classList.toggle('sel',x===p))}
 // Guest preview: the app is visible, but everything except Overview is gated.
+function openAuth(mode){AUTHMODE=mode;show('ob')}
+function logout(){show('land')}
 function gate(){$('pgw').classList.toggle('wide',PG==='home');const on=GUEST&&PG!=='ov'&&PG!=='home';$('gate').style.display=on?'flex':'none';$('pgw').classList.toggle('gated',on)}
+let TRIAL=null;const TRIAL_DAYS=14;
+function trialLeft(){if(!TRIAL)return 0;return Math.max(0,Math.ceil((new Date(TRIAL).getTime()+TRIAL_DAYS*864e5-Date.now())/864e5))}
+function planName(){if(GUEST)return 'Preview';const d=trialLeft();return d>0?'Founder trial · '+d+(d===1?' day':' days')+' left':'Free'}
 function guestUI(){
  $('gbanner').style.display=GUEST?'flex':'none';
  $('lo-out').style.display=GUEST?'none':'';$('lo-in').style.display=GUEST?'':'none';
- $('pl').textContent=GUEST?'Preview':'Free';$('tb-cta').style.display=GUEST?'':'none';
- $('h-c1').textContent=GUEST?'Start for free →':'Go to my journey →';$('h-c1').onclick=()=>GUEST?show('ob'):go('journey');
+ $('pl').textContent=planName();$('tb-cta').style.display=GUEST?'':'none';$('tb-login').style.display=GUEST?'':'none';$('tb-logout').style.display=GUEST?'none':'';
+ $('h-c1').textContent=GUEST?'Start for free →':'Go to my journey →';$('h-c1').onclick=()=>GUEST?openAuth('up'):go('journey');
  $('h-c2').textContent=GUEST?'Preview the app':'Open overview';
  $('h-note').innerHTML=(GUEST?'No credit card required':'Welcome back, '+esc(P.n))+' · <a onclick="sc(\'l-price\')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a>';
- $('pr-free').textContent=GUEST?'Start free':'Your current plan';$('pr-free').disabled=!GUEST;
+ $('pr-free').textContent=GUEST?'Start free':'Go to my journey';
+ {const d=trialLeft();$('pr-fn').textContent=GUEST?'Start 2-week free trial':(d>0?'Trial active · '+d+' days left':'Choose Founder');$('pr-fn').disabled=!GUEST&&d>0}
  if(GUEST){$('av').textContent='?';$('nm').textContent='Guest';$('hi').textContent='Welcome to '+BRAND;
   $('idea').textContent='Create an account to add your idea and get a plan built around it.';$('imeta').textContent='';
   $('jidea').textContent='A preview of your journey from idea to first customer.'}
@@ -292,7 +298,7 @@ function applyProfile(){const n=P.n,idea=P.idea;$('av').textContent=n[0].toUpper
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;$('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m}
 function fillProfile(){$('p-country').innerHTML=$('o-country').innerHTML;$('p-commit').innerHTML=$('o-commit').innerHTML;$('p-market').innerHTML=$('o-market').innerHTML;
  $('p-name').value=P.n||'';$('p-country').value=P.c||'';$('p-commit').value=P.cm||'full-time';$('p-market').value=P.m||'local';$('p-budget').value=P.b||'€1k–€5k';$('p-idea').value=P.idea||'';$('p-err').textContent=''}
-function editProfile(){if(GUEST||!P.n){show('ob');return}if(PG!=='profile')PREV=PG;fillProfile();go('profile');history.pushState({p:'profile'},'');PROFILE_OPEN=true}
+function editProfile(){if(GUEST||!P.n){openAuth('up');return}if(PG!=='profile')PREV=PG;fillProfile();go('profile');history.pushState({p:'profile'},'');PROFILE_OPEN=true}
 function closeProfile(){PROFILE_OPEN=false;go(PREV||'ov')}
 function leaveProfile(){const had=PROFILE_OPEN;closeProfile();if(had&&history.state&&history.state.p==='profile')history.back()}
 function saveProfile(){const g=id=>$(id).value.trim(),n=g('p-name'),c=g('p-country'),idea=g('p-idea');
@@ -345,7 +351,7 @@ function nextBar(){const el=$('nextbar'),s=STEPS[CI];
  if(GUEST||!sdone(s)){el.style.display='none';return}
  const nx=STEPS[CI+1];el.style.display='block';
  el.innerHTML='<div class="c" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;border-color:var(--gr);background:var(--gd)"><div style="flex:1;min-width:200px"><b>Step complete.</b><div class="mu">'+(nx?'Ready for the next one?':'You finished every step. Claim your first customer on the Overview when it happens.')+'</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="'+(nx?'openStep('+(CI+1)+')':"go('ov')")+'">'+(nx?'Next step: '+nx.t+' →':'Back to overview')+'</button></div>'}
-function choose(plan){if(GUEST){show('ob');return}if(plan==='free'){go('journey');return}toast('Paid plans are not available yet. You are on the free plan for now.')}
+function choose(plan){if(GUEST){openAuth('up');return}if(plan==='free'){go('journey');return}toast(plan==='founder'&&trialLeft()>0?'Your free trial is active. Paid plans will open when it ends.':'Paid plans are not available yet. You are on the free plan for now.')}
 function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck">${DONE.has(t.id)?'✓':''}</div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('');nextBar()}
 function tog(id){if(GUEST)return;const t=STEPS[CI].k.find(z=>z.id===id);
  if(DONE.has(id))DONE.delete(id);else{DONE.add(id);if(t.x>=25)toast('+'+t.x+' XP · real-world action')}
@@ -419,6 +425,7 @@ document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=BRAND);
 
 <!-- Login + progress saving. Fill in your Supabase URL and anon key inside storage.js -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
 <script src="storage.js"></script>
 </body>
 </html>
