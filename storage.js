@@ -169,10 +169,10 @@ async function authGo(mode) {
   if (!data.session) { err.textContent = 'Check your email to confirm your account, then log in.'; return; }
   SESSION = data.session;
   $('au-pass').value = '';
-  await afterAuth();
+  await afterAuth(mode);
 }
 
-async function afterAuth() {
+async function afterAuth(mode) {
   let saved = null, loadErr = '';
   try { saved = await FF.load(); } catch (e) { console.error(e); loadErr = e.message || 'unknown error'; }
   if (!saved) saved = loadLocal();
@@ -182,7 +182,7 @@ async function afterAuth() {
     startApp();
     go('home'); // returning users land on Home, never on the idea form
   } else {
-    if (!loadErr) toast('Account created. Now tell us about your idea.');
+    if (!loadErr) toast(mode === 'up' ? 'Account created. Now tell us about your idea.' : 'Logged in. This account has no saved idea yet, so tell us about it once.');
     $('ob-err').textContent = loadErr ? 'We could not load your saved progress (' + loadErr + ').' : '';
     show('ob');
   }
