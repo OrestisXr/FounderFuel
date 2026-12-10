@@ -37,7 +37,7 @@ const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS_KEY())
 function snapshot() {
   const vx = S.validate.k.find((x) => x.id === 'st_vx');
   return {
-    profile: { n: P.n, c: P.c, idea: P.idea, cm: P.cm, m: P.m, b: P.b },
+    profile: { n: P.n, c: P.c, idea: P.idea, cm: P.cm, m: P.m, b: P.b, t: P.t || '' },
     done: [...DONE],
     fc: FC,
     vx: vx ? vx.t : null,
@@ -73,6 +73,7 @@ function fillForm() {
   $('o-country').value = P.c;
   $('o-commit').value = P.cm;
   $('o-market').value = P.m;
+  $('o-type').value = P.t || '';
   $('o-idea').value = P.idea;
   BV = P.b;
   document.querySelectorAll('.bo').forEach((o) =>

@@ -142,7 +142,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <div class="h1">Tell us about your idea</div><div class="sub">A few details so every step is built around your country, budget and idea.</div>
  <div class="card"><div class="cl">Who are you?</div>
   <div class="row f"><div><label>First name</label><input id="o-name" placeholder="e.g. Alex"></div><div><label>Country</label><select id="o-country"><option value="">Select...</option><option>Greece</option><option>Cyprus</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Ireland</option><option>Sweden</option><option>Finland</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other</option></select></div></div>
-  <div class="row"><div><label>Commitment</label><select id="o-commit"><option value="full-time">Full-time</option><option value="side hustle">Side hustle</option><option value="side now, full-time soon">Side → full-time</option></select></div><div><label>Target market</label><select id="o-market"><option value="local">Local</option><option value="national">National</option><option value="European">European</option><option value="global">Global</option></select></div></div></div>
+  <div class="row"><div><label>Commitment</label><select id="o-commit"><option value="full-time">Full-time</option><option value="side hustle">Side hustle</option><option value="side now, full-time soon">Side → full-time</option></select></div><div><label>Target market</label><select id="o-market"><option value="local">Local</option><option value="national">National</option><option value="European">European</option><option value="global">Global</option></select></div></div><div class="f"><label>Type of business</label><select id="o-type"><option value="">Select... (optional)</option><option value="online">Software or online service</option><option value="product">Physical product</option><option value="local">Local shop or service</option><option value="creator">Content or creator</option><option value="other">Something else</option></select></div></div>
  <div class="card"><div class="cl">Your idea <span style="font-weight:400;color:var(--mu)">(write in any language)</span></div><textarea id="o-idea" placeholder="e.g. A SaaS tool for small gyms to manage memberships, €49/month, targeting independent gym owners in Europe."></textarea></div>
  <div class="card"><div class="cl">Investment budget</div><div class="bg">
   <div class="bo" onclick="selB(this,'€0–€1k')">€0 – €1k</div><div class="bo" onclick="selB(this,'€1k–€5k')">€1k – €5k</div><div class="bo" onclick="selB(this,'€5k–€20k')">€5k – €20k</div><div class="bo" onclick="selB(this,'€20k–€100k')">€20k – €100k</div><div class="bo" onclick="selB(this,'€100k+')">€100k+</div></div></div>
@@ -221,6 +221,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   <div id="pg-profile" class="pg"><div class="pt">Edit profile</div><div class="ps2">Changes apply to your whole journey and to the AI right away.</div>
    <div class="card" style="max-width:640px"><div class="row f"><div><label>First name</label><input id="p-name"></div><div><label>Country</label><select id="p-country"></select></div></div>
     <div class="row f"><div><label>Commitment</label><select id="p-commit"></select></div><div><label>Target market</label><select id="p-market"></select></div></div>
+    <div class="f"><label>Type of business</label><select id="p-type"></select></div>
     <div class="f"><label>Investment budget</label><select id="p-budget"><option>€0–€1k</option><option>€1k–€5k</option><option>€5k–€20k</option><option>€20k–€100k</option><option>€100k+</option></select></div>
     <div class="f"><label>Your idea</label><textarea id="p-idea" style="min-height:110px"></textarea></div>
     <div class="err" id="p-err"></div>
@@ -298,20 +299,20 @@ function preview(){GUEST=true;PG='home';show('app');guestUI();refresh();go('home
 let PREV='ov',PROFILE_OPEN=false;
 function applyProfile(){const n=P.n,idea=P.idea;$('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;$('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m}
-function fillProfile(){$('p-country').innerHTML=$('o-country').innerHTML;$('p-commit').innerHTML=$('o-commit').innerHTML;$('p-market').innerHTML=$('o-market').innerHTML;
- $('p-name').value=P.n||'';$('p-country').value=P.c||'';$('p-commit').value=P.cm||'full-time';$('p-market').value=P.m||'local';$('p-budget').value=P.b||'€1k–€5k';$('p-idea').value=P.idea||'';$('p-err').textContent=''}
+function fillProfile(){$('p-country').innerHTML=$('o-country').innerHTML;$('p-commit').innerHTML=$('o-commit').innerHTML;$('p-market').innerHTML=$('o-market').innerHTML;$('p-type').innerHTML=$('o-type').innerHTML;
+ $('p-name').value=P.n||'';$('p-country').value=P.c||'';$('p-commit').value=P.cm||'full-time';$('p-market').value=P.m||'local';$('p-type').value=P.t||'';$('p-budget').value=P.b||'€1k–€5k';$('p-idea').value=P.idea||'';$('p-err').textContent=''}
 function editProfile(){if(GUEST||!P.n){openAuth('up');return}if(PG!=='profile')PREV=PG;fillProfile();go('profile');history.pushState({p:'profile'},'');PROFILE_OPEN=true}
 function closeProfile(){PROFILE_OPEN=false;go(PREV||'ov')}
 function leaveProfile(){const had=PROFILE_OPEN;closeProfile();if(had&&history.state&&history.state.p==='profile')history.back()}
 function saveProfile(){const g=id=>$(id).value.trim(),n=g('p-name'),c=g('p-country'),idea=g('p-idea');
  if(!n||!c||!idea){$('p-err').textContent='Name, country and idea are required.';return}
- P={n,c,idea,cm:g('p-commit'),m:g('p-market'),b:g('p-budget')};BV=P.b;applyProfile();guestUI();refresh();toast('Profile updated');leaveProfile()}
+ P={n,c,idea,cm:g('p-commit'),m:g('p-market'),b:g('p-budget'),t:g('p-type')};BV=P.b;applyType();applyProfile();guestUI();refresh();toast('Profile updated');leaveProfile()}
 window.addEventListener('popstate',()=>{if(PROFILE_OPEN)closeProfile()});
 function startApp(){
  const g=id=>$(id).value.trim(),n=g('o-name'),c=g('o-country'),idea=g('o-idea');
  const miss=!n?'your name':!c?'your country':!idea?'your idea':!BV?'an investment budget':'';
  if(miss){$('ob-err').textContent='Please add '+miss+' to continue.';return}
- $('ob-err').textContent='';P={n,c,idea,cm:g('o-commit'),m:g('o-market'),b:BV};GUEST=false;
+ $('ob-err').textContent='';P={n,c,idea,cm:g('o-commit'),m:g('o-market'),b:BV,t:g('o-type')};GUEST=false;applyType();
  $('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;
  $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
@@ -366,7 +367,7 @@ async function cc(sys,usr){
  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify({system:sys,user:usr})});
  const d=await r.json();if(!r.ok){throw new Error(d.error==='Server is not configured'?'The AI is not connected yet: the API key is missing on the server.':(d.error||'Request failed'))}return d.text}
 const LN=()=>` LANGUAGE: Reply in the same language the founder used to write their idea (${P.idea}). If their latest input is in a different language, use that one instead. Keep any JSON keys exactly as specified in English; only the values are in the founder's language.`;
-const SYS=()=>`You are ${BRAND}, a brutally honest business advisor for first-time founders. Founder: ${P.n}, country: ${P.c}, budget: ${P.b}, market: ${P.m}, commitment: ${P.cm}. Idea: ${P.idea}. Be specific to ${P.c}'s economy, culture and legal system. Respect the budget. No bullet points, no markdown, short paragraphs, under 300 words. End with one specific action for this week.`+LN();
+const SYS=()=>`You are ${BRAND}, a brutally honest business advisor for first-time founders. Founder: ${P.n}, country: ${P.c}, budget: ${P.b}, market: ${P.m}, commitment: ${P.cm}, business type: ${TYPES[P.t]||'not specified'}. Idea: ${P.idea}. Be specific to ${P.c}'s economy, culture and legal system. Respect the budget. No bullet points, no markdown, short paragraphs, under 300 words. End with one specific action for this week.`+LN();
 const G={idea:'Help me sharpen this idea: restate it in one sentence, name the specific target customer and the problem, and point out the biggest assumption.',validate:'Create a validation plan: who to talk to, where to find them, and 3 specific interview questions that do not pitch the solution.',bizmodel:'Suggest the best revenue model, what to charge, and rough unit economics.',setup:'Give the legal structure, registration steps, taxes and first-30-days checklist for my country. Flag what needs a professional.',customers:'Define the ideal first customer, 5 specific places to find them, and the best channel for my budget.',pricing:'Recommend a specific price range with rough margins and the biggest pricing mistake in this market.',launch_a:'What is the minimum setup I need to take a first payment and deliver? Be specific to my business type.',launch_b:'Give a day-by-day 7-day launch plan with real outreach and a draft first message.'};
 async function runAI(){if(GUEST)return;$('aib').disabled=true;$('ail').classList.add('on');$('aio').style.display='none';
  try{$('aitx').textContent=await cc(SYS(),G[STEPS[CI].id])}catch(e){$('aitx').textContent='Error: '+e.message}
@@ -391,7 +392,7 @@ async function runRoast(){if(GUEST)return;const as=$('r-as').value.trim(),p=PERS
 // ---- optional tools: SWOT, market overview, financial calculator (none affect progress) ----
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const pj=t=>{try{return JSON.parse(t.replace(/^```(?:json)?\s*|\s*```$/g,'').trim())}catch(e){const m=t.match(/\{[\s\S]*\}/);try{return m?JSON.parse(m[0]):null}catch(e2){return null}}};
-const ctx=()=>`You are ${BRAND}, a brutally honest advisor for first-time founders. Founder context: country ${P.c}, budget ${P.b}, target market ${P.m}, commitment ${P.cm}. Idea: ${P.idea}. Return ONLY valid JSON, with no markdown and no text outside the JSON.`+LN();
+const ctx=()=>`You are ${BRAND}, a brutally honest advisor for first-time founders. Founder context: country ${P.c}, budget ${P.b}, target market ${P.m}, commitment ${P.cm}. Business type: ${TYPES[P.t]||'not specified'}. Idea: ${P.idea}. Return ONLY valid JSON, with no markdown and no text outside the JSON.`+LN();
 const li=(x,a,b)=>typeof x==='string'?'<li>'+esc(x)+'</li>':'<li><b>'+esc(x&&x[a])+'</b>: '+esc(x&&x[b])+'</li>';
 const ul=(arr,a,b)=>'<ul>'+(Array.isArray(arr)?arr:[]).map(x=>li(x,a,b)).join('')+'</ul>';
 async function runTool(btnId,ldId,outId,sys,usr,render,key){
@@ -488,7 +489,7 @@ const DELIV={
  setup:{n:'Paperwork checklist for your country',p:()=>`List, in order, the registrations, documents and offices a first-time founder typically needs to legally start this kind of business in ${P.c}. For each: what it is, which type of office or authority handles it, and what to prepare. Do not state exact fees, deadlines or legal thresholds unless you are certain; where unsure, say "check on the official site" and name which official body. End by saying rules change and to confirm with an accountant.`},
  customers:{n:'First outreach messages',p:'Write 3 short first-contact messages (email or DM) to potential first customers for this idea, each under 80 words, each asking for a short conversation or a small commitment, none sounding like a mass blast. Add one line on where to find the first 20 people.'}
 };
-const DSYS=()=>`You are ${BRAND}, an honest advisor for first-time founders. Founder: ${P.n}, country ${P.c}, budget ${P.b}, target market ${P.m}, time commitment ${P.cm}. Idea: ${P.idea}. Write plain text only: no markdown symbols (no #, no **), simple headings on their own line, numbered lines where useful. Never invent statistics, prices or legal facts; say when you are unsure.`+LN();
+const DSYS=()=>`You are ${BRAND}, an honest advisor for first-time founders. Founder: ${P.n}, country ${P.c}, budget ${P.b}, target market ${P.m}, time commitment ${P.cm}. Business type: ${TYPES[P.t]||'not specified'}. Idea: ${P.idea}. Write plain text only: no markdown symbols (no #, no **), simple headings on their own line, numbered lines where useful. Never invent statistics, prices or legal facts; say when you are unsure.`+LN();
 function renderExtra(){const el=$('stx2'),id=STEPS[CI].id;if(GUEST){el.innerHTML='';el.dataset.s='';return}
  if(el.dataset.s===id)return;el.dataset.s=id;let o='';const d=DELIV[id];
  if(d){o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-file-text"></i>Ready-made: ${d.n}</div><div class="mu" style="font-size:13px;margin-bottom:8px">Built from your idea. Edit it before you use it.</div><button class="btn o" id="dv-b" style="width:auto;padding:9px 16px" onclick="runDeliv()">${DEL[id]?'Regenerate':'Create it'}</button><div class="ld" id="dv-ld">Writing...</div><div id="dv-o" style="display:none"><div id="dv-t" style="white-space:pre-wrap;line-height:1.6;font-size:14px;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvCopy()">Copy</button><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvSave()">Download .txt</button></div></div></div>`}
@@ -526,6 +527,19 @@ function histView(k,i){const e=HIST[k][i];if(!e)return;
  $(HOUT[k]).scrollIntoView({behavior:'smooth',block:'nearest'})}
 function histDel(k,i){HIST[k].splice(i,1);histRender(k);refresh()}
 function histAll(){['swot','market','roast'].forEach(histRender)}
+
+const TYPES={online:'software or online service',product:'physical product',local:'local shop or service',creator:'content or creator business'};
+const TYPED={
+ st_s2:{product:['Register your business','Including any product, safety or labelling rules for what you sell.'],local:['Register your business and check permits','Licences, health or safety rules and local permits for your type of business.'],creator:['Register your business or freelance status','Check what your country requires before you earn income.']},
+ st_s3:{online:['Sort your tax obligations','VAT on digital services, income tax, deadlines.'],product:['Sort your tax obligations','VAT, import duties if you source abroad, income tax.'],local:['Sort your tax obligations','VAT, income tax, local taxes, deadlines.'],creator:['Sort your tax obligations','Income tax, VAT thresholds for creators, deadlines.']},
+ st_s4:{online:['Open a business bank account','Plus a payment provider so you can charge customers.'],product:['Open a business account and line up a supplier','Separate your money, and agree prices and delivery with a supplier.'],local:['Open a business bank account and secure your location','Separate your money, and sort the lease or space you will operate from.'],creator:['Open a business bank account','And set up how platforms or sponsors will pay you.']},
+ st_c1:{local:['Define your ideal local customer','Who lives or works close enough to become a regular?'],creator:['Define your audience','Who will follow or pay, and why?']},
+ st_c2:{online:['Find where they spend time online','Communities, forums, LinkedIn, newsletters.'],product:['Find where they shop and spend time','Marketplaces, shops, social platforms, events.'],local:['Find where they are in your area','Streets, groups, partner businesses, local events.'],creator:['Find where they spend time','Platforms and communities they already use.']},
+ st_c3:{product:['Build a list of 20 potential buyers or stockists','Real people or shops you can contact.'],local:['List 20 people or places you can reach this week','Neighbours, nearby businesses, local groups.'],creator:['Build a list of 20 people to reach out to','Potential first followers, collaborators or sponsors.']},
+ st_c4:{online:['Choose your main channel','Landing page and waitlist, outreach, or communities.'],product:['Choose your main sales channel','Own shop, marketplace, retailers, or direct.'],local:['Choose how you will be found locally','Footfall, local groups, partnerships, referrals.'],creator:['Choose your main platform','Pick one platform and a posting rhythm you can keep.']}
+};
+const BASETXT={};
+function applyType(){['setup','customers'].forEach(sid=>S[sid].k.forEach(t=>{if(!BASETXT[t.id])BASETXT[t.id]=[t.t,t.d];const o=(TYPED[t.id]||{})[P.t],b=BASETXT[t.id],v=o||b;t.t=v[0];t.d=v[1]}));if(typeof renderTasks==='function'&&typeof CI!=='undefined'&&!GUEST){try{renderTasks()}catch(e){}}}
 fcalc();
 document.title=BRAND;
 preview();
