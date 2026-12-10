@@ -433,7 +433,7 @@ function icDraw(sp){const el=$(sp.id);if(!el)return;const svg=el.querySelector('
  let lo=Math.min(...ys),hi=Math.max(...ys);if(hi===lo)hi=lo+1;const pad=(hi-lo)*.08;if(lo<0)lo-=pad;hi+=pad;const Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),cid=sp.id+'c';
  let g=`<defs><clipPath id="${cid}"><rect x="${L}" y="${T-4}" width="${PW}" height="${H-T-B+8}"/></clipPath></defs>`;
  icTicks(lo,hi,5).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd,#e3e8ef)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${sp.fmtY(v)}</text>`});
- icTicks(a,b,6).forEach(v=>{if(sp.xi&&v%1)return;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${H-B}" y2="${H-B+4}" stroke="var(--mu)"/><text x="${X(v)}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="var(--mu)">${Math.round(v*100)/100}</text>`});
+ (sp.xlab?sp.xlab.map((_,i)=>i+1):icTicks(a,b,6)).forEach(v=>{if(sp.xi&&v%1)return;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${H-B}" y2="${H-B+4}" stroke="var(--mu)"/><text x="${X(v)}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="var(--mu)">${sp.xlab?esc(String(sp.xlab[v-1]??'')):Math.round(v*100)/100}</text>`});
  g+=`<text x="${L+PW/2}" y="${H-3}" text-anchor="middle" font-size="11" fill="var(--mu)">${sp.xl}</text><g clip-path="url(#${cid})">`;
  if(sp.bars){const bw=Math.max(1.5,PW/(b-a)*.7);sp.bars.forEach((v,i)=>{const x=i+1;if(x<a-1||x>b+1)return;const y0=Y(0),y1=Y(v);g+=`<rect x="${X(x)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${v>=0?'#1B7F4B':'#D85A30'}" rx="2"/>`})}
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mu)" stroke-width="1.2"/>`;
@@ -480,7 +480,11 @@ function fcharts(p,v,x,s,b,m,eur,gl,gr,sp){
   const M=36,sl=t=>s*Math.pow(1+g,t),pr3=[...Array(M).keys()].map(t=>sl(t)*m-x);let c3=0;const cum3=pr3.map(z=>c3+=z);
   const mk=[];if(fp)mk.push({x:fp,c:G,l:'Profitable: month '+fp});
   const mtip=t=>{const sa=sl(t-1),r=sa*p,co=x+v*sa,pf=pr3[t-1],cu=cum3[t-1],rows=[['Sales',Math.round(sa*10)/10+' a month'],['Revenue',e2(r),G],['Costs',e2(co),OR],['Profit or loss',e2(pf),pf>=0?G:OR],['Total so far',e2(cu),NV]];if(b>0)rows.push(['Cash left of '+e2(b),e2(b+cu),b+cu<0?OR:G]);return{t:'Month '+t,rows}};
-  o=top+ichart({title:'Profit or loss each month'+(gr>0?' (sales growing '+gr+'% a month)':' (sales constant at '+s+')'),xl:'Month',x0:.5,x1:M+.5,v0:.5,v1:24.5,lo:1,hi:M,min:4,xi:true,fmtY:k,bars:pr3,marks:mk,tip:mtip})+o;
+  const lv=[.25,.5,.75,1,1.25,1.5,2].map(f=>Math.max(1,Math.round(s*f))),lvp=lv.map(n=>n*m-x);
+  const bchart=gr>0?ichart({title:'Profit or loss each month (sales growing '+gr+'% a month)',xl:'Month',x0:.5,x1:M+.5,v0:.5,v1:24.5,lo:1,hi:M,min:4,xi:true,fmtY:k,bars:pr3,marks:mk,tip:mtip})
+   :ichart({title:'Monthly profit or loss at different sales levels',xl:'Sales per month (you expect '+s+')',x0:.5,x1:7.5,v0:.5,v1:7.5,lo:1,hi:7,min:3,xi:true,fmtY:k,bars:lvp,xlab:lv,marks:[{x:4,c:NV,l:'Your guess'}],
+    tip:i=>{const n=lv[i-1],r=p*n,co=x+v*n;return{t:n+' sales a month',rows:[['Revenue',e2(r),G],['Costs',e2(co),OR],['Profit or loss',e2(n*m-x),n*m-x>=0?G:OR]]}}});
+  o=top+bchart+o;
   const cp=[[0,0],...cum3.map((z,i)=>[i+1,z])],cm=[];if(mn<0)cm.push({x:mi+1,y:mn,c:OR,l:'Lowest point: '+k(mn)});if(pb)cm.push({x:pb,y:cum[pb-1],c:G,l:'Back above zero: month '+pb});if(ro)cm.push({x:ro,y:cum[ro-1],c:PU,l:'Your '+k(b)+' runs out: month '+ro});
   o+=ichart({title:'Your total result since day one',xl:'Month',x0:0,x1:M,v0:0,v1:24,lo:0,hi:M,min:4,xi:true,fmtY:k,marks:cm,series:[{n:'Total profit or loss so far',c:NV,pts:cp}],
    tip:t=>t===0?{t:'Start',rows:[['Total so far','€0',NV]]}:mtip(t)})
