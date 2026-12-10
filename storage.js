@@ -50,7 +50,7 @@ const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS_KEY())
 function snapshot() {
   const vx = S.validate.k.find((x) => x.id === 'st_vx');
   return {
-    profile: { n: P.n, c: P.c, idea: P.idea, cm: P.cm, m: P.m, b: P.b, t: P.t || '' },
+    profile: { n: P.n, c: P.c, idea: P.idea, cm: P.cm, m: P.m, b: P.b, t: P.t || '', cur: P.cur || 'EUR' },
     done: [...DONE],
     fc: FC,
     vx: vx ? vx.t : null,
@@ -67,6 +67,7 @@ function snapshot() {
 function hydrate(s) {
   if (!s || !s.profile) return false;
   P = s.profile;
+  setCur(P.cur || 'EUR');
   DONE.clear();
   (s.done || []).forEach((id) => DONE.add(id));
   FC = s.fc || null;
@@ -91,10 +92,11 @@ function fillForm() {
   $('o-commit').value = P.cm;
   $('o-market').value = P.m;
   $('o-type').value = P.t || '';
+  $('o-cur').value = P.cur || 'EUR';
   $('o-idea').value = P.idea;
   BV = P.b;
   document.querySelectorAll('.bo').forEach((o) =>
-    o.classList.toggle('sel', o.textContent.replace(/\s/g, '') === P.b)
+    o.classList.toggle('sel', o.dataset.v === P.b)
   );
 }
 
@@ -297,7 +299,7 @@ async function afterAuth(mode) {
 
 async function doLogout() {
   if (sb) await sb.auth.signOut();
-  SESSION = null; P = {}; FC = null; TRIAL = null; REMIND = false; LASTREM = null; MY = {}; DEL = {}; CONV = []; HIST = { swot: [], market: [], roast: [] }; histAll(); DONE.clear(); SEEN = new Set(); BV = '';
+  SESSION = null; P = {}; FC = null; TRIAL = null; setCur('EUR'); REMIND = false; LASTREM = null; MY = {}; DEL = {}; CONV = []; HIST = { swot: [], market: [], roast: [] }; histAll(); DONE.clear(); SEEN = new Set(); BV = '';
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
   ['o-name', 'o-idea'].forEach((id) => { $(id).value = ''; });
   $('o-country').value = '';

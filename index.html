@@ -134,6 +134,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 .gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
 @media(max-width:700px){.side{position:fixed;z-index:20;left:0;top:0}.pgw{padding:16px}.stats{grid-template-columns:1fr 1fr}}
 .icb{display:flex;gap:6px}.icb button{border:1px solid var(--bd,#d5dbe5);background:#fff;color:var(--cy);border-radius:8px;min-width:34px;height:30px;padding:0 10px;font-size:15px;font-weight:600;cursor:pointer}.icb button:hover{background:#f1f4f9}.icw{position:relative;margin-top:8px}.icw svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ict{display:none;position:absolute;top:6px;background:#fff;border:1px solid var(--bd,#d5dbe5);border-radius:10px;box-shadow:0 4px 14px rgba(11,42,91,.15);padding:8px 10px;font-size:12px;pointer-events:none;min-width:150px;max-width:70%}.ict>div{display:flex;align-items:center;gap:6px;margin-top:3px}.ict>div span{flex:1;color:var(--mu)}.ict>div i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ai::after{content:'AI can make mistakes. Check important facts on official sources before you act.';display:block;font-size:11px;color:var(--mu);margin-top:8px}
 </style>
 </head>
 <body>
@@ -143,7 +144,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <button class="back" onclick="show('land')">← Back</button>
  <div class="h1">Tell us about your idea</div><div class="sub">A few details so every step is built around your country, budget and idea.</div>
  <div class="card"><div class="cl">Who are you?</div>
-  <div class="row f"><div><label>First name</label><input id="o-name" placeholder="e.g. Alex"></div><div><label>Country</label><select id="o-country"><option value="">Select...</option><option>Greece</option><option>Cyprus</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Ireland</option><option>Sweden</option><option>Finland</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other</option></select></div></div>
+  <div class="row f"><div><label>First name</label><input id="o-name" placeholder="e.g. Alex"></div><div><label>Country</label><select id="o-country" onchange="autoCur('o')"><option value="">Select...</option><option>Greece</option><option>Cyprus</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Ireland</option><option>Sweden</option><option>Finland</option><option>United States</option><option>Canada</option><option>Australia</option><option>Poland</option><option>Romania</option><option>Bulgaria</option><option>Croatia</option><option>Czech Republic</option><option>Switzerland</option><option>Norway</option><option>Denmark</option><option>Turkey</option><option>United Arab Emirates</option><option>Other</option></select></div></div>
+  <div class="f"><label>Your currency</label><select id="o-cur" onchange="setCur(this.value)"></select><div class="mu" style="font-size:12px;margin-top:4px">Used for your calculators and budget. Nothing is converted, it only changes the symbol and how the AI talks about money.</div></div>
   <div class="row"><div><label>Commitment</label><select id="o-commit"><option value="full-time">Full-time</option><option value="side hustle">Side hustle</option><option value="side now, full-time soon">Side → full-time</option></select></div><div><label>Target market</label><select id="o-market"><option value="local">Local</option><option value="national">National</option><option value="European">European</option><option value="global">Global</option></select></div></div><div class="f"><label>Type of business</label><select id="o-type"><option value="">Select... (optional)</option><option value="online">Software or online service</option><option value="product">Physical product</option><option value="local">Local shop or service</option><option value="creator">Content or creator</option><option value="other">Something else</option></select></div></div>
  <div class="card"><div class="cl">Your idea <span style="font-weight:400;color:var(--mu)">(write in any language)</span></div><textarea id="o-idea" placeholder="e.g. A SaaS tool for small gyms to manage memberships, €49/month, targeting independent gym owners in Europe."></textarea></div>
  <div class="card"><div class="cl">Investment budget</div><div class="bg">
@@ -219,12 +221,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
    <div class="stats"><div class="c"><div class="big" id="a1">0</div><div class="mu">Unlocked</div></div><div class="c"><div class="big" style="color:var(--tx)" id="a2">5</div><div class="mu">Total</div></div></div><div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="agrid"></div></div>
   <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="stx"></div><div id="stx2"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
    <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
-   <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div></div></div>
+   <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div><div class="mu" id="ais" style="font-size:12px"></div></div></div>
   <div id="pg-profile" class="pg"><div class="pt">Edit profile</div><div class="ps2">Changes apply to your whole journey and to the AI right away.</div>
-   <div class="card" style="max-width:640px"><div class="row f"><div><label>First name</label><input id="p-name"></div><div><label>Country</label><select id="p-country"></select></div></div>
+   <div class="card" style="max-width:640px"><div class="row f"><div><label>First name</label><input id="p-name"></div><div><label>Country</label><select id="p-country" onchange="autoCur('p')"></select></div></div>
+    <div class="f"><label>Currency</label><select id="p-cur"></select></div>
     <div class="row f"><div><label>Commitment</label><select id="p-commit"></select></div><div><label>Target market</label><select id="p-market"></select></div></div>
     <div class="f"><label>Type of business</label><select id="p-type"></select></div>
-    <div class="f"><label>Investment budget</label><select id="p-budget"><option>€0–€1k</option><option>€1k–€5k</option><option>€5k–€20k</option><option>€20k–€100k</option><option>€100k+</option></select></div>
+    <div class="f"><label>Investment budget</label><select id="p-budget"><option value="€0–€1k">€0–€1k</option><option value="€1k–€5k">€1k–€5k</option><option value="€5k–€20k">€5k–€20k</option><option value="€20k–€100k">€20k–€100k</option><option value="€100k+">€100k+</option></select></div>
     <div class="f"><label>Your idea</label><textarea id="p-idea" style="min-height:110px"></textarea></div>
     <label style="display:flex;gap:8px;align-items:center;margin:4px 0 12px;font-size:14px"><input type="checkbox" id="p-remind"> Email me a reminder if I have been away for a few days</label>
     <div class="err" id="p-err"></div>
@@ -237,7 +240,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
    <div class="card"><div class="f"><label>Anything specific to cover? (optional)</label><input id="mk-x" placeholder="e.g. focus on independent gyms in Athens"></div><button class="btn" id="mk-btn" onclick="runMarket()">Generate overview</button></div>
    <div class="ld" id="mk-ld">Looking at the market...</div><div id="mk-out" style="display:none"></div></div>
   <div id="pg-fin" class="pg"><div class="pt">Financial calculator</div><div class="ps2">Put in your own numbers and see what they imply. This is plain arithmetic on your assumptions, not a forecast. Optional, and it never affects your progress.</div>
-   <div class="card"><div class="row"><div class="f"><label>Price per sale (€, without VAT)</label><input id="f-price" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Direct cost of one sale (€): materials, stock, delivery, direct labour</label><input id="f-var" type="number" min="0" oninput="fcalc()"></div></div>
+   <div class="card"><div class="row"><div class="f"><label>Price per sale (€, without VAT or sales tax)</label><input id="f-price" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Direct cost of one sale (€): materials, stock, delivery, direct labour</label><input id="f-var" type="number" min="0" oninput="fcalc()"></div></div>
     <div class="row"><div class="f"><label>Running costs per month (€): rent, software, marketing, insurance, admin</label><input id="f-fix" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Sales you expect per month</label><input id="f-sales" type="number" min="0" oninput="fcalc()"></div></div>
     <div class="row"><div class="f"><label>Money you can put in (€)</label><input id="f-bud" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Monthly profit you would like (€, optional)</label><input id="f-goal" type="number" min="0" oninput="fcalc()"></div></div><div class="row"><div class="f"><label>Sales growth per month (%, optional)</label><input id="f-gr" type="number" min="0" max="100" oninput="fcalc()"></div><div class="f"><label>How wrong could your sales guess be? (%, for the forecast)</label><input id="f-sp" type="number" min="0" max="90" placeholder="40" oninput="fcalc()"></div></div>
     <div class="row"><div class="f"><label>Returns and discounts (% of sales, optional)</label><input id="f-ret" type="number" min="0" max="90" oninput="fcalc()"></div><div class="f"><label>Other monthly items: interest, depreciation (€, optional)</label><input id="f-oth" type="number" min="0" oninput="fcalc()"></div></div>
@@ -303,21 +306,21 @@ function guestUI(){
 function preview(){GUEST=true;PG='home';show('app');guestUI();refresh();go('home')}
 let PREV='ov',PROFILE_OPEN=false;
 function applyProfile(){const n=P.n,idea=P.idea;$('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
- $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;$('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m}
+ $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;$('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+cx(P.b)+' · '+P.m}
 function fillProfile(){$('p-country').innerHTML=$('o-country').innerHTML;$('p-commit').innerHTML=$('o-commit').innerHTML;$('p-market').innerHTML=$('o-market').innerHTML;$('p-type').innerHTML=$('o-type').innerHTML;
- $('p-name').value=P.n||'';$('p-country').value=P.c||'';$('p-commit').value=P.cm||'full-time';$('p-market').value=P.m||'local';$('p-type').value=P.t||'';$('p-remind').checked=!!REMIND;$('p-budget').value=P.b||'€1k–€5k';$('p-idea').value=P.idea||'';$('p-err').textContent=''}
+ $('p-name').value=P.n||'';$('p-country').value=P.c||'';$('p-commit').value=P.cm||'full-time';$('p-market').value=P.m||'local';$('p-type').value=P.t||'';$('p-cur').value=P.cur||'EUR';$('p-remind').checked=!!REMIND;$('p-budget').value=P.b||'€1k–€5k';$('p-idea').value=P.idea||'';$('p-err').textContent=''}
 function editProfile(){if(GUEST||!P.n){openAuth('up');return}if(PG!=='profile')PREV=PG;fillProfile();go('profile');history.pushState({p:'profile'},'');PROFILE_OPEN=true}
 function closeProfile(){PROFILE_OPEN=false;go(PREV||'ov')}
 function leaveProfile(){const had=PROFILE_OPEN;closeProfile();if(had&&history.state&&history.state.p==='profile')history.back()}
 function saveProfile(){const g=id=>$(id).value.trim(),n=g('p-name'),c=g('p-country'),idea=g('p-idea');
  if(!n||!c||!idea){$('p-err').textContent='Name, country and idea are required.';return}
- P={n,c,idea,cm:g('p-commit'),m:g('p-market'),b:g('p-budget'),t:g('p-type')};REMIND=$('p-remind').checked;BV=P.b;applyType();applyProfile();guestUI();refresh();toast('Profile updated');leaveProfile()}
+ P={n,c,idea,cm:g('p-commit'),m:g('p-market'),b:g('p-budget'),t:g('p-type'),cur:$('p-cur').value||'EUR'};setCur(P.cur);REMIND=$('p-remind').checked;BV=P.b;applyType();applyProfile();guestUI();refresh();toast('Profile updated');leaveProfile()}
 window.addEventListener('popstate',()=>{if(PROFILE_OPEN)closeProfile()});
 function startApp(){
  const g=id=>$(id).value.trim(),n=g('o-name'),c=g('o-country'),idea=g('o-idea');
  const miss=!n?'your name':!c?'your country':!idea?'your idea':!BV?'an investment budget':'';
  if(miss){$('ob-err').textContent='Please add '+miss+' to continue.';return}
- $('ob-err').textContent='';P={n,c,idea,cm:g('o-commit'),m:g('o-market'),b:BV,t:g('o-type')};GUEST=false;applyType();
+ $('ob-err').textContent='';P={n,c,idea,cm:g('o-commit'),m:g('o-market'),b:BV,t:g('o-type'),cur:$('o-cur').value||'EUR'};setCur(P.cur);GUEST=false;applyType();
  $('av').textContent=n[0].toUpperCase();$('nm').textContent=n;$('hi').textContent='Welcome, '+n;
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;
  $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
@@ -342,7 +345,7 @@ function refresh(){
  SEEN=new Set(now);
  const last=now.length?PH[now[now.length-1]]:null;$('la').textContent=last?last.b:'None yet';$('lad').textContent=last?last.d:'Complete a phase to unlock your first badge.';
  $('fc-form').style.display=FC?'none':'block';$('fc-done').style.display=FC?'block':'none';
- if(FC){$('fc-big').textContent='€'+FC.a;$('fc-t').textContent=FC.w+' paid you. This is where it becomes a real business.'}
+ if(FC){$('fc-big').textContent=cx('€'+FC.a);$('fc-t').textContent=FC.w+' paid you. This is where it becomes a real business.'}
  $('a1').textContent=now.length;
  $('agrid').innerHTML=PH.map((p,i)=>{const on=phDone(i),q=phPct(i);return `<div class="c ac ${on?'on':''}"><div class="ico"><i class="ti ${on?'ti-circle-check':'ti-lock'}"></i></div><div class="at">${p.b}</div><div class="ad">${p.d}</div><div class="apr"><span>Progress</span><span>${q}%</span></div><div class="bar"><i style="width:${q}%"></i></div><div class="lk2" onclick="${p.s.length?`openStep(${STEPS.findIndex(z=>z.id===(p.s.find(id=>!sdone(S[id]))||p.s[0]))})`:`go('ov')`}">${p.s.length?'Open step':'Claim on Overview'} →</div></div>`}).join('');
  side();
@@ -367,12 +370,16 @@ function tog(id){if(GUEST)return;const t=STEPS[CI].k.find(z=>z.id===id);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)}
 
 // The browser never sees the API key: it talks to our own /api/chat function.
-async function cc(task,input){
+async function cc(task,input){return (await ccx(task,input)).text}
+async function ccx(task,input){
  let tk='';try{if(typeof sb!=='undefined'&&sb){const s=(await sb.auth.getSession()).data.session;tk=s?s.access_token:''}}catch(e){}
  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify({task,input})});
- const d=await r.json();if(!r.ok){try{if(d.code==='limit')track('ai_limit',{task})}catch(e){}throw new Error(d.error==='Server is not configured'?'The AI is not connected yet: the API key is missing on the server.':(d.error||'Request failed'))}try{track('ai_request',{task})}catch(e){}return d.text}
+ const d=await r.json();if(!r.ok){try{if(d.code==='limit')track('ai_limit',{task})}catch(e){}throw new Error(d.error==='Server is not configured'?'The AI is not connected yet: the API key is missing on the server.':(d.error||'Request failed'))}try{track('ai_request',{task})}catch(e){}return d}
+const AIWARN='AI can make mistakes. Check anything that matters (taxes, fees, deadlines, legal steps) on the official website before you act.';
+function srcHtml(d){let o='';if(d.sources&&d.sources.length)o+='<div style="margin-top:8px"><b>Sources the AI used</b> (open them to check):<br>'+d.sources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:var(--cy)">'+esc(s.title)+'</a>').join('<br>')+'</div>';else if(d.canSearch)o+='<div style="margin-top:8px;color:var(--or)"><b>Could not be checked against live sources this time.</b> Treat figures and procedures as unconfirmed.</div>';return o+'<div style="margin-top:8px">'+AIWARN+'</div>'}
+function srcText(d){return d.sources&&d.sources.length?'\n\nSources:\n'+d.sources.map(s=>'- '+s.title+' '+s.url).join('\n'):''}
 async function runAI(){if(GUEST)return;$('aib').disabled=true;$('ail').classList.add('on');$('aio').style.display='none';
- try{$('aitx').textContent=await cc('guidance',{step:STEPS[CI].id})}catch(e){$('aitx').textContent='Error: '+e.message}
+ $('ais').innerHTML='';try{const d=await ccx('guidance',{step:STEPS[CI].id});$('aitx').textContent=d.text;$('ais').innerHTML=srcHtml(d)}catch(e){$('aitx').textContent='Error: '+e.message}
  $('aio').style.display='block';$('aib').disabled=false;$('ail').classList.remove('on')}
 const PERS={investor:['THE BRUTAL INVESTOR'],competitor:['YOUR COMPETITOR'],friend:['YOUR HONEST FRIEND']};
 let LASTAS='';
@@ -419,7 +426,7 @@ function fcalc(){
  if(s>0){const t=Math.max(1,parseInt($('f-pm').value)||1),tx=Math.min(80,n('f-tax')),nn=s*Math.pow(1+gr/100,t-1),gross=p0*nn,rt=gross*ret/100,net=gross-rt,cg=v*nn,gp=net-cg,rn=n('f-fix'),op=gp-rn,pbt=op-oth,taxv=pbt>0?pbt*tx/100:0,np=pbt-taxv;
   const R=(l,val,o2)=>{o2=o2||{};return `<tr style="${o2.b?'font-weight:700;background:#f4f6fa':''}"><td style="padding:6px 8px;${o2.i?'padding-left:20px;':''}">${l}</td><td style="padding:6px 8px;text-align:right;color:${val<0?'var(--or)':'inherit'}">${eur(val)}</td></tr>`};
   pl=`<div class="c" style="grid-column:1/-1"><div class="ch"><i class="ti ti-receipt"></i>Profit and loss statement, month ${t}</div><div class="mu" style="font-size:12px;margin-bottom:8px">About ${Math.round(nn*10)/10} sales that month. Read it top to bottom: what you sell, what delivering it costs, what running the business costs, then tax.</div><table style="width:100%;border-collapse:collapse;font-size:14px">${R('Sales (without VAT)',gross)}${ret>0?R('Returns and discounts',-rt,{i:1}):''}${R('Net revenue',net,{b:1})}${R('Direct costs of the sales',-cg,{i:1})}${R('Gross profit ('+(net>0?Math.round(gp/net*100):0)+'% of revenue)',gp,{b:1})}${R('Running costs',-rn,{i:1})}${R('Operating profit or loss',op,{b:1})}${oth>0?R('Interest, depreciation and other',-oth,{i:1}):''}${R('Profit or loss before tax',pbt,{b:1})}${tx>0?R('Income tax ('+tx+'%)',-taxv,{i:1}):''}${R(tx>0?'Net profit or loss':'Net profit or loss (before any tax)',np,{b:1})}</table><div class="mu" style="font-size:12px;margin-top:8px">A loss in a month means you spend more than you earn that month. The tax line is a simple estimate: it ignores VAT, loss carry-forward and local rules, so use it only to get a feel and ask your accountant. The charts below show results before income tax.</div></div>`}
- el.innerHTML=o+pl+fcharts(p,v,x,s,b,m,eur,gl,gr,sp);icInit()}
+ el.innerHTML=o+pl+fcharts(p,v,x,s,b,m,eur,gl,gr,sp);icInit();cxNode(el)}
 /* ---- interactive charts: hover details, drag to move, pinch / Ctrl+scroll / buttons to zoom ---- */
 const ICH={};let icN=0;
 function ichart(sp){const id='ic'+(icN++);sp.id=id;sp.v=[sp.v0,sp.v1];ICH[id]=sp;
@@ -441,13 +448,13 @@ function icDraw(sp){const el=$(sp.id);if(!el)return;const svg=el.querySelector('
  lines.forEach(l=>{g+=`<polyline fill="none" stroke="${l.s.c}" stroke-width="2.5" ${l.s.dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round" points="${l.pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`;if(!l.s.f&&l.pts.length<=40)l.pts.forEach(q=>{g+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="2.5" fill="${l.s.c}"/>`})});
  (sp.marks||[]).forEach((m,mi)=>{if(m.x<a||m.x>b)return;const x=X(m.x);g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="${m.c}" stroke-dasharray="4 3"/>`;if(m.y!=null)g+=`<circle cx="${x}" cy="${Y(m.y)}" r="4.5" fill="${m.c}"/>`;const rt=x>W-170;g+=`<text x="${rt?x-6:x+6}" y="${T+10+mi*14}" font-size="11" font-weight="600" fill="${m.c}" ${rt?'text-anchor="end"':''}>${esc(m.l)}</text>`});
  g+=`</g><g class="icx"></g><rect class="ico" x="${L}" y="${T}" width="${PW}" height="${H-T-B}" fill="transparent" style="cursor:grab"/>`;
- svg.innerHTML=g;sp.X=X;sp.Y=Y;sp.dim={W,L,R,PW};if(sp.tipX!=null)icTip(sp,sp.tipX)}
+ svg.innerHTML=cx(g);sp.X=X;sp.Y=Y;sp.dim={W,L,R,PW};if(sp.tipX!=null)icTip(sp,sp.tipX)}
 function icTip(sp,x){const el=$(sp.id);if(!el)return;x=Math.max(sp.lo,Math.min(sp.hi,Math.round(x)));sp.tipX=x;const [a,b]=sp.v,svg=el.querySelector('svg'),gx=svg.querySelector('.icx'),t=el.querySelector('.ict');
  if(x<a-.5||x>b+.5){gx.innerHTML='';t.style.display='none';return}
  const X=sp.X(x),d=sp.tip(x);let h=`<line x1="${X}" x2="${X}" y1="18" y2="262" stroke="var(--mu)" stroke-dasharray="3 3"/>`;
  (sp.series||[]).forEach(s=>{const v=icVal(s,x);if(v!=null)h+=`<circle cx="${X}" cy="${sp.Y(v)}" r="4.5" fill="${s.c}" stroke="#fff" stroke-width="1.5"/>`});
  if(sp.bars&&sp.bars[x-1]!=null)h+=`<circle cx="${X}" cy="${sp.Y(sp.bars[x-1])}" r="4" fill="#0B2A5B" stroke="#fff" stroke-width="1.5"/>`;
- gx.innerHTML=h;t.innerHTML=`<b>${d.t}</b>`+d.rows.map(r=>`<div><i style="background:${r[2]||'transparent'}"></i><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');t.style.display='block';
+ gx.innerHTML=h;t.innerHTML=cx(`<b>${d.t}</b>`+d.rows.map(r=>`<div><i style="background:${r[2]||'transparent'}"></i><span>${r[0]}</span><b>${r[1]}</b></div>`).join(''));t.style.display='block';
  const f=X/640;t.style.left=f<.55?(f*100+2)+'%':'auto';t.style.right=f<.55?'auto':((1-f)*100+2)+'%'}
 function icView(sp,a,b){const full=sp.x1-sp.x0,span=Math.max(sp.min,Math.min(full,b-a));if(a<sp.x0)a=sp.x0;if(a+span>sp.x1)a=sp.x1-span;sp.v=[a,a+span];icDraw(sp)}
 function icZ(id,f,cx){const sp=ICH[id];if(!sp)return;const [a,b]=sp.v,c=cx==null?(a+b)/2:cx,na=c-(c-a)*f,nb=c+(b-c)*f;icView(sp,na,nb)}
@@ -504,7 +511,8 @@ async function sanity(){
 let MY={},WV={};
 function barRows(rows,fmt){const mx=Math.max(1,...rows.map(r=>r.v>0?r.v:0));return rows.map(r=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${r.l}</b><span style="color:${r.bad?'var(--or)':'var(--mu)'}">${r.bad?'loses money on every sale':fmt(r.v)}</span></div><div style="height:12px;background:var(--bd,#e3e8ef);border-radius:6px;overflow:hidden"><div style="height:100%;width:${r.bad?0:Math.max(3,r.v/mx*100)}%;background:${r.c||'var(--cy)'};border-radius:6px"></div></div></div>`).join('')}
 function wIn(id,l){return `<div class="f"><label>${l}</label><input id="w-${id}" type="number" min="0" value="${WV[id]??''}" oninput="WV['${id}']=this.value;wDraw()"></div>`}
-function wDraw(){const g=k=>parseFloat(WV[k])||0,id=STEPS[CI].id,el=$('wch');if(!el)return;
+function wDraw(){_wDraw();cxNode($('wch'))}
+function _wDraw(){const g=k=>parseFloat(WV[k])||0,id=STEPS[CI].id,el=$('wch');if(!el)return;
  if(id==='bizmodel'){const p=g('p'),c=g('c');if(!(p>0)){el.innerHTML='<div class="mu">Enter a price and what one sale costs you to deliver.</div>';return}
   const m=p-c,cp=Math.max(0,Math.min(100,c/p*100));
   el.innerHTML=`<div class="ch">Where each sale's money goes</div><div style="display:flex;height:26px;border-radius:7px;overflow:hidden;margin:8px 0"><div style="width:${cp}%;background:var(--or)"></div><div style="width:${100-cp}%;background:var(--gr)"></div></div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--or)">Cost to deliver €${c.toFixed(2)}</span><span style="color:var(--gr)">${m>0?'You keep €'+m.toFixed(2)+' ('+Math.round(m/p*100)+'%)':'You lose €'+(-m).toFixed(2)}</span></div>`+(m<=0?'<div class="imp" style="margin-top:10px">Every sale loses money. Fix this before anything else.</div>':'')}
@@ -518,7 +526,7 @@ function wChart(c,f){const cols=['#0B2A5B','#D85A30','#7A4FD0'],ps=['a','b','d']
 function renderWidget(){const id=STEPS[CI].id,el=$('stx');
  if(id!=='bizmodel'&&id!=='pricing'){el.innerHTML='';el.dataset.s='';return}
  if(el.dataset.s===id)return;el.dataset.s=id;
- el.innerHTML=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-chart-bar"></i>${id==='pricing'?'Compare prices':'Unit economics'}</div><div class="row">${id==='pricing'?wIn('c','Cost to deliver one sale (€)')+wIn('f','Fixed costs per month (€)'):wIn('p','Price per sale (€)')+wIn('c','Cost to deliver one sale (€)')}</div>${id==='pricing'?'<div class="row">'+wIn('a','Price option 1 (€)')+wIn('b','Price option 2 (€)')+wIn('d','Price option 3 (€)')+'</div>':''}<div id="wch"></div></div>`;wDraw()}
+ el.innerHTML=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-chart-bar"></i>${id==='pricing'?'Compare prices':'Unit economics'}</div><div class="row">${id==='pricing'?wIn('c','Cost to deliver one sale (€)')+wIn('f','Fixed costs per month (€)'):wIn('p','Price per sale (€)')+wIn('c','Cost to deliver one sale (€)')}</div>${id==='pricing'?'<div class="row">'+wIn('a','Price option 1 (€)')+wIn('b','Price option 2 (€)')+wIn('d','Price option 3 (€)')+'</div>':''}<div id="wch"></div></div>`;cxNode(el);wDraw()}
 function renderMy(){const el=$('mytasks');if(GUEST){el.innerHTML='';return}const id=STEPS[CI].id,L=MY[id]||[];
  el.innerHTML=L.map((t,i)=>`<div class="tk ${t.d?'done':''}" style="border-style:dashed" onclick="myTog(${i})"><div class="ck">${t.d?'✓':''}</div><div style="flex:1"><div class="tt">${esc(t.t)}</div><div class="td">Your own task</div></div><i class="ti ti-x" style="color:var(--mu)" onclick="event.stopPropagation();myDel(${i})"></i></div>`).join('')+'<div style="margin:8px 2px" id="my-add"><a style="color:var(--mu);font-size:13px;cursor:pointer" onclick="myAdd()">+ Add your own task</a></div>'}
 function myAdd(){$('my-add').innerHTML='<div style="display:flex;gap:8px"><input id="my-in" maxlength="120" placeholder="Your task" style="flex:1" onkeydown="if(event.key===\'Enter\')mySave()"><button class="btn" style="width:auto;padding:8px 14px" onclick="mySave()">Add</button></div>';$('my-in').focus()}
@@ -533,11 +541,11 @@ function renderExtra(){const el=$('stx2'),id=STEPS[CI].id;if(GUEST){el.innerHTML
  if(el.dataset.s===id)return;el.dataset.s=id;let o='';const d=DELIV[id];
  if(d){o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-file-text"></i>Ready-made: ${d.n}</div><div class="mu" style="font-size:13px;margin-bottom:8px">Built from your idea. Edit it before you use it.</div><button class="btn o" id="dv-b" style="width:auto;padding:9px 16px" onclick="runDeliv()">${DEL[id]?'Regenerate':'Create it'}</button><div class="ld" id="dv-ld">Writing...</div><div id="dv-o" style="display:none"><div id="dv-t" style="white-space:pre-wrap;line-height:1.6;font-size:14px;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvCopy()">Copy</button><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvSave()">Download PDF</button></div></div></div>`}
  if(id==='validate')o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-messages"></i>Your conversations</div><div class="mu" style="font-size:13px;margin-bottom:8px">After each real conversation, write down what they actually said. Their words, not your interpretation.</div><div class="row"><div class="f"><label>Who (e.g. cafe owner, student)</label><input id="cv-w" maxlength="60"></div></div><div class="f"><label>What they said</label><textarea id="cv-t" maxlength="350" rows="3" placeholder="How they handle the problem today, what frustrates them, what they have paid for..."></textarea></div><button class="btn gh" style="width:auto;padding:8px 14px" onclick="cvAdd()">Add conversation</button><div id="cv-l" style="margin-top:10px"></div><button class="btn o" id="cv-b" style="width:auto;padding:9px 16px;margin-top:6px" onclick="cvFind()">Find patterns</button><div class="ld" id="cv-ld">Reading your notes...</div><div id="cv-o" class="imp" style="display:none;white-space:pre-wrap;color:var(--tx)"></div></div>`;
- if(id==='setup')o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-building-bank"></i>Paperwork reality check</div><div class="mu" style="font-size:13px;margin-bottom:8px">The official steps are one thing. This is about what actually goes wrong in ${esc(P.c)}: delays, offices, websites that fail.</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${['Which steps usually get delayed, and how do I plan for it?','What if the official website is down or the office will not help?','Do I need an accountant for registration, and what can go wrong without one?','What should I bring so I do not have to come back twice?'].map(q=>`<a class="pwq" style="cursor:pointer;border:.5px solid var(--b2);border-radius:14px;padding:5px 10px;font-size:12px" onclick="pwAsk(this.textContent)">${q}</a>`).join('')}</div><div class="f"><input id="pw-q" maxlength="300" placeholder="Or ask your own question" onkeydown="if(event.key==='Enter')pwAsk($('pw-q').value)"></div><div class="ld" id="pw-ld">Thinking...</div><div id="pw-o" class="imp" style="display:none;white-space:pre-wrap;color:var(--tx)"></div><div class="mu" style="font-size:11px;margin-top:6px">General guidance from the AI, not verified and possibly outdated. Always confirm on the official site or with an accountant.</div></div>`;
+ if(id==='setup')o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-building-bank"></i>Paperwork reality check</div><div class="mu" style="font-size:13px;margin-bottom:8px">The official steps are one thing. This is about what actually goes wrong in ${esc(P.c)}: delays, offices, websites that fail.</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${['Which steps usually get delayed, and how do I plan for it?','What if the official website is down or the office will not help?','Do I need an accountant for registration, and what can go wrong without one?','What should I bring so I do not have to come back twice?'].map(q=>`<a class="pwq" style="cursor:pointer;border:.5px solid var(--b2);border-radius:14px;padding:5px 10px;font-size:12px" onclick="pwAsk(this.textContent)">${q}</a>`).join('')}</div><div class="f"><input id="pw-q" maxlength="300" placeholder="Or ask your own question" onkeydown="if(event.key==='Enter')pwAsk($('pw-q').value)"></div><div class="ld" id="pw-ld">Checking official sources...</div><div id="pw-o" class="imp" style="display:none;white-space:pre-wrap;color:var(--tx)"></div><div class="mu" id="pw-s" style="font-size:12px;margin-top:6px"></div></div>`;
  el.innerHTML=o;if(d&&DEL[id])dvShow();cvList()}
 function dvShow(){$('dv-o').style.display='block';$('dv-t').textContent=DEL[STEPS[CI].id]}
 async function runDeliv(){const id=STEPS[CI].id,d=DELIV[id];$('dv-b').disabled=true;$('dv-ld').classList.add('on');
- try{DEL[id]=await cc('deliv',{key:id});dvShow();$('dv-b').textContent='Regenerate';refresh()}catch(e){$('dv-o').style.display='block';$('dv-t').textContent='Error: '+e.message}
+ try{const d2=await ccx('deliv',{key:id});DEL[id]=d2.text+srcText(d2)+(d2.canSearch&&!(d2.sources&&d2.sources.length)?'\n\nNot checked against live sources. Confirm everything on the official websites.':'');dvShow();$('dv-b').textContent='Regenerate';refresh()}catch(e){$('dv-o').style.display='block';$('dv-t').textContent='Error: '+e.message}
  $('dv-b').disabled=false;$('dv-ld').classList.remove('on')}
 function dvCopy(){try{navigator.clipboard.writeText(DEL[STEPS[CI].id]);toast('Copied')}catch(e){toast('Could not copy. Select the text instead.')}}
 function dvSave(){const id=STEPS[CI].id;printDoc('<html><head><meta charset="utf-8"><title>'+esc(DELIV[id].n)+'</title><style>body{font-family:Calibri,Arial,sans-serif;max-width:760px;margin:24px auto;line-height:1.55;color:#111}h1{color:#0B2A5B;font-size:22px}</style></head><body><h1>'+esc(DELIV[id].n)+'</h1><div style="white-space:pre-wrap">'+esc(DEL[id])+'</div></body></html>','deliverable')}
@@ -549,7 +557,7 @@ async function cvFind(){const o=$('cv-o');if(CONV.length<3){o.style.display='blo
  try{o.textContent=await cc('notes',{notes:CONV})}catch(e){o.textContent='Error: '+e.message}
  o.style.display='block';$('cv-b').disabled=false;$('cv-ld').classList.remove('on')}
 async function pwAsk(q){q=(q||'').trim();if(!q)return;const o=$('pw-o');$('pw-ld').classList.add('on');
- try{o.textContent=await cc('paperwork',{q:q.slice(0,300)})}catch(e){o.textContent='Error: '+e.message}
+ $('pw-s').innerHTML='';try{const d=await ccx('paperwork',{q:q.slice(0,300)});o.textContent=d.text;$('pw-s').innerHTML=srcHtml(d)}catch(e){o.textContent='Error: '+e.message}
  o.style.display='block';$('pw-ld').classList.remove('on')}
 const _rt2=renderTasks;renderTasks=function(){_rt2();renderExtra()};
 
@@ -580,6 +588,15 @@ const BASETXT={};
 function applyType(){['setup','customers'].forEach(sid=>S[sid].k.forEach(t=>{if(!BASETXT[t.id])BASETXT[t.id]=[t.t,t.d];const o=(TYPED[t.id]||{})[P.t],b=BASETXT[t.id],v=o||b;t.t=v[0];t.d=v[1]}));if(typeof renderTasks==='function'&&typeof CI!=='undefined'&&!GUEST){try{renderTasks()}catch(e){}}}
 
 let REMIND=false;
+const CURS={EUR:'€',USD:'$',GBP:'£',CHF:'CHF ',PLN:'zł ',CZK:'Kč ',RON:'lei ',SEK:'kr ',NOK:'kr ',DKK:'kr ',TRY:'₺',AED:'AED ',CAD:'CA$',AUD:'A$'};
+const CCUR={Greece:'EUR',Cyprus:'EUR',Germany:'EUR',France:'EUR',Spain:'EUR',Italy:'EUR',Netherlands:'EUR',Portugal:'EUR',Ireland:'EUR',Finland:'EUR',Bulgaria:'EUR',Croatia:'EUR','United Kingdom':'GBP','United States':'USD',Canada:'CAD',Australia:'AUD',Sweden:'SEK',Norway:'NOK',Denmark:'DKK',Poland:'PLN',Romania:'RON','Czech Republic':'CZK',Switzerland:'CHF',Turkey:'TRY','United Arab Emirates':'AED'};
+let CUR='EUR',SY='€';const ORIG=new WeakMap();
+const cx=s=>String(s).replaceAll('€',SY);
+function cxNode(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const pe=n.parentElement;if(pe&&pe.closest('.gc,.pp,.nocx,script,style'))continue;if(!ORIG.has(n)){if(!n.nodeValue.includes('€'))continue;ORIG.set(n,n.nodeValue)}n.nodeValue=ORIG.get(n).replaceAll('€',SY)}}
+function setCur(c){CUR=CURS[c]?c:'EUR';SY=CURS[CUR];['o-cur','p-cur'].forEach(i=>{if($(i))$(i).value=CUR});cxNode($('s-app'));cxNode($('s-ob'));if($('fc-a'))$('fc-a').placeholder='Amount ('+SY.trim()+')'}
+function autoCur(p){const c=CCUR[$(p+'-country').value]||'EUR';$(p+'-cur').value=c;if(p==='o')setCur(c)}
+['o-cur','p-cur'].forEach(i=>{$(i).innerHTML=Object.keys(CURS).map(c=>`<option value="${c}">${c} (${CURS[c].trim()})</option>`).join('')});
+document.querySelectorAll('.bo').forEach(o=>o.dataset.v=o.textContent.replace(/\s/g,''));
 function planHtml(){
  const e=esc,rows=[];
  rows.push('<h1>'+e(BRAND)+' plan for '+e(P.n)+'</h1><p style="color:#666">Generated '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'. AI-generated content is general guidance, not legal, tax or financial advice.</p>');
@@ -592,7 +609,7 @@ function planHtml(){
  if(CONV.length)rows.push('<h2>Conversations with potential customers</h2><ol>'+CONV.map(c=>'<li><b>'+e(c.w||'Someone')+':</b> '+e(c.t)+'</li>').join('')+'</ol>');
  const my=Object.keys(MY).filter(k=>MY[k].length);
  if(my.length)rows.push('<h2>Your own tasks</h2><ul>'+my.flatMap(k=>MY[k].map(t=>'<li>'+(t.d?'[done] ':'[ ] ')+e(t.t)+'</li>')).join('')+'</ul>');
- return '<html><head><meta charset="utf-8"><title>'+e(BRAND)+' plan</title><style>body{font-family:Calibri,Arial,sans-serif;max-width:760px;margin:24px auto;line-height:1.5;color:#111}h1{color:#0B2A5B}h2{color:#0B2A5B;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:28px}.sq{border:1px solid #ccc;padding:6px 10px;margin:8px 0}.gr3{display:block!important}h4{margin:2px 0}</style></head><body>'+rows.join('')+'</body></html>'}
+ return cx('<html><head><meta charset="utf-8"><title>'+e(BRAND)+' plan</title><style>body{font-family:Calibri,Arial,sans-serif;max-width:760px;margin:24px auto;line-height:1.5;color:#111}h1{color:#0B2A5B}h2{color:#0B2A5B;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:28px}.sq{border:1px solid #ccc;padding:6px 10px;margin:8px 0}.gr3{display:block!important}h4{margin:2px 0}</style></head><body>'+rows.join('')+'</body></html>')}
 function printDoc(html,kind){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();toast('In the window that opens, choose "Save as PDF" as the printer.');setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Could not open the print window')}setTimeout(()=>f.remove(),60000)},700);try{track('pdf_export',{kind})}catch(e){}}
 function printPlan(){if(GUEST||!P.n)return;printDoc(planHtml(),'plan')}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
