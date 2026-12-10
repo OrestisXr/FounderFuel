@@ -133,6 +133,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
 .gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
 @media(max-width:700px){.side{position:fixed;z-index:20;left:0;top:0}.pgw{padding:16px}.stats{grid-template-columns:1fr 1fr}}
+.icb{display:flex;gap:6px}.icb button{border:1px solid var(--bd,#d5dbe5);background:#fff;color:var(--cy);border-radius:8px;min-width:34px;height:30px;padding:0 10px;font-size:15px;font-weight:600;cursor:pointer}.icb button:hover{background:#f1f4f9}.icw{position:relative;margin-top:8px}.icw svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ict{display:none;position:absolute;top:6px;background:#fff;border:1px solid var(--bd,#d5dbe5);border-radius:10px;box-shadow:0 4px 14px rgba(11,42,91,.15);padding:8px 10px;font-size:12px;pointer-events:none;min-width:150px;max-width:70%}.ict>div{display:flex;align-items:center;gap:6px;margin-top:3px}.ict>div span{flex:1;color:var(--mu)}.ict>div i{width:8px;height:8px;border-radius:50%;display:inline-block}
 </style>
 </head>
 <body>
@@ -238,7 +239,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
   <div id="pg-fin" class="pg"><div class="pt">Financial calculator</div><div class="ps2">Put in your own numbers and see what they imply. This is plain arithmetic on your assumptions, not a forecast. Optional, and it never affects your progress.</div>
    <div class="card"><div class="row"><div class="f"><label>Price per sale (€)</label><input id="f-price" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Cost to deliver one sale (€)</label><input id="f-var" type="number" min="0" oninput="fcalc()"></div></div>
     <div class="row"><div class="f"><label>Fixed costs per month (€)</label><input id="f-fix" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Sales you expect per month</label><input id="f-sales" type="number" min="0" oninput="fcalc()"></div></div>
-    <div class="row"><div class="f"><label>Money you can put in (€)</label><input id="f-bud" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Monthly profit you would like (€, optional)</label><input id="f-goal" type="number" min="0" oninput="fcalc()"></div></div><div class="row"><div class="f"><label>Sales growth per month (%, optional)</label><input id="f-gr" type="number" min="0" max="100" oninput="fcalc()"></div></div></div>
+    <div class="row"><div class="f"><label>Money you can put in (€)</label><input id="f-bud" type="number" min="0" oninput="fcalc()"></div><div class="f"><label>Monthly profit you would like (€, optional)</label><input id="f-goal" type="number" min="0" oninput="fcalc()"></div></div><div class="row"><div class="f"><label>Sales growth per month (%, optional)</label><input id="f-gr" type="number" min="0" max="100" oninput="fcalc()"></div><div class="f"><label>How wrong could your sales guess be? (%, for the forecast)</label><input id="f-sp" type="number" min="0" max="90" placeholder="40" oninput="fcalc()"></div></div></div>
    <div class="gr3" id="fr"></div>
    <button class="btn gh" id="fs-btn" style="width:auto;padding:9px 16px" onclick="sanity()">Ask AI to sanity-check my assumptions</button><div class="ld" id="fs-ld">Checking...</div>
    <div class="ai" id="fs-out"><div class="ail">AI sanity check</div><div class="aib" id="fs-tx"></div></div></div>
@@ -402,7 +403,7 @@ function runSwot(){runTool('sw-btn','sw-ld','sw-out','swot',{s:$('sw-s').value,w
 const mkRender=d=>{const s=d.saturation||{};return GRID+'<div class="sq"><h4>Who your customers could be</h4>'+ul(d.segments,'name','why')+'</div><div class="sq"><h4>Competitors and substitutes</h4>'+ul(d.competitors,'who','note')+'</div><div class="sq"><h4>How crowded it looks: '+esc(String(s.level||'unknown').toLowerCase())+'</h4><p>'+esc(s.why)+'</p></div><div class="sq"><h4>Trends to watch</h4>'+ul(d.trends)+'</div></div><div class="sq" style="border-top:3px solid var(--or)"><h4>Verify this yourself</h4>'+ul(d.verify)+'</div>'};
 function runMarket(){runTool('mk-btn','mk-ld','mk-out','market',{x:$('mk-x').value},mkRender,'market')}
 function fcalc(){
- const n=id=>parseFloat($(id).value)||0,p=n('f-price'),v=n('f-var'),x=n('f-fix'),s=n('f-sales'),b=n('f-bud'),gl=n('f-goal'),gr=n('f-gr'),el=$('fr');
+ const n=id=>parseFloat($(id).value)||0,p=n('f-price'),v=n('f-var'),x=n('f-fix'),s=n('f-sales'),b=n('f-bud'),gl=n('f-goal'),gr=n('f-gr'),sp=$('f-sp').value===''?40:Math.min(90,n('f-sp')),el=$('fr');
  if(!(p>0)){el.innerHTML='<div class="mu" style="grid-column:1/-1">Enter your price per sale to see what your numbers imply.</div>';return}
  const card=(l,val,sub)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:24px">${val}</div><div class="mu">${sub||''}</div></div>`,eur=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),m=p-v;
  let o=card('Margin per sale','€'+m.toFixed(2),Math.round(m/p*100)+'% of the price');
@@ -412,42 +413,76 @@ function fcalc(){
    if(pr<0&&b>0)o+=card('Runway',(b/-pr).toFixed(1)+' months','before '+eur(b)+' runs out at this rate')}
   if(gl>0)o+=card('Your profit goal','~'+Math.ceil((x+gl)/m)+' sales / month','to make '+eur(gl)+' a month after fixed costs');
   o+='<div class="imp" style="grid-column:1/-1">Break-even needs <b>'+be+' sales a month</b>. Ask yourself honestly whether you can reach that in your first months, and what you have evidence for.</div>'}
- el.innerHTML=o+fcharts(p,v,x,s,b,m,eur,gl,gr)}
-function lineChart(title,series,xmax,xl,marks,fmtY){
- const W=560,H=230,L=52,R=14,T=14,B=34;let ys=series.flatMap(s=>s.pts.map(q=>q[1]));let lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(hi===lo)hi=lo+1;
- const X=a=>L+a/xmax*(W-L-R),Y=a=>T+(hi-a)/(hi-lo)*(H-T-B);
- let g='';for(let i=0;i<=4;i++){const val=lo+(hi-lo)*i/4,y=Y(val);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--bd,#e3e8ef)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mu)">${fmtY(val)}</text>`}
- for(let i=0;i<=4;i++){const a=xmax*i/4;g+=`<text x="${X(a)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mu)">${Math.round(a)}</text>`}
- g+=`<text x="${(L+W-R)/2}" y="${H-1}" text-anchor="middle" font-size="11" fill="var(--mu)">${xl}</text>`;
+ el.innerHTML=o+fcharts(p,v,x,s,b,m,eur,gl,gr,sp);icInit()}
+/* ---- interactive charts: hover details, drag to move, pinch / Ctrl+scroll / buttons to zoom ---- */
+const ICH={};let icN=0;
+function ichart(sp){const id='ic'+(icN++);sp.id=id;sp.v=[sp.v0,sp.v1];ICH[id]=sp;
+ const lg=sp.bars?'<span style="color:#1B7F4B">Green = profit</span> · <span style="color:#D85A30">Orange = loss</span>':(sp.series||[]).map(s=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px"><i style="width:12px;height:3px;background:${s.c};display:inline-block;border-radius:2px"></i>${s.n}</span>`).join('');
+ return `<div class="c ic" id="${id}" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="ch" style="margin:0">${sp.title}</div><div class="icb"><button type="button" onclick="icZ('${id}',.6)" aria-label="Zoom in">+</button><button type="button" onclick="icZ('${id}',1/.6)" aria-label="Zoom out">&minus;</button><button type="button" onclick="icR('${id}')">Reset</button></div></div><div class="icw"><svg viewBox="0 0 640 300" role="img" aria-label="${esc(sp.title)}"></svg><div class="ict"></div></div><div class="mu" style="font-size:12px;margin-top:6px">${lg}</div><div class="mu" style="font-size:11px;margin-top:3px">Drag to move &middot; pinch, Ctrl+scroll or +/&minus; to zoom &middot; hover or tap for the numbers</div></div>`}
+function icTicks(lo,hi,n){const raw=(hi-lo)/n,pw=Math.pow(10,Math.floor(Math.log10(raw||1))),f=raw/pw,st=(f<=1?1:f<=2?2:f<=5?5:10)*pw,o=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st)o.push(Math.abs(v)<1e-9?0:v);return o}
+function icVal(s,x){if(s.f)return s.f(x);const q=s.pts.find(q=>q[0]===x);return q?q[1]:null}
+function icDraw(sp){const el=$(sp.id);if(!el)return;const svg=el.querySelector('svg'),W=640,H=300,L=58,R=14,T=18,B=38,[a,b]=sp.v,PW=W-L-R,X=x=>L+(x-a)/(b-a)*PW;
+ const lines=(sp.series||[]).map(s=>{let pts;if(s.f){pts=[];for(let i=0;i<=160;i++){const x=a+(b-a)*i/160;pts.push([x,s.f(x)])}}else pts=s.pts.filter(q=>q[0]>=a-1&&q[0]<=b+1);return {s,pts}});
+ let ys=[0];lines.forEach(l=>l.pts.forEach(q=>ys.push(q[1])));if(sp.bars)sp.bars.forEach((v,i)=>{const x=i+1;if(x>=a-1&&x<=b+1)ys.push(v)});
+ let lo=Math.min(...ys),hi=Math.max(...ys);if(hi===lo)hi=lo+1;const pad=(hi-lo)*.08;if(lo<0)lo-=pad;hi+=pad;const Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),cid=sp.id+'c';
+ let g=`<defs><clipPath id="${cid}"><rect x="${L}" y="${T-4}" width="${PW}" height="${H-T-B+8}"/></clipPath></defs>`;
+ icTicks(lo,hi,5).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd,#e3e8ef)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${sp.fmtY(v)}</text>`});
+ icTicks(a,b,6).forEach(v=>{if(sp.xi&&v%1)return;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${H-B}" y2="${H-B+4}" stroke="var(--mu)"/><text x="${X(v)}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="var(--mu)">${Math.round(v*100)/100}</text>`});
+ g+=`<text x="${L+PW/2}" y="${H-3}" text-anchor="middle" font-size="11" fill="var(--mu)">${sp.xl}</text><g clip-path="url(#${cid})">`;
+ if(sp.bars){const bw=Math.max(1.5,PW/(b-a)*.7);sp.bars.forEach((v,i)=>{const x=i+1;if(x<a-1||x>b+1)return;const y0=Y(0),y1=Y(v);g+=`<rect x="${X(x)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${v>=0?'#1B7F4B':'#D85A30'}" rx="2"/>`})}
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mu)" stroke-width="1.2"/>`;
- let lg='';series.forEach((s,i)=>{g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`;lg+=`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px"><i style="width:12px;height:3px;background:${s.c};display:inline-block;border-radius:2px"></i>${s.n}</span>`});
- (marks||[]).forEach((m,mi)=>{g+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${H-B}" stroke="${m.c}" stroke-dasharray="4 3"/>`;if(m.y!=null)g+=`<circle cx="${X(m.x)}" cy="${Y(m.y)}" r="4.5" fill="${m.c}"/>`;g+=`<text x="${Math.min(X(m.x)+6,W-R-4)}" y="${T+10+mi*14}" font-size="11" font-weight="600" fill="${m.c}" ${X(m.x)>W-130?'text-anchor="end" dx="-12"':''}>${m.l}</text>`});
- return `<div class="c" style="grid-column:1/-1"><div class="ch">${title}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${title}">${g}</svg><div class="mu" style="font-size:12px;margin-top:6px">${lg}</div></div>`}
-function barChart(title,vals,fmtY,marks){
- const W=560,H=230,L=52,R=14,T=14,B=34,n=vals.length;let lo=Math.min(0,...vals),hi=Math.max(0,...vals);if(hi===lo)hi=lo+1;
- const Y=a=>T+(hi-a)/(hi-lo)*(H-T-B),sx=(W-L-R)/n,X=i=>L+(i+.5)*sx;let g='';
- for(let i=0;i<=4;i++){const val=lo+(hi-lo)*i/4,y=Y(val);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--bd,#e3e8ef)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mu)">${fmtY(val)}</text>`}
- vals.forEach((v,i)=>{const y0=Y(0),y1=Y(v);g+=`<rect x="${X(i)-sx*.35}" y="${Math.min(y0,y1)}" width="${sx*.7}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${v>=0?'#1B7F4B':'#D85A30'}" rx="2"/>`});
- [1,6,12,18,24].filter(k=>k<=n).forEach(k=>{g+=`<text x="${X(k-1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mu)">${k}</text>`});
- g+=`<text x="${(L+W-R)/2}" y="${H-1}" text-anchor="middle" font-size="11" fill="var(--mu)">Month</text><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mu)" stroke-width="1.2"/>`;
- (marks||[]).forEach((m,mi)=>{const x=X(m.i)-sx*.5;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="${m.c}" stroke-dasharray="4 3"/><text x="${x>W-170?x-6:x+6}" y="${T+10+mi*14}" font-size="11" font-weight="600" fill="${m.c}" ${x>W-170?'text-anchor="end"':''}>${m.l}</text>`});
- return `<div class="c" style="grid-column:1/-1"><div class="ch">${title}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${title}">${g}</svg><div class="mu" style="font-size:12px;margin-top:6px"><span style="color:#1B7F4B">Green = profit</span> · <span style="color:#D85A30">Orange = loss</span></div></div>`}
-function fcharts(p,v,x,s,b,m,eur,gl,gr){
- const k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(Math.abs(z)>=10000?0:1)+'k':Math.round(Math.abs(z)));
+ if(sp.band){const u=sp.band.hi.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)),d=sp.band.lo.slice().reverse().map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1));g+=`<polygon points="${u.concat(d).join(' ')}" fill="${sp.band.c}" opacity=".13"/>`}
+ lines.forEach(l=>{g+=`<polyline fill="none" stroke="${l.s.c}" stroke-width="2.5" ${l.s.dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round" points="${l.pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`;if(!l.s.f&&l.pts.length<=40)l.pts.forEach(q=>{g+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="2.5" fill="${l.s.c}"/>`})});
+ (sp.marks||[]).forEach((m,mi)=>{if(m.x<a||m.x>b)return;const x=X(m.x);g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="${m.c}" stroke-dasharray="4 3"/>`;if(m.y!=null)g+=`<circle cx="${x}" cy="${Y(m.y)}" r="4.5" fill="${m.c}"/>`;const rt=x>W-170;g+=`<text x="${rt?x-6:x+6}" y="${T+10+mi*14}" font-size="11" font-weight="600" fill="${m.c}" ${rt?'text-anchor="end"':''}>${esc(m.l)}</text>`});
+ g+=`</g><g class="icx"></g><rect class="ico" x="${L}" y="${T}" width="${PW}" height="${H-T-B}" fill="transparent" style="cursor:grab"/>`;
+ svg.innerHTML=g;sp.X=X;sp.Y=Y;sp.dim={W,L,R,PW};if(sp.tipX!=null)icTip(sp,sp.tipX)}
+function icTip(sp,x){const el=$(sp.id);if(!el)return;x=Math.max(sp.lo,Math.min(sp.hi,Math.round(x)));sp.tipX=x;const [a,b]=sp.v,svg=el.querySelector('svg'),gx=svg.querySelector('.icx'),t=el.querySelector('.ict');
+ if(x<a-.5||x>b+.5){gx.innerHTML='';t.style.display='none';return}
+ const X=sp.X(x),d=sp.tip(x);let h=`<line x1="${X}" x2="${X}" y1="18" y2="262" stroke="var(--mu)" stroke-dasharray="3 3"/>`;
+ (sp.series||[]).forEach(s=>{const v=icVal(s,x);if(v!=null)h+=`<circle cx="${X}" cy="${sp.Y(v)}" r="4.5" fill="${s.c}" stroke="#fff" stroke-width="1.5"/>`});
+ if(sp.bars&&sp.bars[x-1]!=null)h+=`<circle cx="${X}" cy="${sp.Y(sp.bars[x-1])}" r="4" fill="#0B2A5B" stroke="#fff" stroke-width="1.5"/>`;
+ gx.innerHTML=h;t.innerHTML=`<b>${d.t}</b>`+d.rows.map(r=>`<div><i style="background:${r[2]||'transparent'}"></i><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');t.style.display='block';
+ const f=X/640;t.style.left=f<.55?(f*100+2)+'%':'auto';t.style.right=f<.55?'auto':((1-f)*100+2)+'%'}
+function icView(sp,a,b){const full=sp.x1-sp.x0,span=Math.max(sp.min,Math.min(full,b-a));if(a<sp.x0)a=sp.x0;if(a+span>sp.x1)a=sp.x1-span;sp.v=[a,a+span];icDraw(sp)}
+function icZ(id,f,cx){const sp=ICH[id];if(!sp)return;const [a,b]=sp.v,c=cx==null?(a+b)/2:cx,na=c-(c-a)*f,nb=c+(b-c)*f;icView(sp,na,nb)}
+function icR(id){const sp=ICH[id];if(!sp)return;sp.tipX=null;icView(sp,sp.v0,sp.v1);const e=$(id);if(e)e.querySelector('.ict').style.display='none'}
+function icInit(){Object.keys(ICH).forEach(id=>{const sp=ICH[id],el=$(id);if(!el){delete ICH[id];return}if(sp.ready)return;sp.ready=true;icDraw(sp);
+ const svg=el.querySelector('svg'),ptr=new Map();let drag=null,pinch=null,moved=0;
+ const dx2=(e)=>{const r=svg.getBoundingClientRect(),[a,b]=sp.v,k=640/r.width;return a+((e.clientX-r.left)*k-sp.dim.L)/sp.dim.PW*(b-a)};
+ svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,e);try{svg.setPointerCapture(e.pointerId)}catch(_){}moved=0;
+  if(ptr.size===1)drag={x:e.clientX,v:sp.v.slice()};if(ptr.size===2){const p=[...ptr.values()];pinch={d:Math.abs(p[0].clientX-p[1].clientX)||1,v:sp.v.slice(),c:dx2({clientX:(p[0].clientX+p[1].clientX)/2})};drag=null}});
+ svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)){if(e.pointerType==='mouse')icTip(sp,dx2(e));return}ptr.set(e.pointerId,e);
+  if(ptr.size===2&&pinch){const p=[...ptr.values()],d=Math.abs(p[0].clientX-p[1].clientX)||1,f=pinch.d/d,[a,b]=pinch.v;icView(sp,pinch.c-(pinch.c-a)*f,pinch.c+(b-pinch.c)*f);moved=9;return}
+  if(drag){const r=svg.getBoundingClientRect(),dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));if(moved>4){const sh=-dx*(640/r.width)/sp.dim.PW*(drag.v[1]-drag.v[0]);icView(sp,drag.v[0]+sh,drag.v[1]+sh)}}});
+ const up=e=>{if(ptr.has(e.pointerId)&&moved<5&&ptr.size===1)icTip(sp,dx2(e));ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;drag=ptr.size===1?{x:[...ptr.values()][0].clientX,v:sp.v.slice()}:null};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ svg.addEventListener('dblclick',e=>icZ(id,.5,dx2(e)));
+ svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();icZ(id,Math.exp(e.deltaY*.0025),dx2(e))},{passive:false})})}
+function fcharts(p,v,x,s,b,m,eur,gl,gr,sp){
+ const k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(Math.abs(z)>=10000?0:1)+'k':Math.round(Math.abs(z))),e2=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),G='#1B7F4B',OR='#D85A30',NV='#0B2A5B',PU='#7A4FD0';
  const be=m>0?Math.ceil(x/m):0,gs=m>0&&gl>0?Math.ceil((x+gl)/m):0;let N=Math.max(10,Math.ceil(Math.max(be*1.6,s*1.4,gs*1.2)));
- const pts=f=>[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(i=>[N*i/20,f(N*i/20)]);
- const marks=[];if(m>0)marks.push({x:be,y:p*be,c:'#1B7F4B',l:'Break-even: '+be});if(s>0)marks.push({x:Math.min(s,N),c:'#0B2A5B',l:'You expect: '+s});if(gs>0)marks.push({x:gs,y:p*gs,c:'#7A4FD0',l:'Goal: '+gs});
- let o=lineChart('Revenue vs total costs by sales per month',[{n:'Revenue',c:'#1B7F4B',pts:pts(n=>p*n)},{n:'Total costs',c:'#D85A30',pts:pts(n=>x+v*n)}],N,'Sales per month',marks,k);
+ const marks=[];if(m>0)marks.push({x:be,y:p*be,c:G,l:'Break-even: '+be});if(s>0)marks.push({x:s,c:NV,l:'You expect: '+s});if(gs>0)marks.push({x:gs,y:p*gs,c:PU,l:'Goal: '+gs});
+ let o=ichart({title:'Revenue, costs and profit by sales per month',xl:'Sales per month',x0:0,x1:N*2,v0:0,v1:N,lo:0,hi:Math.floor(N*2),min:Math.max(4,N/20),xi:true,fmtY:k,marks,
+  series:[{n:'Revenue',c:G,f:n=>p*n},{n:'Total costs',c:OR,f:n=>x+v*n},{n:'Profit or loss',c:NV,dash:true,f:n=>m*n-x}],
+  tip:n=>{const r=p*n,c=x+v*n,pf=r-c;return{t:n+' sales a month',rows:[['Revenue',e2(r),G],['Variable costs',e2(v*n),OR],['Fixed costs',e2(x),OR],['Profit or loss',e2(pf),NV],['Margin',r>0?Math.round(pf/r*100)+'%':'-']]}}});
  if(s>0){const N=24,g=gr/100,pr=[...Array(N).keys()].map(t=>s*Math.pow(1+g,t)*m-x);let c=0;const cum=pr.map(z=>c+=z);
   const fp=pr.findIndex(z=>z>0)+1,mn=Math.min(0,...cum),need=-mn,mi=cum.indexOf(mn),pb=mn<0?cum.findIndex((z,i)=>i>mi&&z>=0)+1:0,ro=b>0&&need>b?cum.findIndex(z=>b+z<0)+1:0;
   const sc=(l,val,sub,col)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:22px;${col?'color:'+col:''}">${val}</div><div class="mu">${sub}</div></div>`;
   let top=sc('Profitable from',fp?'Month '+fp:'Not within 24 months',fp?'monthly profit turns positive':'at these numbers, add sales or cut costs',fp?'var(--gr)':'var(--or)');
   top+=sc('Most you will put in',need>0?eur(need):'€0',need>0?'lowest point of your cash before it recovers':'you never go below zero',need>0?'var(--or)':'var(--gr)');
   top+=sc('You get it all back',mn<0?(pb?'Month '+pb:'Not within 24 months'):'No money out',mn<0?(pb?'total result is back above zero':'you stay in the red for 24 months'):'profit from the start');
-  const mk=[];if(fp)mk.push({i:fp-1,c:'#1B7F4B',l:'Profitable: month '+fp});
-  o=top+barChart('Profit or loss each month'+(gr>0?' (sales growing '+gr+'% a month)':' (sales constant at '+s+')'),pr,k,mk)+o;
-  const cp=[[0,0],...cum.map((z,i)=>[i+1,z])],cm=[];if(mn<0)cm.push({x:mi+1,y:mn,c:'#D85A30',l:'Lowest point: '+k(mn)});if(pb)cm.push({x:pb,y:cum[pb-1],c:'#1B7F4B',l:'Back above zero: month '+pb});if(ro)cm.push({x:ro,y:cum[ro-1],c:'#7A4FD0',l:'Your '+k(b)+' runs out: month '+ro});
-  o+=lineChart('Your total result since day one',[{n:'Total profit or loss so far',c:'#0B2A5B',pts:cp}],N,'Month',cm,k)}
+  const M=36,sl=t=>s*Math.pow(1+g,t),pr3=[...Array(M).keys()].map(t=>sl(t)*m-x);let c3=0;const cum3=pr3.map(z=>c3+=z);
+  const mk=[];if(fp)mk.push({x:fp,c:G,l:'Profitable: month '+fp});
+  const mtip=t=>{const sa=sl(t-1),r=sa*p,co=x+v*sa,pf=pr3[t-1],cu=cum3[t-1],rows=[['Sales',Math.round(sa*10)/10+' a month'],['Revenue',e2(r),G],['Costs',e2(co),OR],['Profit or loss',e2(pf),pf>=0?G:OR],['Total so far',e2(cu),NV]];if(b>0)rows.push(['Cash left of '+e2(b),e2(b+cu),b+cu<0?OR:G]);return{t:'Month '+t,rows}};
+  o=top+ichart({title:'Profit or loss each month'+(gr>0?' (sales growing '+gr+'% a month)':' (sales constant at '+s+')'),xl:'Month',x0:.5,x1:M+.5,v0:.5,v1:24.5,lo:1,hi:M,min:4,xi:true,fmtY:k,bars:pr3,marks:mk,tip:mtip})+o;
+  const cp=[[0,0],...cum3.map((z,i)=>[i+1,z])],cm=[];if(mn<0)cm.push({x:mi+1,y:mn,c:OR,l:'Lowest point: '+k(mn)});if(pb)cm.push({x:pb,y:cum[pb-1],c:G,l:'Back above zero: month '+pb});if(ro)cm.push({x:ro,y:cum[ro-1],c:PU,l:'Your '+k(b)+' runs out: month '+ro});
+  o+=ichart({title:'Your total result since day one',xl:'Month',x0:0,x1:M,v0:0,v1:24,lo:0,hi:M,min:4,xi:true,fmtY:k,marks:cm,series:[{n:'Total profit or loss so far',c:NV,pts:cp}],
+   tip:t=>t===0?{t:'Start',rows:[['Total so far','€0',NV]]}:mtip(t)})
+  const sc3=[['Cautious case',s*(1-sp/100),gr*.5,OR],['Your numbers',s,gr,NV],['Optimistic case',s*(1+sp/100),gr*1.5,G]].map(q=>{let c=0,mn=0,mi=0;const mp=[...Array(M).keys()].map(t=>q[1]*Math.pow(1+q[2]/100,Math.min(t,11))*m-x),cu=mp.map((z,i)=>{c+=z;if(c<mn){mn=c;mi=i+1}return c});return{n:q[0],s0:q[1],g:q[2],c:q[3],mp,cu,fp:mp.findIndex(z=>z>0)+1,mn,pb:mn<0?cu.findIndex((z,i)=>i>=mi&&z>=0)+1:0}});
+  const sline=q=>[[0,0],...q.cu.map((z,i)=>[i+1,z])];
+  const ftip=t=>t===0?{t:'Start',rows:[['All cases','€0']]}:{t:'Month '+t,rows:sc3.map(q=>[q.n,e2(q.cu[t-1]),q.c]).concat([['Monthly profit, your numbers',e2(sc3[1].mp[t-1]),NV]])};
+  const fcards=sc3.map(q=>`<div class="c"><div class="ch" style="color:${q.c}">${q.n}</div><div class="mu" style="font-size:12px">${Math.round(q.s0)} sales a month at the start, growing ${Math.round(q.g*10)/10}% a month for the first year, then flat</div><div style="margin-top:8px;font-size:13px;line-height:1.6">Profitable from: <b>${q.fp?'month '+q.fp:'not within 3 years'}</b><br>After 12 months: <b style="color:${q.cu[11]>=0?'var(--gr)':'var(--or)'}">${e2(q.cu[11])}</b><br>After 36 months: <b style="color:${q.cu[35]>=0?'var(--gr)':'var(--or)'}">${e2(q.cu[35])}</b><br>Most cash you put in: <b>${q.mn<0?e2(-q.mn):'€0'}</b>${b>0&&-q.mn>b?' <span style="color:var(--or)">(more than your '+e2(b)+')</span>':''}</div></div>`).join('');
+  o+='<div class="ch" style="grid-column:1/-1;margin-top:10px"><i class="ti ti-timeline"></i> Forecast: what could happen over 3 years</div>'+fcards+ichart({title:'Total profit or loss over 36 months: cautious, yours, optimistic',xl:'Month',x0:0,x1:M,v0:0,v1:M,lo:0,hi:M,min:4,xi:true,fmtY:k,series:[{n:sc3[0].n,c:OR,dash:true,pts:sline(sc3[0])},{n:sc3[1].n,c:NV,pts:sline(sc3[1])},{n:sc3[2].n,c:G,dash:true,pts:sline(sc3[2])}],band:{lo:sline(sc3[0]),hi:sline(sc3[2]),c:NV},tip:ftip})+'<div class="mu" style="grid-column:1/-1;font-size:12px">The cautious and optimistic cases change only your starting sales (by '+sp+'%) and your growth rate (half and one and a half times). Growth stops after the first year, because no business grows at one rate forever. Prices and costs stay as you entered them. These are scenarios built from your own numbers, not a prediction. Real results depend on things no calculator knows, so check your assumptions with real customers.</div>';}
  return o+'<div class="mu" style="grid-column:1/-1;font-size:12px">Charts use only the numbers you typed in. They are arithmetic, not a forecast.'+(gr>0?' Growth compounds: '+gr+'% a month for 24 months multiplies your sales by about '+Math.pow(1+gr/100,23).toFixed(1)+'. Be conservative and only use a rate you have evidence for.':'')+'</div>'}
 async function sanity(){
  if(GUEST)return;const g=id=>parseFloat($(id).value)||0,p=g('f-price'),v=g('f-var'),x=g('f-fix'),s=g('f-sales'),b=g('f-bud');if(!(p>0))return;
@@ -465,7 +500,11 @@ function wDraw(){const g=k=>parseFloat(WV[k])||0,id=STEPS[CI].id,el=$('wch');if(
   el.innerHTML=`<div class="ch">Where each sale's money goes</div><div style="display:flex;height:26px;border-radius:7px;overflow:hidden;margin:8px 0"><div style="width:${cp}%;background:var(--or)"></div><div style="width:${100-cp}%;background:var(--gr)"></div></div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--or)">Cost to deliver €${c.toFixed(2)}</span><span style="color:var(--gr)">${m>0?'You keep €'+m.toFixed(2)+' ('+Math.round(m/p*100)+'%)':'You lose €'+(-m).toFixed(2)}</span></div>`+(m<=0?'<div class="imp" style="margin-top:10px">Every sale loses money. Fix this before anything else.</div>':'')}
  else{const c=g('c'),f=g('f'),rows=['a','b','d'].map(k=>g(k)).filter(p=>p>0).map(p=>p>c?{l:'€'+p,v:f>0?Math.ceil(f/(p-c)):0,c:'var(--cy)'}:{l:'€'+p,v:0,bad:true});
   if(!rows.length||!(f>0)){el.innerHTML='<div class="mu">Enter your fixed costs and at least one price to compare.</div>';return}
-  el.innerHTML=`<div class="ch">Sales per month needed to break even, at each price</div>`+barRows(rows,v=>v+' sales / month')+'<div class="mu" style="font-size:12px;margin-top:6px">A higher price needs fewer sales, but only if people really pay it. Test it with real customers. This is arithmetic from your numbers, not a forecast.</div>'}}
+  el.innerHTML=`<div class="ch">Sales per month needed to break even, at each price</div>`+barRows(rows,v=>v+' sales / month')+'<div class="mu" style="font-size:12px;margin-top:6px">A higher price needs fewer sales, but only if people really pay it. Test it with real customers. This is arithmetic from your numbers, not a forecast.</div><div id="wic" style="display:grid;margin-top:10px"></div>';wChart(c,f)}}
+function wChart(c,f){const cols=['#0B2A5B','#D85A30','#7A4FD0'],ps=['a','b','d'].map((k,i)=>({p:parseFloat(WV[k])||0,c:cols[i],i:i+1})).filter(q=>q.p>c);if(!ps.length||!(f>0))return;
+ const bes=ps.map(q=>Math.ceil(f/(q.p-c))),N=Math.max(10,Math.ceil(Math.max(...bes)*1.6)),k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(1)+'k':Math.round(Math.abs(z))),e2=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0});
+ $('wic').innerHTML=ichart({title:'Profit or loss each month at each price',xl:'Sales per month',x0:0,x1:N*2,v0:0,v1:N,lo:0,hi:N*2,min:Math.max(4,N/20),xi:true,fmtY:k,series:ps.map(q=>({n:'€'+q.p,c:q.c,f:n=>(q.p-c)*n-f})),marks:ps.map((q,i)=>({x:bes[i],y:0,c:q.c,l:'€'+q.p+' breaks even: '+bes[i]})),
+  tip:n=>({t:n+' sales a month',rows:ps.map(q=>['At €'+q.p,e2((q.p-c)*n-f),q.c])})});icInit()}
 function renderWidget(){const id=STEPS[CI].id,el=$('stx');
  if(id!=='bizmodel'&&id!=='pricing'){el.innerHTML='';el.dataset.s='';return}
  if(el.dataset.s===id)return;el.dataset.s=id;
