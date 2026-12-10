@@ -119,6 +119,7 @@ const _refresh = refresh;
 refresh = function () { _refresh(); scheduleSave(); };
 const _startApp = startApp;
 startApp = function () {
+  if (!FROM_SAVED) REMIND = true; // new profiles start with reminders on; they can switch them off in Edit profile
   _startApp();
   if (!GUEST) { if (!TRIAL) TRIAL = new Date().toISOString(); guestUI(); saveNow(); if (!FROM_SAVED) track('onboarding_done', { country: P.c, type: P.t || '' }); }
 };
