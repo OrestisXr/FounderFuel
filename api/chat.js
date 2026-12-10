@@ -70,13 +70,17 @@ async function bump(userId, limit) {
 
 // ---------- prompts ----------
 const TYPES = { online: 'software or online service', product: 'physical product', local: 'local shop or service', creator: 'content or creator business' };
+const CURS = { EUR: '€', USD: '$', GBP: '£', CHF: 'CHF ', PLN: 'zł ', CZK: 'Kč ', RON: 'lei ', SEK: 'kr ', NOK: 'kr ', DKK: 'kr ', TRY: '₺', AED: 'AED ', CAD: 'CA$', AUD: 'A$' };
+const cur = (P) => (CURS[P.cur] ? P.cur : 'EUR');
+const sym = (P) => CURS[cur(P)];
+const bud = (P) => String(P.b || '').replace(/€/g, sym(P));
 const str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 const num = (v) => { const x = parseFloat(v); return Number.isFinite(x) ? x : 0; };
 
 const LN = (P) => ` LANGUAGE: Reply in the same language the founder used to write their idea (${P.idea}). If their latest input is in a different language, use that one instead. Keep any JSON keys exactly as specified in English; only the values are in the founder's language.`;
-const who = (P) => `Founder: ${P.n}, country: ${P.c}, budget: ${P.b}, market: ${P.m}, commitment: ${P.cm}, business type: ${TYPES[P.t] || 'not specified'}. Idea: ${P.idea}.`;
+const who = (P) => `Founder: ${P.n}, country: ${P.c}, budget: ${bud(P)}, currency: ${cur(P)} (use it for all amounts), market: ${P.m}, commitment: ${P.cm}, business type: ${TYPES[P.t] || 'not specified'}. Idea: ${P.idea}.`;
 const SYS = (P) => `You are ${BRAND}, a brutally honest business advisor for first-time founders. ${who(P)} Be specific to ${P.c}'s economy, culture and legal system. Respect the budget. No bullet points, no markdown, short paragraphs, under 300 words. End with one specific action for this week.` + LN(P);
-const JSYS = (P) => `You are ${BRAND}, a brutally honest advisor for first-time founders. Founder context: country ${P.c}, budget ${P.b}, target market ${P.m}, commitment ${P.cm}. Business type: ${TYPES[P.t] || 'not specified'}. Idea: ${P.idea}. Return ONLY valid JSON, with no markdown and no text outside the JSON.` + LN(P);
+const JSYS = (P) => `You are ${BRAND}, a brutally honest advisor for first-time founders. Founder context: country ${P.c}, budget ${bud(P)} (currency ${cur(P)}), target market ${P.m}, commitment ${P.cm}. Business type: ${TYPES[P.t] || 'not specified'}. Idea: ${P.idea}. Return ONLY valid JSON, with no markdown and no text outside the JSON.` + LN(P);
 const DSYS = (P) => `You are ${BRAND}, an honest advisor for first-time founders. ${who(P)} Write plain text only: no markdown symbols (no #, no **), simple headings on their own line, numbered lines where useful. Never invent statistics, prices or legal facts; say when you are unsure.` + LN(P);
 
 const GUIDE = {
@@ -101,11 +105,14 @@ const DELIV = {
   customers: 'Write 3 short first-contact messages (email or DM) to potential first customers for this idea, each under 80 words, each asking for a short conversation or a small commitment, none sounding like a mass blast. Add one line on where to find the first 20 people.',
 };
 
+// Appended to prompts that depend on current official facts. The model then searches the web.
+const LIVE = (P) => ` LIVE SOURCES: Use web search to check current official facts for ${P.c} (registration steps, fees, VAT or tax thresholds and rates, deadlines, required documents). Prefer official government and tax-authority websites. State a figure only if a source you found supports it, and say which authority it comes from. If you cannot confirm something, write "could not confirm, check [the authority]". Never present a remembered figure as current. Give amounts in the currency the source uses.`;
+
 // Each task returns { system, user, cost } or null when the input is invalid.
 const TASKS = {
-  guidance: (P, i) => GUIDE[i.step] ? { system: SYS(P), user: GUIDE[i.step] } : null,
+  guidance: (P, i) => { if (!GUIDE[i.step]) return null; const live = i.step === 'setup' || i.step === 'launch_a'; return { system: SYS(P) + (live ? LIVE(P) : ''), user: GUIDE[i.step], search: live }; },
   roast: (P, i) => PERS[i.persona]
-    ? { system: PERS[i.persona] + ` Founder is in ${P.c} with budget ${P.b}.` + LN(P), user: `Idea: ${P.idea}\nBiggest assumption: ${str(i.assumption, 400) || 'not given'}` } : null,
+    ? { system: PERS[i.persona] + ` Founder is in ${P.c} with budget ${bud(P)}.` + LN(P), user: `Idea: ${P.idea}\nBiggest assumption: ${str(i.assumption, 400) || 'not given'}` } : null,
   swot: (P, i) => ({
     system: JSYS(P),
     user: `Strengths the founder mentioned: ${str(i.s, 600) || 'none given'}. Worries: ${str(i.w, 600) || 'none given'}. Build a SWOT specific to this founder. Max 4 items per quadrant, each under 25 words. No generic filler: every item must tie to the country, budget, idea or what the founder said. Then 3 concrete actions, each tied to a weakness or threat. JSON shape: {"strengths":[],"weaknesses":[],"opportunities":[],"threats":[],"actions":[]}`,
@@ -119,12 +126,13 @@ const TASKS = {
     if (!(p > 0)) return null;
     return {
       system: SYS(P),
-      user: `The founder's own numbers: price €${p} per sale, cost €${v} per sale, fixed costs €${x}/month, expects ${s} sales/month, budget €${b}. Margin per sale is €${(p - v).toFixed(2)}${p > v ? ', break-even about ' + Math.ceil(x / (p - v)) + ' sales/month' : ''}. Say honestly whether these assumptions look realistic for this idea in ${P.c}, and name the single weakest assumption. Do not invent market statistics or forecasts. Under 120 words.`,
+      user: `The founder's own numbers: price ${sym(P)}${p} per sale, cost ${sym(P)}${v} per sale, fixed costs ${sym(P)}${x}/month, expects ${s} sales/month, budget ${sym(P)}${b}. Margin per sale is ${sym(P)}${(p - v).toFixed(2)}${p > v ? ', break-even about ' + Math.ceil(x / (p - v)) + ' sales/month' : ''}. Say honestly whether these assumptions look realistic for this idea in ${P.c}, and name the single weakest assumption. Do not invent market statistics or forecasts. Under 120 words.`,
     };
   },
   deliv: (P, i) => {
     const d = DELIV[i.key];
-    return d ? { system: DSYS(P), user: typeof d === 'function' ? d(P) : d } : null;
+    const live = i.key === 'setup';
+    return d ? { system: DSYS(P) + (live ? LIVE(P) : ''), user: typeof d === 'function' ? d(P) : d, search: live } : null;
   },
   notes: (P, i) => {
     const list = (Array.isArray(i.notes) ? i.notes : []).slice(0, 10)
@@ -139,8 +147,9 @@ const TASKS = {
     const q = str(i.q, 300);
     if (!q) return null;
     return {
-      system: DSYS(P) + ` You answer practical questions about bureaucracy in ${P.c}: typical delays, slow steps, websites that fail, what to do when staff are unhelpful, how to prepare, workarounds (going early, online vs in person, using an accountant or intermediary). Be clear that this is general, experience-based knowledge that may be outdated or differ by office. Do not state exact current fees, processing times or deadlines. Separate "commonly reported" from "check officially". Under 250 words.`,
+      system: DSYS(P) + ` You answer practical questions about bureaucracy in ${P.c}: typical delays, slow steps, websites that fail, what to do when staff are unhelpful, how to prepare, workarounds (going early, online vs in person, using an accountant or intermediary). Separate "commonly reported" experience from "confirmed on an official source". Under 250 words.` + LIVE(P),
       user: q,
+      search: true,
     };
   },
 };
@@ -186,15 +195,37 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const upstream = await fetch('https://api.anthropic.com/v1/messages', {
+    const call = (withSearch) => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 2000, system: job.system, messages: [{ role: 'user', content: job.user }] }),
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: withSearch ? 3000 : 2000,
+        system: job.system,
+        messages: [{ role: 'user', content: job.user }],
+        ...(withSearch ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }] } : {}),
+      }),
     });
-    const out = await upstream.json();
+    let upstream = job.search ? await call(true) : await call(false);
+    let out = await upstream.json();
+    let searchedOk = !!job.search;
+    if (!upstream.ok && job.search) {
+      // Web search may not be enabled for this Anthropic account. Fall back to a plain answer, flagged as not checked.
+      console.error('web search call failed:', upstream.status, out && out.error && out.error.message);
+      searchedOk = false;
+      upstream = await call(false);
+      out = await upstream.json();
+    }
     if (!upstream.ok) return res.status(502).json({ error: (out && out.error && out.error.message) || 'Upstream error' });
-    const text = (out.content || []).map((b) => b.text || '').join('\n').trim();
-    return res.status(200).json({ text, used, limit });
+    const blocks = out.content || [];
+    const text = blocks.filter((b) => b.type === 'text').map((b) => b.text || '').join('').trim();
+    const seen = new Set();
+    const sources = [];
+    const add = (u, t) => { if (u && /^https?:\/\//.test(u) && !seen.has(u) && sources.length < 6) { seen.add(u); sources.push({ url: u, title: String(t || u).slice(0, 120) }); } };
+    blocks.forEach((b) => { if (b.type === 'text') (b.citations || []).forEach((c) => add(c.url, c.title)); });
+    const searched = blocks.some((b) => b.type === 'server_tool_use');
+    if (!sources.length) blocks.forEach((b) => { if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) b.content.slice(0, 4).forEach((r) => add(r.url, r.title)); });
+    return res.status(200).json({ text, used, limit, sources, searched: searchedOk && searched, canSearch: !!job.search });
   } catch (e) {
     return res.status(500).json({ error: 'Request failed' });
   }
