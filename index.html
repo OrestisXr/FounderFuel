@@ -131,7 +131,7 @@ input:focus,select:focus,textarea:focus{box-shadow:none}
 .gc .btn{margin-top:16px}
 .pgw.gated .pg.on{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
-.gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:none}
+.gate .c{max-width:440px;text-align:center;align-items:center;box-shadow:none}
 @media(max-width:700px){.side{position:fixed;z-index:20;left:0;top:0}.pgw{padding:16px}.stats{grid-template-columns:1fr 1fr}}
 .icb{display:flex;gap:6px}.icb button{border:1px solid var(--bd,#C9B79A);background:#FFFFFF;color:var(--cy);border-radius:3px;min-width:34px;height:30px;padding:0 10px;font-size:17px;font-weight:600;cursor:pointer}.icb button:hover{background:#EFE5D3}.icw{position:relative;margin-top:8px}.icw svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ict{display:none;position:absolute;top:6px;background:#FFFFFF;border:1px solid var(--bd,#C9B79A);border-radius:3px;box-shadow:none;padding:8px 10px;font-size:13px;pointer-events:none;min-width:150px;max-width:70%}.ict>div{display:flex;align-items:center;gap:6px;margin-top:3px}.ict>div span{flex:1;color:var(--mu)}.ict>div i{width:8px;height:8px;border-radius:50%;display:inline-block}
 
@@ -170,6 +170,9 @@ h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'S
 .path,.eyebrow{display:none}
 .pn .pc{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600}
 
+
+/* Guest preview: step content shown grayed out */
+#pg-step.prev>:not(#sbanner){filter:grayscale(1);opacity:.5}
 /* Done state: green check and left line, no green fill */
 .js.done{background:var(--sur)!important;border:1.5px solid var(--gr)!important;border-left:5px solid var(--gr)!important}
 .js.done .jn{background:var(--sur)!important;border:2.5px solid var(--gr)!important;color:transparent!important;position:relative}
@@ -216,7 +219,7 @@ h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'S
   <div class="su" id="su" onclick="toggleUM(event)" style="position:relative;cursor:pointer"><div id="um" class="um" style="display:none"></div><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"> <span id="pl">Preview</span></span></div><span style="color:var(--mu);font-size:13px">↑</span><a id="lo-out" style="display:none!important" onclick="show('land')">Log out</a><a id="lo-in" style="display:none!important" onclick="openAuth('in')">Log in</a></div>
  </aside>
  <div class="main"><div class="tb"><a class="menu-t" style="cursor:pointer;color:var(--mu)" onclick="$('side').classList.toggle('hide')">Menu</a><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')">Home</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn gh" id="tb-login" style="width:auto;padding:7px 14px" onclick="openAuth('in')">Log in</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px" onclick="openAuth('up')">Create free account</button><button class="btn gh" id="tb-logout" style="width:auto;padding:7px 14px;display:none" onclick="logout()">Log out</button></div></div>
- <div class="gate" id="gate"><div class="c"><div style="font-size:20px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="openAuth('up')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="openAuth('in')">I already have an account</div></div></div>
+ <div class="gate" id="gate"><div class="c"><div style="font-size:20px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="openAuth('up')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="openAuth('in')">I already have an account</div><div class="lk2" style="padding-top:4px" onclick="go('ov')">Preview the app</div><div id="gprev" style="text-align:left;width:100%;border-top:.5px solid var(--b1);margin-top:10px;padding-top:12px"></div></div></div>
  <div class="pgw" id="pgw">
   <div id="pg-home" class="pg on">
 
@@ -252,7 +255,7 @@ h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'S
   <div id="pg-journey" class="pg"><div class="pt">My Journey</div><div class="ps2" id="jidea"></div><div class="c" style="margin-bottom:8px"><div id="path-j"></div></div><div id="jl"></div><div class="c" style="margin-top:14px"><div class="ch">Your plan so far</div><div class="mu" style="font-size:15px;margin-bottom:10px">Everything you have built, in one document: your idea, progress, drafts, SWOT, market overview and notes.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gh" style="width:auto;padding:9px 16px" onclick="printPlan()"> Download PDF</button></div></div></div>
   <div id="pg-ach" class="pg"><div class="pt">Achievements</div><div class="ps2">Track your progress and unlock rewards as you build</div>
    <div class="stats"><div class="c"><div class="big" id="a1">0</div><div class="mu">Unlocked</div></div><div class="c"><div class="big" style="color:var(--tx)" id="a2">5</div><div class="mu">Total</div></div></div><div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="agrid"></div></div>
-  <div id="pg-step" class="pg"><div style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="stx"></div><div id="stx2"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
+  <div id="pg-step" class="pg"><div class="c" id="sbanner" style="display:none;margin-bottom:14px;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>Preview.</b><div class="mu" style="margin-top:2px">This is how every step looks. Create a free account to tick off tasks and get help from the AI.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="openAuth('up')">Create free account</button></div><div style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="stx"></div><div id="stx2"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
    <a class="qa" id="aib" onclick="runAI()">Ask for advice on this step →</a><div class="ld" id="ail">Writing...</div>
    <div class="ai" id="aio"><div class="ail">Advice</div><div class="aib" id="aitx"></div><div class="mu" id="ais" style="font-size:13px"></div></div></div>
   <div id="pg-profile" class="pg"><div class="pt">Edit profile</div><div class="ps2">Changes apply to your whole journey and to the AI right away.</div>
@@ -309,7 +312,7 @@ const S=Object.fromEntries(STEPS.map(s=>[s.id,s]));
 const PH=[{n:'Idea',i:'1',b:'Idea defined',d:'Finish the Idea step',s:['idea']},{n:'Validate',i:'2',b:'Evidence collected',d:'Finish Validate and Business Model',s:['validate','bizmodel']},{n:'Build / Setup',i:'3',b:'Foundations laid',d:'Finish Setup, Customers and Pricing',s:['setup','customers','pricing']},{n:'Launch',i:'4',b:'Open for business',d:'Finish Launch Readiness and Go-to-Market',s:['launch_a','launch_b']},{n:'First customer',i:'5',b:'First Customer',d:'Land a real paying customer',s:[]}];
 const sp=s=>{const t=s.k.length,d=s.k.filter(x=>DONE.has(x.id)).length;return{d,t,p:Math.round(d/t*100)}};
 const sdone=s=>{const x=sp(s);return x.d===x.t};
-const unl=i=>i===0||sp(STEPS[i-1]).p>=75;
+const unl=i=>GUEST||i===0||sp(STEPS[i-1]).p>=75;
 const curIdx=()=>{const i=STEPS.findIndex(s=>!sdone(s));return i<0?STEPS.length-1:i};
 const phDone=i=>PH[i].s.length?PH[i].s.every(id=>sdone(S[id])):!!FC;
 const phPct=i=>{if(!PH[i].s.length)return FC?100:0;let d=0,t=0;PH[i].s.forEach(id=>{const q=sp(S[id]);d+=q.d;t+=q.t});return Math.round(d/t*100)};
@@ -319,7 +322,10 @@ function selP(p){PS=p;['investor','competitor','friend'].forEach(x=>$('pe-'+x).c
 // Guest preview: the app is visible, but everything except Overview is gated.
 function openAuth(mode){AUTHMODE=mode;show('ob')}
 function logout(){show('land')}
-function gate(){$('pgw').classList.toggle('wide',PG==='home');const on=GUEST&&PG!=='ov'&&PG!=='home';$('gate').style.display=on?'flex':'none';$('pgw').classList.toggle('gated',on)}
+function gprev(){const e=$('gprev');if(!e)return;const sp=PG==='step'&&STEPS[CI];
+ if(sp){e.innerHTML='<div class="mu" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Preview · Step '+sp.n+' · '+sp.t+'</div><div class="mu" style="margin-bottom:8px">'+sp.d+'</div>'+sp.k.map(t=>'<div style="padding:5px 0;border-top:.5px solid var(--b1)">'+t.t+'</div>').join('')}
+ else{e.innerHTML='<div class="mu" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Preview · The journey</div>'+STEPS.map(z=>'<div style="padding:5px 0;border-top:.5px solid var(--b1)"><b>'+z.n+' '+z.t+'</b> <span class="mu">- '+z.s+'</span></div>').join('')}}
+function gate(){$('pgw').classList.toggle('wide',PG==='home');const on=GUEST&&PG!=='ov'&&PG!=='home'&&PG!=='step';$('gate').style.display=on?'flex':'none';if(on)gprev();$('pgw').classList.toggle('gated',on)}
 let TRIAL=null;const TRIAL_DAYS=14;
 function trialLeft(){if(!TRIAL)return 0;return Math.max(0,Math.ceil((new Date(TRIAL).getTime()+TRIAL_DAYS*864e5-Date.now())/864e5))}
 function planName(){if(GUEST)return 'Preview';const d=trialLeft();return d>0?'Founder trial · '+d+(d===1?' day':' days')+' left':'Free'}
@@ -396,14 +402,14 @@ function refresh(){
 function claimFC(){if(GUEST){$('fc-e').textContent='Create a free account to claim this.';return}const w=$('fc-w').value.trim(),a=parseFloat($('fc-a').value);
  if(!w||!(a>0)){$('fc-e').textContent='Add who paid and how much. Real payments only.';return}
  $('fc-e').textContent='';FC={w,a};refresh()}
-function openStep(i){CI=i;const s=STEPS[i];$('sn').textContent='Step '+s.n;$('stt').textContent=s.t;$('sd').textContent=s.d;$('aio').style.display='none';renderTasks();go('step')}
+function openStep(i){CI=i;const s=STEPS[i];$('sn').textContent='Step '+s.n;$('stt').textContent=s.t;$('sd').textContent=s.d;$('aio').style.display='none';$('sbanner').style.display=GUEST?'flex':'none';$('pg-step').classList.toggle('prev',GUEST);renderTasks();go('step')}
 function nextBar(){const el=$('nextbar'),s=STEPS[CI];
  if(GUEST||!sdone(s)){el.style.display='none';return}
  const nx=STEPS[CI+1];el.style.display='block';
  el.innerHTML='<div class="c" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;border-color:var(--gr);background:var(--gd)"><div style="flex:1;min-width:200px"><b>Step complete.</b><div class="mu">'+(nx?'Ready for the next one?':'You finished every step. Claim your first customer on the Overview when it happens.')+'</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="'+(nx?'openStep('+(CI+1)+')':"go('ov')")+'">'+(nx?'Next step: '+nx.t+' →':'Back to overview')+'</button></div>'}
 function choose(plan){if(GUEST){openAuth('up');return}if(plan==='free'){go('journey');return}toast(plan==='founder'&&trialLeft()>0?'Your free trial is active. Paid plans will open when it ends.':'Paid plans are not available yet. You are on the free plan for now.')}
 function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck"></div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('');nextBar()}
-function tog(id){if(GUEST)return;const t=STEPS[CI].k.find(z=>z.id===id);
+function tog(id){if(GUEST){openAuth('up');return}const t=STEPS[CI].k.find(z=>z.id===id);
  if(DONE.has(id))DONE.delete(id);else{DONE.add(id);if(t.x>=25)toast('+'+t.x+' XP · real-world action')}
  renderTasks();refresh()}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)}
@@ -417,7 +423,7 @@ async function ccx(task,input){
 const AIWARN='AI can make mistakes. Check anything that matters (taxes, fees, deadlines, legal steps) on the official website before you act.';
 function srcHtml(d){let o='';if(d.sources&&d.sources.length)o+='<div style="margin-top:8px"><b>Sources the AI used</b> (open them to check):<br>'+d.sources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:var(--cy)">'+esc(s.title)+'</a>').join('<br>')+'</div>';else if(d.canSearch)o+='<div style="margin-top:8px;color:var(--or)"><b>Could not be checked against live sources this time.</b> Treat figures and procedures as unconfirmed.</div>';return o+'<div style="margin-top:8px">'+AIWARN+'</div>'}
 function srcText(d){return d.sources&&d.sources.length?'\n\nSources:\n'+d.sources.map(s=>'- '+s.title+' '+s.url).join('\n'):''}
-async function runAI(){if(GUEST)return;$('aib').disabled=true;$('ail').classList.add('on');$('aio').style.display='none';
+async function runAI(){if(GUEST){openAuth('up');return}$('aib').disabled=true;$('ail').classList.add('on');$('aio').style.display='none';
  $('ais').innerHTML='';try{const d=await ccx('guidance',{step:STEPS[CI].id});$('aitx').textContent=d.text;$('ais').innerHTML=srcHtml(d)}catch(e){$('aitx').textContent='Error: '+e.message}
  $('aio').style.display='block';$('aib').disabled=false;$('ail').classList.remove('on')}
 const PERS={investor:['THE BRUTAL INVESTOR'],competitor:['YOUR COMPETITOR'],friend:['YOUR HONEST FRIEND']};
