@@ -137,6 +137,8 @@ input:focus,select:focus,textarea:focus{box-shadow:none}
 .ai::after{content:'AI can make mistakes. Check important facts on official sources before you act.';display:block;font-size:12px;color:var(--mu);margin-top:8px}
 
 @media(max-width:700px){.tb{height:auto;min-height:52px;padding:6px 12px;gap:8px}.tb .btn{white-space:nowrap;padding:8px 10px!important;font-size:12px;letter-spacing:.03em;margin-left:0!important}#tb-home{display:none!important}.pt{font-size:32px}.next{padding:20px}.next .nt{font-size:32px}.hero{padding:3rem 1rem 2rem}.pgw{padding:18px 16px}}
+.um{position:absolute;left:8px;right:8px;bottom:calc(100% + 4px);background:#fff;border:1px solid var(--b2);border-radius:3px;padding:6px;z-index:20}.um a{display:block;padding:9px 10px;color:var(--tx);font-size:15px;cursor:pointer;border-radius:3px}.um a:hover{background:var(--cd)}.um hr{border:0;border-top:1px solid var(--b1);margin:4px 0}
+#lo-in,#lo-out{display:none!important}
 button{font-family:inherit}.icb button{font-size:17px;border-radius:3px}
 /* Redesign: beige and brown, serif type, no icons, flat and strict */
 body{font-size:16px;line-height:1.55}
@@ -202,7 +204,7 @@ h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'S
    <div class="ni" id="n-ach" onclick="go('ach')">Achievements</div>
    <div class="ni" id="n-profile" onclick="editProfile()">Edit profile</div>
   </div>
-  <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"> <span id="pl">Preview</span></span></div><a id="lo-out" style="cursor:pointer;color:var(--mu);font-size:14px;display:none" onclick="show('land')">Log out</a><a id="lo-in" style="cursor:pointer;color:var(--cy);font-size:14px" onclick="openAuth('in')">Log in</a></div>
+  <div class="su" id="su" onclick="toggleUM(event)" style="position:relative;cursor:pointer"><div id="um" class="um" style="display:none"></div><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"> <span id="pl">Preview</span></span></div><span style="color:var(--mu);font-size:13px">↑</span><a id="lo-out" style="display:none!important" onclick="show('land')">Log out</a><a id="lo-in" style="display:none!important" onclick="openAuth('in')">Log in</a></div>
  </aside>
  <div class="main"><div class="tb"><a class="menu-t" style="cursor:pointer;color:var(--mu)" onclick="$('side').classList.toggle('hide')">Menu</a><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')">Home</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn gh" id="tb-login" style="width:auto;padding:7px 14px" onclick="openAuth('in')">Log in</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px" onclick="openAuth('up')">Create free account</button><button class="btn gh" id="tb-logout" style="width:auto;padding:7px 14px;display:none" onclick="logout()">Log out</button></div></div>
  <div class="gate" id="gate"><div class="c"><div style="font-size:20px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="openAuth('up')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="openAuth('in')">I already have an account</div></div></div>
@@ -347,6 +349,11 @@ function startApp(){
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;
  $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
  show('app');guestUI();refresh();go('ov')}
+function toggleUM(e){e.stopPropagation();const m=$('um');if(m.style.display==='block'){m.style.display='none';return}
+ const it=(t,f)=>`<a onclick="event.stopPropagation();$('um').style.display='none';${f}">${t}</a>`;
+ m.innerHTML=(GUEST?it('Log in',"openAuth('in')")+it('Create free account',"openAuth('up')"):it('Profile and settings',"editProfile()")+it('My journey',"go('journey')"))+'<hr>'+it('Pricing',"go('home');setTimeout(()=>sc('l-price'),50)")+it('Terms',"location.href='/terms.html'")+it('Privacy',"location.href='/privacy.html'")+(GUEST?'':'<hr>'+it('Log out',"$('lo-out').click()"));
+ m.style.display='block'}
+document.addEventListener('click',()=>{const m=$('um');if(m)m.style.display='none'});
 function toggleMore(){const e=$('ov-more'),o=e.style.display==='none';e.style.display=o?'block':'none';$('more-t').textContent=o?'Show less ↑':'Show more ↓'}
 function go(p){PG=p;if(p!=='profile')PROFILE_OPEN=false;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));$('pg-'+p).classList.add('on');
  ['home','ov','journey','roast','swot','market','fin','ach','profile'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();$('tb-home').style.visibility=p==='home'?'hidden':'visible';scrollTo(0,0);if(innerWidth<=700)$('side').classList.add('hide')}
