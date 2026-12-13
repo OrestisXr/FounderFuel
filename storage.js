@@ -307,7 +307,7 @@ async function doLogout() {
   document.querySelectorAll('.bo').forEach((o) => o.classList.remove('sel'));
   show('land');
 }
-document.querySelector('.ti-logout').onclick = doLogout;
+$('lo-out').onclick = doLogout;
 $('tb-logout').onclick = doLogout;
 
 // returning users skip the landing page

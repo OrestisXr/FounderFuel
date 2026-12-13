@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kinitro</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0B2A5B"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kinitro">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Crect width=%27120%27 height=%27120%27 rx=%2728%27 fill=%27%230B2A5B%27/%3E%3Cpolygon points=%2768,16 38,64 58,64 50,104 82,54 62,54%27 fill=%27%23D85A30%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kinitro">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Crect width=%27120%27 height=%27120%27 rx=%274%27 fill=%27%235B3A22%27/%3E%3Ctext x=%2760%27 y=%2788%27 font-size=%2780%27 font-family=%27Georgia,serif%27 text-anchor=%27middle%27 fill=%27%23F3EBDD%27%3EK%3C/text%3E%3C/svg%3E">
+
 <style>
-:root{--bg:#F6F8FB;--sur:#fff;--s2:#F1F4F9;--b1:#E1E6EE;--b2:#CBD3E0;--tx:#0B1B3A;--mu:#5B6B85;--cy:#0B2A5B;--cd:#E8EFFB;--or:#D85A30;--od:#FDF0EB;--gr:#1B7F4B;--gd:#E6F4EC;color-scheme:light}
+:root{--bg:#FFFFFF;--sur:#FFFFFF;--s2:#F7F2E8;--b1:#DDCFB8;--b2:#C9B79A;--tx:#2B1D12;--mu:#7A6650;--cy:#5B3A22;--cd:#EADCC6;--or:#A4472A;--od:#F3E1D8;--gr:#4E6B3A;--gd:#E3EAD6;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--tx);font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-size:16px;-webkit-font-smoothing:antialiased}
 .scr{display:none}.scr.on{display:block}
-.card{background:var(--sur);border:.5px solid var(--b1);border-radius:12px;padding:1.1rem;margin-bottom:1rem}
-.cl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:.8rem}
-label{font-size:12px;color:var(--mu);display:block;margin-bottom:4px}
-input,select,textarea{width:100%;background:var(--s2);border:.5px solid var(--b2);border-radius:8px;color:var(--tx);font-size:14px;padding:9px 12px;outline:none;font-family:inherit}
+.card{background:var(--sur);border:.5px solid var(--b1);border-radius:3px;padding:1.1rem;margin-bottom:1rem}
+.cl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:.8rem}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--s2);border:.5px solid var(--b2);border-radius:3px;color:var(--tx);font-size:16px;padding:9px 12px;outline:none;font-family:inherit}
 input:focus,select:focus,textarea:focus{border-color:var(--cy)}
 textarea{resize:vertical;min-height:70px}
 .f{margin-bottom:.9rem}.f:last-child{margin-bottom:0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bo{background:var(--s2);border:.5px solid var(--b2);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:13px;font-weight:500}
+.bo{background:var(--s2);border:.5px solid var(--b2);border-radius:3px;padding:9px 12px;cursor:pointer;font-size:15px;font-weight:500}
 .bo.sel{border-color:var(--cy);background:var(--cd)}
-.btn{width:100%;padding:11px;font-size:14px;font-weight:600;background:var(--cy);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
+.btn{width:100%;padding:11px;font-size:16px;font-weight:600;background:var(--cy);color:#fff;border:none;border-radius:3px;cursor:pointer;font-family:inherit}
 .btn:disabled{opacity:.4}.btn.o{background:var(--or);color:#fff}.btn.gh{background:transparent;color:var(--tx);border:.5px solid var(--b2)}
-.err{color:var(--or);font-size:13px;margin-bottom:8px}
-.h1{font-size:21px;font-weight:600}.sub{font-size:13px;color:var(--mu);margin:2px 0 1rem}.mu{color:var(--mu)}
+.err{color:var(--or);font-size:15px;margin-bottom:8px}
+.h1{font-size:24px;font-weight:600}.sub{font-size:15px;color:var(--mu);margin:2px 0 1rem}.mu{color:var(--mu)}
 .nv{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:.5px solid var(--b1);position:sticky;top:0;background:var(--bg);z-index:5}
-.nv a{color:var(--mu);font-size:13px;margin-right:14px;cursor:pointer}.nv button{width:auto;padding:8px 16px}
+.nv a{color:var(--mu);font-size:15px;margin-right:14px;cursor:pointer}.nv button{width:auto;padding:8px 16px}
 .hero{text-align:center;padding:3.5rem 1.25rem 2.5rem;max-width:720px;margin:0 auto}
 .hero h1{font-size:clamp(30px,6vw,52px);line-height:1.1;letter-spacing:-1.5px;margin-bottom:1rem}.hero h1 em{color:var(--or);font-style:normal}
 .tag{font-size:clamp(17px,3vw,24px);font-weight:600;margin-bottom:.4rem}.hs{color:var(--mu);margin-bottom:1.6rem}
@@ -36,105 +36,137 @@ textarea{resize:vertical;min-height:70px}
 .sec{padding:2.5rem 1.25rem;max-width:760px;margin:0 auto;text-align:center}
 .sec h2{font-size:clamp(22px,4vw,32px);letter-spacing:-.5px;margin-bottom:.6rem}.sec p{color:var(--mu);line-height:1.7;margin-bottom:1.5rem}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;text-align:left}
-.gc{background:var(--sur);border:.5px solid var(--b1);border-radius:12px;padding:1rem;font-size:13px;color:var(--mu);line-height:1.6}.gc b{display:block;color:var(--tx);margin-bottom:4px;font-size:14px}
-.gc.pop{border-color:var(--cy)}.gc b i{color:var(--cy);margin-right:6px;font-size:16px;vertical-align:-2px}.pp{font-size:30px;font-weight:700;color:var(--tx);margin:4px 0}.pp small{font-size:13px;font-weight:400;color:var(--mu)}
+.gc{background:var(--sur);border:.5px solid var(--b1);border-radius:3px;padding:1rem;font-size:15px;color:var(--mu);line-height:1.6}.gc b{display:block;color:var(--tx);margin-bottom:4px;font-size:16px}
+.gc.pop{border-color:var(--cy)}.gc b i{color:var(--cy);margin-right:6px;font-size:18px;vertical-align:-2px}.pp{font-size:34px;font-weight:700;color:var(--tx);margin:4px 0}.pp small{font-size:15px;font-weight:400;color:var(--mu)}
 .alt{background:var(--sur);border-top:.5px solid var(--b1);border-bottom:.5px solid var(--b1)}
-.ft{padding:1.5rem;text-align:center;color:var(--mu);font-size:12px;border-top:.5px solid var(--b1)}
+.ft{padding:1.5rem;text-align:center;color:var(--mu);font-size:13px;border-top:.5px solid var(--b1)}
 .ob{max-width:480px;margin:0 auto;padding:1.5rem 1rem}.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.back{background:none;border:none;color:var(--mu);cursor:pointer;font-family:inherit;font-size:13px;margin-bottom:1rem}
+.back{background:none;border:none;color:var(--mu);cursor:pointer;font-family:inherit;font-size:15px;margin-bottom:1rem}
 .app{display:flex;min-height:100vh}
 .side{width:250px;background:var(--sur);border-right:.5px solid var(--b1);display:flex;flex-direction:column;flex-shrink:0;height:100vh;position:sticky;top:0}.side.hide{display:none}
-.sh{display:flex;gap:10px;align-items:center;padding:16px;border-bottom:.5px solid var(--b1)}.sh b{font-size:16px}.sh div div{font-size:12px;color:var(--mu)}
+.sh{display:flex;gap:10px;align-items:center;padding:16px;border-bottom:.5px solid var(--b1)}.sh b{font-size:18px}.sh div div{font-size:13px;color:var(--mu)}
 .snv{flex:1;overflow-y:auto;padding:10px}
-.ni{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--mu);font-size:14px;cursor:pointer;margin-bottom:2px}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:3px;color:var(--mu);font-size:16px;cursor:pointer;margin-bottom:2px}
 .ni:hover{background:var(--s2)}.ni.act{background:var(--cd);color:var(--cy)}.ni.rn{color:var(--or)}.ni.lk{opacity:.5;cursor:not-allowed}
-.ni i{font-size:18px}.ni .num{font-size:11px;font-weight:700;width:24px}
-.nl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:16px 12px 6px}
+.ni i{font-size:20px}.ni .num{font-size:12px;font-weight:700;width:24px}
+.nl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:16px 12px 6px}
 .su{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:.5px solid var(--b1)}
 .av{width:34px;height:34px;border-radius:50%;background:var(--cd);color:var(--cy);display:flex;align-items:center;justify-content:center;font-weight:700}
-.plan{display:inline-flex;gap:4px;align-items:center;font-size:11px;background:var(--s2);padding:2px 8px;border-radius:10px;color:var(--mu)}
+.plan{display:inline-flex;gap:4px;align-items:center;font-size:12px;background:var(--s2);padding:2px 8px;border-radius:3px;color:var(--mu)}
 .main{flex:1;min-width:0;position:relative}.tb{height:48px;border-bottom:.5px solid var(--b1);display:flex;align-items:center;padding:0 16px}
 .pgw{padding:24px 28px;max-width:1100px}.pg{display:none}.pg.on{display:block}
-.pt{font-size:28px;font-weight:700;letter-spacing:-.5px}.ps2{color:var(--mu);margin:4px 0 20px}
+.pt{font-size:31px;font-weight:700;letter-spacing:-.5px}.ps2{color:var(--mu);margin:4px 0 20px}
 .gr3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:16px}
-.c{background:var(--sur);border:.5px solid var(--b1);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.ch{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.ch i{color:var(--cy);font-size:16px}
-.big{font-size:32px;font-weight:700}.lk2{color:var(--cy);font-size:14px;cursor:pointer;margin-top:auto;padding-top:10px}
+.c{background:var(--sur);border:.5px solid var(--b1);border-radius:3px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.ch{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.ch i{color:var(--cy);font-size:18px}
+.big{font-size:36px;font-weight:700}.lk2{color:var(--cy);font-size:16px;cursor:pointer;margin-top:auto;padding-top:10px}
 .bar{height:6px;background:var(--b2);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--cy);transition:width .4s}
 .path{display:flex;margin:.5rem 0}
 .pn{flex:1;text-align:center;position:relative}
 .pn:before{content:'';position:absolute;top:21px;left:-50%;width:100%;height:2px;background:var(--b2)}.pn:first-child:before{display:none}
 .pn.done:before{background:var(--gr)}.pn.cur:before{background:var(--cy)}
-.pc{width:42px;height:42px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--s2);border:2px solid var(--b2);position:relative;z-index:1}
+.pc{width:42px;height:42px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--s2);border:2px solid var(--b2);position:relative;z-index:1}
 .pn.done .pc{border-color:var(--gr);background:var(--gd);color:var(--gr);font-weight:700}
-.pn.cur .pc{border-color:var(--cy);background:var(--cd);box-shadow:0 0 0 4px rgba(11,42,91,.14)}.pn.lock .pc{opacity:.45}
-.pl{font-size:11px;font-weight:600}.ps{font-size:10px;color:var(--mu)}
+.pn.cur .pc{border-color:var(--cy);background:var(--cd);box-shadow:none}.pn.lock .pc{opacity:.45}
+.pl{font-size:12px;font-weight:600}.ps{font-size:11px;color:var(--mu)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.stats .c{padding:22px}.stats .big{color:var(--cy)}
 .ac.on{border-color:var(--cy);background:var(--cd)}.ac.on .at{color:var(--cy)}
-.ico{width:52px;height:52px;border-radius:12px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--mu);margin-bottom:8px}.ac.on .ico{background:var(--cd);color:var(--cy);border:.5px solid var(--cy)}
-.at{font-size:17px;font-weight:600}.ad{color:var(--mu);font-size:14px;margin-bottom:8px}.apr{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
-.js{background:var(--sur);border:.5px solid var(--b1);border-radius:12px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:6px}
+.ico{width:52px;height:52px;border-radius:3px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:27px;color:var(--mu);margin-bottom:8px}.ac.on .ico{background:var(--cd);color:var(--cy);border:.5px solid var(--cy)}
+.at{font-size:19px;font-weight:600}.ad{color:var(--mu);font-size:16px;margin-bottom:8px}.apr{display:flex;justify-content:space-between;font-size:15px;color:var(--mu)}
+.js{background:var(--sur);border:.5px solid var(--b1);border-radius:3px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:6px}
 .js:hover{border-color:var(--cy)}.js.cur{border-color:var(--cy);background:var(--cd)}.js.done{border-color:var(--gr);background:var(--gd)}.js.lock{opacity:.5;cursor:not-allowed}
-.jn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mu);flex-shrink:0}
+.jn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--mu);flex-shrink:0}
 .js.cur .jn{background:var(--cy);border-color:var(--cy);color:#fff}.js.done .jn{background:var(--gr);border-color:var(--gr);color:#fff}
-.jt{font-size:13px;font-weight:600}.jd{font-size:11px;color:var(--mu);margin-top:2px}.ph{margin:1.1rem 0 .5rem;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
-.tk{display:flex;gap:10px;padding:10px 12px;background:var(--s2);border:.5px solid transparent;border-radius:8px;margin-bottom:7px;cursor:pointer}
+.jt{font-size:15px;font-weight:600}.jd{font-size:12px;color:var(--mu);margin-top:2px}.ph{margin:1.1rem 0 .5rem;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.tk{display:flex;gap:10px;padding:10px 12px;background:var(--s2);border:.5px solid transparent;border-radius:3px;margin-bottom:7px;cursor:pointer}
 .tk.done{background:var(--gd);border-color:var(--gr)}.tk.done .tt{text-decoration:line-through;color:var(--gr)}
-.ck{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--b2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;margin-top:1px}.tk.done .ck{background:var(--gr);border-color:var(--gr)}
-.tt{font-size:13px;font-weight:500}.td{font-size:11px;color:var(--mu);margin-top:2px}.xt{font-size:10px;color:var(--cy);white-space:nowrap;padding-left:8px}
-.ai{background:var(--s2);border:.5px solid var(--b2);border-radius:8px;padding:1rem;margin-top:1rem;display:none}
-.ail{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--or);margin-bottom:6px}.aib{font-size:13px;line-height:1.75;white-space:pre-wrap}
-.ld{display:none;color:var(--mu);font-size:13px;padding:.6rem 0}.ld.on{display:block}
+.ck{width:18px;height:18px;border-radius:3px;border:1.5px solid var(--b2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;margin-top:1px}.tk.done .ck{background:var(--gr);border-color:var(--gr)}
+.tt{font-size:15px;font-weight:500}.td{font-size:12px;color:var(--mu);margin-top:2px}.xt{font-size:11px;color:var(--cy);white-space:nowrap;padding-left:8px}
+.ai{background:var(--s2);border:.5px solid var(--b2);border-radius:3px;padding:1rem;margin-top:1rem;display:none}
+.ail{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--or);margin-bottom:6px}.aib{font-size:15px;line-height:1.75;white-space:pre-wrap}
+.ld{display:none;color:var(--mu);font-size:15px;padding:.6rem 0}.ld.on{display:block}
 .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
-.pe{background:var(--s2);border:.5px solid var(--b2);border-radius:10px;padding:.8rem;text-align:center;cursor:pointer;font-size:12px}.pe.sel{border-color:var(--or);background:var(--od)}.pe b{display:block;margin:2px 0}
-.rc{border:1px solid var(--or);border-radius:12px;padding:1.1rem;margin-top:1rem;background:var(--sur);display:none}
-.imp{background:var(--od);border:.5px solid var(--or);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12px;color:var(--mu);line-height:1.6}
-.toast{position:fixed;bottom:1rem;right:1rem;background:var(--gr);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;opacity:0;transform:translateY(60px);transition:all .3s;z-index:9}.toast.on{opacity:1;transform:none}
+.pe{background:var(--s2);border:.5px solid var(--b2);border-radius:3px;padding:.8rem;text-align:center;cursor:pointer;font-size:13px}.pe.sel{border-color:var(--or);background:var(--od)}.pe b{display:block;margin:2px 0}
+.rc{border:1px solid var(--or);border-radius:3px;padding:1.1rem;margin-top:1rem;background:var(--sur);display:none}
+.imp{background:var(--od);border:.5px solid var(--or);border-radius:3px;padding:10px 12px;margin-top:10px;font-size:13px;color:var(--mu);line-height:1.6}
+.toast{position:fixed;bottom:1rem;right:1rem;background:var(--gr);color:#fff;padding:9px 14px;border-radius:3px;font-size:15px;opacity:0;transform:translateY(60px);transition:all .3s;z-index:9}.toast.on{opacity:1;transform:none}
 
 /* polish */
 .pgw{margin:0 auto}.pgw.wide{max-width:none;padding:0}
 #pg-home{position:relative;isolation:isolate}
-#pg-home:before{content:'';position:absolute;left:0;right:0;top:0;height:620px;z-index:-1;background:radial-gradient(60% 55% at 50% 0%,rgba(11,42,91,.10),transparent 72%),linear-gradient(var(--b1) 1px,transparent 1px) 0 0/52px 52px,linear-gradient(90deg,var(--b1) 1px,transparent 1px) 0 0/52px 52px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+#pg-home:before{display:none}
 .hero{max-width:820px;padding:3rem 1.25rem 1.5rem}
 .hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.05}
-.eyebrow{display:inline-block;padding:5px 13px;border:1px solid var(--b2);border-radius:20px;background:var(--sur);color:var(--mu);font-size:12px;font-weight:500;margin-bottom:20px;box-shadow:0 1px 2px rgba(11,27,58,.05)}
+.eyebrow{display:inline-block;padding:5px 13px;border:1px solid var(--b2);border-radius:3px;background:var(--sur);color:var(--mu);font-size:13px;font-weight:500;margin-bottom:20px;box-shadow:none}
 .tag{letter-spacing:-.02em}
 .sec{max-width:none;padding:2.75rem 1.25rem}
 .sec>h2,.sec>p{max-width:640px;margin-left:auto;margin-right:auto}.sec>.g{max-width:940px;margin:0 auto}
 .sec h2{font-weight:700;letter-spacing:-.03em}
-.c,.card,.gc{box-shadow:0 1px 2px rgba(11,27,58,.04),0 6px 18px rgba(11,27,58,.04)}
+.c,.card,.gc{box-shadow:none}
 .gc{transition:transform .18s,box-shadow .18s,border-color .18s;padding:1.25rem}
-.gc:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(11,27,58,.11);border-color:var(--b2)}
-.ico2{display:inline-flex;width:38px;height:38px;border-radius:10px;background:var(--cd);color:var(--cy);align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
-.gc.pop{position:relative;box-shadow:0 14px 36px rgba(11,42,91,.16)}
-.pill{position:absolute;top:-10px;right:14px;background:var(--cy);color:#fff;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px}
+.gc:hover{transform:translateY(-3px);box-shadow:none;border-color:var(--b2)}
+.ico2{display:inline-flex;width:38px;height:38px;border-radius:3px;background:var(--cd);color:var(--cy);align-items:center;justify-content:center;font-size:21px;margin-bottom:12px}
+.gc.pop{position:relative;box-shadow:none}
+.pill{position:absolute;top:-10px;right:14px;background:var(--cy);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:3px}
 .btn{transition:transform .15s,box-shadow .15s,opacity .15s}
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px rgba(11,42,91,.25)}.btn.o:hover:not(:disabled){box-shadow:0 8px 18px rgba(216,90,48,.32)}.btn.gh:hover{box-shadow:0 4px 12px rgba(11,27,58,.08)}
-input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:none}.btn.o:hover:not(:disabled){box-shadow:none}.btn.gh:hover{box-shadow:none}
+input:focus,select:focus,textarea:focus{box-shadow:none}
 .ni{transition:background .15s,color .15s}
 .mk{max-width:900px;margin:34px auto 0;padding:0 1.25rem}
-.mkf{border:1px solid var(--b2);border-radius:14px;background:var(--sur);box-shadow:0 40px 70px -28px rgba(11,27,58,.35);overflow:hidden;text-align:left}
+.mkf{border:1px solid var(--b2);border-radius:3px;background:var(--sur);box-shadow:none;overflow:hidden;text-align:left}
 .mkbar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--b1);background:var(--s2)}
-.mkbar i{width:9px;height:9px;border-radius:50%;background:var(--b2);display:block}.mkbar span{margin-left:auto;font-size:11px;color:var(--mu)}
+.mkbar i{width:9px;height:9px;border-radius:50%;background:var(--b2);display:block}.mkbar span{margin-left:auto;font-size:12px;color:var(--mu)}
 .mkb{display:flex;min-height:270px}
-.mks{width:158px;border-right:1px solid var(--b1);padding:12px 10px;font-size:12px;color:var(--mu);flex-shrink:0}
-.mks div{padding:6px 9px;border-radius:7px;margin-bottom:2px}.mks .on{background:var(--cd);color:var(--cy);font-weight:600}.mks .lk{opacity:.45}
-.mkm{flex:1;padding:18px;min-width:0}.mkm h4{font-size:17px;letter-spacing:-.02em;margin-bottom:2px}.mkm .s{font-size:12px;color:var(--mu);margin-bottom:14px}
-.mkg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.mkg .c{padding:12px;box-shadow:none;gap:3px;font-size:12px}.mkg b{font-size:18px}
+.mks{width:158px;border-right:1px solid var(--b1);padding:12px 10px;font-size:13px;color:var(--mu);flex-shrink:0}
+.mks div{padding:6px 9px;border-radius:3px;margin-bottom:2px}.mks .on{background:var(--cd);color:var(--cy);font-weight:600}.mks .lk{opacity:.45}
+.mkm{flex:1;padding:18px;min-width:0}.mkm h4{font-size:19px;letter-spacing:-.02em;margin-bottom:2px}.mkm .s{font-size:13px;color:var(--mu);margin-bottom:14px}
+.mkg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.mkg .c{padding:12px;box-shadow:none;gap:3px;font-size:13px}.mkg b{font-size:20px}
 @media(max-width:700px){.mks{display:none}.mkg{grid-template-columns:1fr}.hero{padding-top:3rem}}
-.sq{padding:16px 18px;border-radius:12px;border:1px solid var(--b1);background:var(--sur);box-shadow:0 1px 2px rgba(11,27,58,.04)}.sq h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.sq ul{padding-left:18px;line-height:1.7}.sq p{line-height:1.6}
-.sec>.hws{max-width:720px;margin:0 auto;text-align:left}.hw{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--b1);border-radius:12px;background:var(--sur);margin-bottom:10px;box-shadow:0 1px 2px rgba(11,27,58,.04),0 6px 18px rgba(11,27,58,.04)}.hw .ico2{margin:0;flex-shrink:0}.hw b{display:block;font-size:15px;margin-bottom:3px}.hw div div{color:var(--mu);line-height:1.6}
+.sq{padding:16px 18px;border-radius:3px;border:1px solid var(--b1);background:var(--sur);box-shadow:none}.sq h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.sq ul{padding-left:18px;line-height:1.7}.sq p{line-height:1.6}
+.sec>.hws{max-width:720px;margin:0 auto;text-align:left}.hw{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--b1);border-radius:3px;background:var(--sur);margin-bottom:10px;box-shadow:none}.hw .ico2{margin:0;flex-shrink:0}.hw b{display:block;font-size:17px;margin-bottom:3px}.hw div div{color:var(--mu);line-height:1.6}
 .g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;max-width:980px;margin:0 auto;text-align:left}.g5 .gc{padding:1.1rem}.g5 .gc b{margin-bottom:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:22px}
-.chip{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border:1px solid var(--b2);border-radius:20px;background:var(--sur);color:var(--tx);cursor:pointer;font:inherit;font-weight:500;transition:transform .15s,box-shadow .15s,border-color .15s}
-.chip:hover{transform:translateY(-1px);border-color:var(--cy);box-shadow:0 6px 16px rgba(11,27,58,.10)}.chip i{color:var(--cy)}.chip.or i{color:var(--or)}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border:1px solid var(--b2);border-radius:3px;background:var(--sur);color:var(--tx);cursor:pointer;font:inherit;font-weight:500;transition:transform .15s,box-shadow .15s,border-color .15s}
+.chip:hover{transform:translateY(-1px);border-color:var(--cy);box-shadow:none}.chip i{color:var(--cy)}.chip.or i{color:var(--or)}
 .gc .btn{margin-top:16px}
 .pgw.gated .pg.on{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .gate{display:none;position:absolute;left:0;right:0;top:48px;bottom:0;align-items:flex-start;justify-content:center;padding:14vh 16px 0;z-index:6}
-.gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:0 10px 40px rgba(11,27,58,.18)}
+.gate .c{max-width:380px;text-align:center;align-items:center;box-shadow:none}
 @media(max-width:700px){.side{position:fixed;z-index:20;left:0;top:0}.pgw{padding:16px}.stats{grid-template-columns:1fr 1fr}}
-.icb{display:flex;gap:6px}.icb button{border:1px solid var(--bd,#d5dbe5);background:#fff;color:var(--cy);border-radius:8px;min-width:34px;height:30px;padding:0 10px;font-size:15px;font-weight:600;cursor:pointer}.icb button:hover{background:#f1f4f9}.icw{position:relative;margin-top:8px}.icw svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ict{display:none;position:absolute;top:6px;background:#fff;border:1px solid var(--bd,#d5dbe5);border-radius:10px;box-shadow:0 4px 14px rgba(11,42,91,.15);padding:8px 10px;font-size:12px;pointer-events:none;min-width:150px;max-width:70%}.ict>div{display:flex;align-items:center;gap:6px;margin-top:3px}.ict>div span{flex:1;color:var(--mu)}.ict>div i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.ai::after{content:'AI can make mistakes. Check important facts on official sources before you act.';display:block;font-size:11px;color:var(--mu);margin-top:8px}
+.icb{display:flex;gap:6px}.icb button{border:1px solid var(--bd,#C9B79A);background:#FFFFFF;color:var(--cy);border-radius:3px;min-width:34px;height:30px;padding:0 10px;font-size:17px;font-weight:600;cursor:pointer}.icb button:hover{background:#EFE5D3}.icw{position:relative;margin-top:8px}.icw svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ict{display:none;position:absolute;top:6px;background:#FFFFFF;border:1px solid var(--bd,#C9B79A);border-radius:3px;box-shadow:none;padding:8px 10px;font-size:13px;pointer-events:none;min-width:150px;max-width:70%}.ict>div{display:flex;align-items:center;gap:6px;margin-top:3px}.ict>div span{flex:1;color:var(--mu)}.ict>div i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ai::after{content:'AI can make mistakes. Check important facts on official sources before you act.';display:block;font-size:12px;color:var(--mu);margin-top:8px}
+
+@media(max-width:700px){.tb{height:auto;min-height:52px;padding:6px 12px;gap:8px}.tb .btn{white-space:nowrap;padding:8px 10px!important;font-size:12px;letter-spacing:.03em;margin-left:0!important}#tb-home{display:none!important}.pt{font-size:32px}.next{padding:20px}.next .nt{font-size:32px}.hero{padding:3rem 1rem 2rem}.pgw{padding:18px 16px}}
+button{font-family:inherit}.icb button{font-size:17px;border-radius:3px}
+/* Redesign: beige and brown, serif type, no icons, flat and strict */
+body{font-size:16px;line-height:1.55}
+h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'Source Serif 4',Georgia,serif;letter-spacing:0}
+.pt{font-size:34px;font-weight:600;line-height:1.15}.ps2{font-size:18px}
+.hero h1{font-weight:600;line-height:1.08;letter-spacing:-.005em}.hero h1 em{font-style:italic;color:var(--or)}
+.sec h2{font-weight:600}.big{font-weight:600}
+.btn{border-radius:3px;letter-spacing:.05em;font-weight:600;text-transform:uppercase;font-size:14px;padding:12px 18px}
+.btn.gh{border:1px solid var(--b2)}
+.card,.c,.gc,.tk,.bo,.pe,input,select,textarea,.chip{border-radius:3px}
+.cl,.ch,.nl{font-family:'Source Serif 4',Georgia,serif;letter-spacing:.14em}
+.ni{border-radius:3px}.ni.act{border-left:2px solid var(--cy);background:var(--cd)}
+.sh{padding:20px 16px}.sh b{font-weight:700}
+.tk{border:1px solid var(--b1);background:var(--sur)}.tk .xt{display:none}
+.ck{border-radius:2px;border:1.5px solid var(--b2);width:20px;height:20px;flex-shrink:0}
+.tk.done .ck{background:var(--gr);border-color:var(--gr)}
+.tk.done{background:var(--gd)}
+.rm{font-size:13px;color:var(--mu);text-decoration:underline;cursor:pointer;margin-left:10px}
+.menu-t{font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.qa{display:inline-block;margin-top:18px;font-size:18px;color:var(--cy);cursor:pointer;border-bottom:1px solid var(--cy);padding-bottom:1px}
+.qa:hover{color:var(--or);border-color:var(--or)}
+.next{padding:28px 30px;margin-bottom:14px;border:1px solid var(--b2)}
+.next .nt{font-family:'Source Serif 4',Georgia,serif;font-size:32px;font-weight:600;line-height:1.1;margin:6px 0 8px}
+.next .nd{font-size:18px;color:var(--mu);line-height:1.5;max-width:560px}
+.next .bar{margin-top:22px}
+.more-t{display:inline-block;margin:6px 0 16px;cursor:pointer;color:var(--mu);border-bottom:1px solid var(--b2);font-size:16px}
+.hero{padding:5rem 1.25rem 3rem}.hero h1{font-size:clamp(38px,6.5vw,66px)}
+.g5{display:block;max-width:560px;margin:0 auto}.g5 .gc{background:none;border:0;border-bottom:1px solid var(--b1);border-radius:0;padding:1rem 0;font-size:18px}.g5 .gc b{display:inline;margin-right:8px;font-size:19px}
+.path,.eyebrow{display:none}
+.pn .pc{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600}
 </style>
 </head>
 <body>
@@ -145,7 +177,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
  <div class="h1">Tell us about your idea</div><div class="sub">A few details so every step is built around your country, budget and idea.</div>
  <div class="card"><div class="cl">Who are you?</div>
   <div class="row f"><div><label>First name</label><input id="o-name" placeholder="e.g. Alex"></div><div><label>Country</label><select id="o-country" onchange="autoCur('o')"><option value="">Select...</option><option>Greece</option><option>Cyprus</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Ireland</option><option>Sweden</option><option>Finland</option><option>United States</option><option>Canada</option><option>Australia</option><option>Poland</option><option>Romania</option><option>Bulgaria</option><option>Croatia</option><option>Czech Republic</option><option>Switzerland</option><option>Norway</option><option>Denmark</option><option>Turkey</option><option>United Arab Emirates</option><option>Other</option></select></div></div>
-  <div class="f"><label>Your currency</label><select id="o-cur" onchange="setCur(this.value)"></select><div class="mu" style="font-size:12px;margin-top:4px">Used for your calculators and budget. Nothing is converted, it only changes the symbol and how the AI talks about money.</div></div>
+  <div class="f"><label>Your currency</label><select id="o-cur" onchange="setCur(this.value)"></select><div class="mu" style="font-size:13px;margin-top:4px">Used for your calculators and budget. Nothing is converted, it only changes the symbol and how the AI talks about money.</div></div>
   <div class="row"><div><label>Commitment</label><select id="o-commit"><option value="full-time">Full-time</option><option value="side hustle">Side hustle</option><option value="side now, full-time soon">Side → full-time</option></select></div><div><label>Target market</label><select id="o-market"><option value="local">Local</option><option value="national">National</option><option value="European">European</option><option value="global">Global</option></select></div></div><div class="f"><label>Type of business</label><select id="o-type"><option value="">Select... (optional)</option><option value="online">Software or online service</option><option value="product">Physical product</option><option value="local">Local shop or service</option><option value="creator">Content or creator</option><option value="other">Something else</option></select></div></div>
  <div class="card"><div class="cl">Your idea <span style="font-weight:400;color:var(--mu)">(write in any language)</span></div><textarea id="o-idea" placeholder="e.g. A SaaS tool for small gyms to manage memberships, €49/month, targeting independent gym owners in Europe."></textarea></div>
  <div class="card"><div class="cl">Investment budget</div><div class="bg">
@@ -155,73 +187,63 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
 
 <div id="s-app" class="scr on"><div class="app">
  <aside class="side" id="side">
-  <div class="sh" style="cursor:pointer" onclick="go('home')" title="Home"><svg width="38" height="38" viewBox="0 0 56 56"><rect width="56" height="56" rx="13" fill="#0B2A5B"/><polygon points="32,8 18,30 27,30 24,48 38,26 29,26" fill="#D85A30"/></svg><div><b data-brand></b><div>Founder Portal</div></div></div>
+  <div class="sh" style="cursor:pointer" onclick="go('home')" title="Home"><div><b data-brand style="font-size:27px"></b><div>Founder Portal</div></div></div>
   <div class="snv">
-   <div class="ni act" id="n-home" onclick="go('home')"><i class="ti ti-home"></i>Home</div>
-   <div class="ni" id="n-ov" onclick="go('ov')"><i class="ti ti-gauge"></i>Overview</div>
-   <div class="ni" id="n-journey" onclick="go('journey')"><i class="ti ti-map"></i>My Journey</div>
+   <div class="ni act" id="n-home" onclick="go('home')">Home</div>
+   <div class="ni" id="n-ov" onclick="go('ov')">Overview</div>
+   <div class="ni" id="n-journey" onclick="go('journey')">My Journey</div>
       <div class="nl">Journey steps</div><div id="sidesteps"></div>
    <div class="nl">Tools <span style="text-transform:none;letter-spacing:0">(optional)</span></div>
-   <div class="ni" id="n-swot" onclick="go('swot')"><i class="ti ti-layout-grid"></i>SWOT analysis</div>
-   <div class="ni" id="n-market" onclick="go('market')"><i class="ti ti-chart-bar"></i>Market overview</div>
-   <div class="ni" id="n-fin" onclick="go('fin')"><i class="ti ti-calculator"></i>Financial calculator</div>
-   <div class="ni rn" id="n-roast" onclick="go('roast')"><i class="ti ti-flame"></i>Roast my idea</div>
+   <div class="ni" id="n-swot" onclick="go('swot')">SWOT analysis</div>
+   <div class="ni" id="n-market" onclick="go('market')">Market overview</div>
+   <div class="ni" id="n-fin" onclick="go('fin')">Financial calculator</div>
+   <div class="ni rn" id="n-roast" onclick="go('roast')">Roast my idea</div>
    <div class="nl">Account &amp; support</div>
-   <div class="ni" id="n-ach" onclick="go('ach')"><i class="ti ti-trophy"></i>Achievements</div>
-   <div class="ni" id="n-profile" onclick="editProfile()"><i class="ti ti-user-edit"></i>Edit profile</div>
+   <div class="ni" id="n-ach" onclick="go('ach')">Achievements</div>
+   <div class="ni" id="n-profile" onclick="editProfile()">Edit profile</div>
   </div>
-  <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"><i class="ti ti-crown"></i> <span id="pl">Preview</span></span></div><i class="ti ti-logout" id="lo-out" style="cursor:pointer;color:var(--mu);font-size:18px;display:none" onclick="show('land')"></i><i class="ti ti-login" id="lo-in" title="Log in" style="cursor:pointer;color:var(--cy);font-size:18px" onclick="openAuth('in')"></i></div>
+  <div class="su"><div class="av" id="av">A</div><div style="flex:1"><div id="nm" style="font-weight:600"></div><span class="plan"> <span id="pl">Preview</span></span></div><a id="lo-out" style="cursor:pointer;color:var(--mu);font-size:14px;display:none" onclick="show('land')">Log out</a><a id="lo-in" style="cursor:pointer;color:var(--cy);font-size:14px" onclick="openAuth('in')">Log in</a></div>
  </aside>
- <div class="main"><div class="tb"><i class="ti ti-layout-sidebar" style="cursor:pointer;font-size:20px;color:var(--mu)" onclick="$('side').classList.toggle('hide')"></i><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')"><i class="ti ti-home"></i>Home</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn gh" id="tb-login" style="width:auto;padding:7px 14px" onclick="openAuth('in')">Log in</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px" onclick="openAuth('up')">Create free account</button><button class="btn gh" id="tb-logout" style="width:auto;padding:7px 14px;display:none" onclick="logout()">Log out</button></div></div>
- <div class="gate" id="gate"><div class="c"><i class="ti ti-lock" style="font-size:32px;color:var(--cy)"></i><div style="font-size:18px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="openAuth('up')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="openAuth('in')">I already have an account</div></div></div>
+ <div class="main"><div class="tb"><a class="menu-t" style="cursor:pointer;color:var(--mu)" onclick="$('side').classList.toggle('hide')">Menu</a><button class="btn gh" id="tb-home" style="width:auto;padding:6px 12px;margin-left:12px;display:flex;align-items:center;gap:6px;visibility:hidden" onclick="go('home')">Home</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn gh" id="tb-login" style="width:auto;padding:7px 14px" onclick="openAuth('in')">Log in</button><button class="btn" id="tb-cta" style="width:auto;padding:7px 14px" onclick="openAuth('up')">Create free account</button><button class="btn gh" id="tb-logout" style="width:auto;padding:7px 14px;display:none" onclick="logout()">Log out</button></div></div>
+ <div class="gate" id="gate"><div class="c"><div style="font-size:20px;font-weight:600">Create a free account to unlock this</div><div class="mu" style="line-height:1.6">This section is yours once you sign up. Your progress, XP and badges are saved, and every step is built around your country, budget and idea.</div><button class="btn" style="margin-top:8px" onclick="openAuth('up')">Create free account</button><div class="lk2" style="padding-top:4px" onclick="openAuth('in')">I already have an account</div></div></div>
  <div class="pgw" id="pgw">
   <div id="pg-home" class="pg on">
 
- <div class="hero"><div class="eyebrow">For first-time founders</div><h1>The worst business is the one that <em>never started.</em></h1>
-  <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs">From idea to first customer. One proven step at a time.</div>
-  <div class="path"><div class="pn"><div class="pc"><i class="ti ti-bulb"></i></div><div class="pl">Idea</div></div><div class="pn"><div class="pc"><i class="ti ti-search"></i></div><div class="pl">Validate</div></div><div class="pn"><div class="pc"><i class="ti ti-tools"></i></div><div class="pl">Build / Setup</div></div><div class="pn"><div class="pc"><i class="ti ti-rocket"></i></div><div class="pl">Launch</div></div><div class="pn"><div class="pc"><i class="ti ti-coin"></i></div><div class="pl">First customer</div></div></div>
+ <div class="hero"><h1>The worst business is the one that <em>never started.</em></h1>
+  <div class="tag">You bring the idea. We help you turn it into a business.</div><div class="hs" style="letter-spacing:.04em">Idea - Validate - Build - Launch - First customer</div>
   <div class="acts" style="margin-top:1.4rem"><button class="btn" id="h-c1" onclick="openAuth('up')">Start for free →</button><button class="btn gh" id="h-c2" onclick="go('ov')">Preview the app</button></div>
-  <div id="h-note" style="font-size:12px;color:var(--mu);margin-top:12px">Free to start · <a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">See pricing ↓</a></div></div>
-<div style="max-width:560px;margin:0 auto 2.2rem;padding:0 1.25rem"><div class="c" style="text-align:left;box-shadow:0 18px 40px rgba(11,42,91,.12)"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em"><span>Example · inside the app</span><span>Step 03 of 8</span></div><div style="font-weight:700;font-size:18px;margin:8px 0 4px">Business Model</div><div style="height:8px;background:var(--bd,#e3e8ef);border-radius:6px;overflow:hidden;margin-bottom:12px"><div style="width:50%;height:100%;background:var(--gr);border-radius:6px"></div></div><div class="tk done" style="cursor:default"><div class="ck">&#10003;</div><div style="flex:1"><div class="tt">Define what you sell</div></div><div class="xt">+10 XP</div></div><div class="tk done" style="cursor:default"><div class="ck">&#10003;</div><div style="flex:1"><div class="tt">Define your customer segment</div></div><div class="xt">+10 XP</div></div><div class="tk" style="cursor:default"><div class="ck"></div><div style="flex:1"><div class="tt">Sketch your revenue model</div><div class="td">One-time, recurring, commission?</div></div><div class="xt">+10 XP</div></div></div></div>
- <div class="sec" id="l-steps"><h2>From idea to first customer, in five steps</h2><p>The AI organises the work. You do the real work in the real world.</p>
-  <div class="g5">
-   <div class="gc"><span class="ico2"><i class="ti ti-bulb"></i></span><b>1 · Idea</b>Put it into words you can test.</div>
-   <div class="gc"><span class="ico2"><i class="ti ti-search"></i></span><b>2 · Validate</b>Talk to real people about the problem and record what you learn.</div>
-   <div class="gc"><span class="ico2"><i class="ti ti-tools"></i></span><b>3 · Build and set up</b>Legal steps, first customers, a price you can defend.</div>
-   <div class="gc"><span class="ico2"><i class="ti ti-rocket"></i></span><b>4 · Launch</b>Check you can deliver and get paid, then reach your first buyers.</div>
-   <div class="gc"><span class="ico2"><i class="ti ti-coin"></i></span><b>5 · First customer</b>Someone pays you real money. Claimed only when it is real.</div>
-  </div>
-  <div class="chips"><span class="mu">Optional tools:</span><button class="chip" onclick="go('swot')"><i class="ti ti-layout-grid"></i>SWOT analysis</button><button class="chip" onclick="go('market')"><i class="ti ti-chart-bar"></i>Market overview</button><button class="chip" onclick="go('fin')"><i class="ti ti-calculator"></i>Financial calculator</button><button class="chip or" onclick="go('roast')"><i class="ti ti-flame"></i>Roast my idea</button></div></div>
- <div class="sec alt" id="l-price"><h2>Start free. Pay when it helps.</h2><p>Create a free account and start your journey today.</p>
+  <div id="h-note" style="font-size:13px;color:var(--mu);margin-top:12px"><a onclick="sc('l-price')" style="cursor:pointer;text-decoration:underline">Pricing ↓</a></div></div>
+ <div class="sec alt" id="l-price" style="display:none"><h2>Start free. Pay when it helps.</h2><p>Create a free account and start your journey today.</p>
   <div class="g">
    <div class="gc"><b>Free</b><div class="pp">€0<small> / forever</small></div>6 AI requests / month<br>(guidance, SWOT, roast, drafts)<br>Full journey view<button class="btn gh" id="pr-free" onclick="choose('free')">Start free</button></div>
-   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div><div style="color:var(--gr);font-weight:600;font-size:13px;margin-bottom:6px">First 2 weeks free</div>150 AI requests / month<br>(guidance, SWOT, roast, drafts)<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" id="pr-fn" onclick="choose('founder')">Start 2-week free trial</button></div>
+   <div class="gc pop"><span class="pill">Most popular</span><b>Founder</b><div class="pp">€9<small> / month</small></div><div style="color:var(--gr);font-weight:600;font-size:15px;margin-bottom:6px">First 2 weeks free</div>150 AI requests / month<br>(guidance, SWOT, roast, drafts)<br>XP, badges and progress tracking<br>Country-specific setup<button class="btn" id="pr-fn" onclick="choose('founder')">Start 2-week free trial</button></div>
    <div class="gc"><b>Yearly</b><div class="pp">€79<small> / year</small></div>Everything in Founder<br>Save €29 a year vs. paying monthly<br>Priority support<br>Early access to new features<button class="btn gh" onclick="choose('yearly')">Choose Yearly</button></div>
   </div></div>
  <div class="ft">© 2026 <span data-brand></span> · Honest advice for first-time founders · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/privacy.html" style="color:inherit">Privacy</a></div>
 
   </div>
-  <div id="pg-ov" class="pg"><div class="pt" id="hi"></div><div class="ps2">Your journey from idea to first customer. Progress, next move and achievements, all in one place.</div>
-   <div class="c" id="gbanner" style="margin-bottom:16px;border-color:var(--cy);flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>You're previewing the app.</b><div class="mu" style="margin-top:2px">Create a free account to save your progress and unlock every step.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="openAuth('up')">Create free account</button></div>
-   <div class="c" style="margin-bottom:16px"><div class="ch"><i class="ti ti-route"></i>Your path</div><div id="path-d"></div></div>
-   <div class="gr3">
-    <div class="c"><div class="ch"><i class="ti ti-chart-donut"></i>Overall progress</div><div class="big" id="o1">0%</div><div class="bar"><i id="obar" style="width:0"></i></div><div class="mu" id="o1s"></div><div class="lk2" onclick="go('journey')">Open journey →</div></div>
-    <div class="c"><div class="ch"><i class="ti ti-target"></i>Your next move</div><div style="font-size:18px;font-weight:600" id="nmt"></div><div class="mu" id="nmd" style="line-height:1.6"></div><div class="lk2" onclick="openStep(curIdx())">Start this step →</div></div>
-    <div class="c"><div class="ch"><i class="ti ti-bolt"></i>XP &amp; level</div><div class="big" id="xpv">0 XP</div><div id="lvl" style="font-weight:600"></div><div class="bar"><i id="xbar" style="width:0"></i></div><div class="mu" id="xps"></div></div>
-   </div>
-   <div class="gr3">
-    <div class="c"><div class="ch"><i class="ti ti-bulb"></i>Your idea</div><div id="idea" style="line-height:1.6"></div><div class="mu" id="imeta" style="font-size:13px"></div><div class="lk2" onclick="editProfile()">Edit profile →</div></div>
-    <div class="c"><div class="ch"><i class="ti ti-trophy"></i>Latest achievement</div><div style="font-size:18px;font-weight:600" id="la"></div><div class="mu" id="lad"></div><div class="lk2" onclick="go('ach')">All achievements →</div></div>
-    <div class="c" id="fc"><div class="ch"><i class="ti ti-coin"></i>First customer</div>
-     <div id="fc-form"><div class="mu" style="font-size:12px;line-height:1.5;margin-bottom:8px">Only for real money from a real customer, not a friend doing you a favour.</div><div class="f"><input id="fc-w" placeholder="Who paid?"></div><div class="f"><input id="fc-a" type="number" min="1" placeholder="Amount (€)"></div><div class="err" id="fc-e"></div><button class="btn o" onclick="claimFC()">I got my first paying customer</button></div>
+  <div id="pg-ov" class="pg"><div class="pt" id="hi"></div><div class="ps2">Where you are, and what to do next.</div>
+   <div class="c" id="gbanner" style="margin-bottom:16px;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>You are previewing the app.</b><div class="mu" style="margin-top:2px">Create a free account to save your progress.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="openAuth('up')">Create free account</button></div>
+   <div class="c next"><div class="cl" style="margin:0">Your next step</div><div class="nt" id="nmt"></div><div class="nd" id="nmd"></div><div><a class="qa" onclick="openStep(curIdx())">Continue →</a></div>
+    <div class="bar"><i id="obar" style="width:0"></i></div><div class="mu" style="font-size:15px;margin-top:6px"><span id="o1">0%</span> done · <span id="o1s"></span></div></div>
+   <div class="more-t" id="more-t" onclick="toggleMore()">Show more ↓</div>
+   <div id="ov-more" style="display:none">
+    <div class="c" style="margin-bottom:16px"><div class="ch">Your path</div><div id="path-d"></div></div>
+    <div class="gr3">
+     <div class="c"><div class="ch">Your idea</div><div id="idea" style="line-height:1.6"></div><div class="mu" id="imeta" style="font-size:15px"></div><div class="lk2" onclick="editProfile()">Edit profile →</div></div>
+     <div class="c"><div class="ch">Points and level</div><div class="big" id="xpv">0 XP</div><div id="lvl" style="font-weight:600"></div><div class="bar"><i id="xbar" style="width:0"></i></div><div class="mu" id="xps"></div></div>
+     <div class="c"><div class="ch">Latest achievement</div><div style="font-size:20px;font-weight:600" id="la"></div><div class="mu" id="lad"></div><div class="lk2" onclick="go('ach')">All achievements →</div></div>
+    <div class="c" id="fc"><div class="ch">First customer</div>
+     <div id="fc-form"><div class="mu" style="font-size:13px;line-height:1.5;margin-bottom:8px">Only for real money from a real customer, not a friend doing you a favour.</div><div class="f"><input id="fc-w" placeholder="Who paid?"></div><div class="f"><input id="fc-a" type="number" min="1" placeholder="Amount (€)"></div><div class="err" id="fc-e"></div><button class="btn o" onclick="claimFC()">I got my first paying customer</button></div>
      <div id="fc-done" style="display:none"><div class="big" style="color:var(--gr)" id="fc-big"></div><div class="mu" id="fc-t"></div></div></div>
+    </div>
    </div></div>
-  <div id="pg-journey" class="pg"><div class="pt">My Journey</div><div class="ps2" id="jidea"></div><div class="c" style="margin-bottom:8px"><div id="path-j"></div></div><div id="jl"></div><div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-file-download"></i>Your plan so far</div><div class="mu" style="font-size:13px;margin-bottom:10px">Everything you have built, in one document: your idea, progress, drafts, SWOT, market overview and notes.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gh" style="width:auto;padding:9px 16px" onclick="printPlan()"><i class="ti ti-file-download"></i> Download PDF</button></div></div></div>
+  <div id="pg-journey" class="pg"><div class="pt">My Journey</div><div class="ps2" id="jidea"></div><div class="c" style="margin-bottom:8px"><div id="path-j"></div></div><div id="jl"></div><div class="c" style="margin-top:14px"><div class="ch">Your plan so far</div><div class="mu" style="font-size:15px;margin-bottom:10px">Everything you have built, in one document: your idea, progress, drafts, SWOT, market overview and notes.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gh" style="width:auto;padding:9px 16px" onclick="printPlan()"> Download PDF</button></div></div></div>
   <div id="pg-ach" class="pg"><div class="pt">Achievements</div><div class="ps2">Track your progress and unlock rewards as you build</div>
    <div class="stats"><div class="c"><div class="big" id="a1">0</div><div class="mu">Unlocked</div></div><div class="c"><div class="big" style="color:var(--tx)" id="a2">5</div><div class="mu">Total</div></div></div><div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="agrid"></div></div>
-  <div id="pg-step" class="pg"><div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="stx"></div><div id="stx2"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
-   <button class="btn o" id="aib" style="margin-top:.8rem" onclick="runAI()">Get AI guidance for this step</button><div class="ld" id="ail">Generating your personalised plan...</div>
-   <div class="ai" id="aio"><div class="ail">AI guidance</div><div class="aib" id="aitx"></div><div class="mu" id="ais" style="font-size:12px"></div></div></div>
+  <div id="pg-step" class="pg"><div style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="stx"></div><div id="stx2"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
+   <a class="qa" id="aib" onclick="runAI()">Ask for advice on this step →</a><div class="ld" id="ail">Writing...</div>
+   <div class="ai" id="aio"><div class="ail">Advice</div><div class="aib" id="aitx"></div><div class="mu" id="ais" style="font-size:13px"></div></div></div>
   <div id="pg-profile" class="pg"><div class="pt">Edit profile</div><div class="ps2">Changes apply to your whole journey and to the AI right away.</div>
    <div class="card" style="max-width:640px"><div class="row f"><div><label>First name</label><input id="p-name"></div><div><label>Country</label><select id="p-country" onchange="autoCur('p')"></select></div></div>
     <div class="f"><label>Currency</label><select id="p-cur"></select></div>
@@ -229,9 +251,9 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
     <div class="f"><label>Type of business</label><select id="p-type"></select></div>
     <div class="f"><label>Investment budget</label><select id="p-budget"><option value="€0–€1k">€0–€1k</option><option value="€1k–€5k">€1k–€5k</option><option value="€5k–€20k">€5k–€20k</option><option value="€20k–€100k">€20k–€100k</option><option value="€100k+">€100k+</option></select></div>
     <div class="f"><label>Your idea</label><textarea id="p-idea" style="min-height:110px"></textarea></div>
-    <label style="display:flex;gap:10px;align-items:center;justify-content:flex-start;margin:4px 0 14px;font-size:14px;cursor:pointer"><input type="checkbox" id="p-remind" style="width:18px;height:18px;min-width:18px;flex:none;margin:0;padding:0"><span>Email me a reminder if I have been away for a few days</span></label>
+    <label style="display:flex;gap:10px;align-items:center;justify-content:flex-start;margin:4px 0 14px;font-size:16px;cursor:pointer"><input type="checkbox" id="p-remind" style="width:18px;height:18px;min-width:18px;flex:none;margin:0;padding:0"><span>Email me a reminder if I have been away for a few days</span></label>
     <div class="err" id="p-err"></div>
-    <div style="display:flex;gap:10px"><button class="btn" style="width:auto;padding:10px 22px" onclick="saveProfile()">Save</button><button class="btn gh" style="width:auto;padding:10px 22px" onclick="leaveProfile()">Cancel</button></div></div><div class="card" style="max-width:640px;margin-top:14px"><div class="cl">Your data</div><div class="mu" style="font-size:13px;margin-bottom:10px">Download everything we store about you, or delete your account for good.</div><button class="btn gh" style="width:auto;padding:9px 16px" onclick="exportData()">Download my data (JSON)</button><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--bd,#e3e8ef)"><div style="font-weight:600;margin-bottom:4px">Delete my account</div><div class="mu" style="font-size:13px;margin-bottom:8px">This permanently removes your login, profile, progress and saved results. It cannot be undone. Type DELETE to confirm.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="del-in" placeholder="DELETE" style="max-width:160px" autocomplete="off"><button class="btn" id="del-btn" style="width:auto;padding:9px 16px;background:#B42318" onclick="deleteAccount()">Delete my account</button></div><div class="err" id="del-err"></div></div></div></div>
+    <div style="display:flex;gap:10px"><button class="btn" style="width:auto;padding:10px 22px" onclick="saveProfile()">Save</button><button class="btn gh" style="width:auto;padding:10px 22px" onclick="leaveProfile()">Cancel</button></div></div><div class="card" style="max-width:640px;margin-top:14px"><div class="cl">Your data</div><div class="mu" style="font-size:15px;margin-bottom:10px">Download everything we store about you, or delete your account for good.</div><button class="btn gh" style="width:auto;padding:9px 16px" onclick="exportData()">Download my data (JSON)</button><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--bd,#DDCFB8)"><div style="font-weight:600;margin-bottom:4px">Delete my account</div><div class="mu" style="font-size:15px;margin-bottom:8px">This permanently removes your login, profile, progress and saved results. It cannot be undone. Type DELETE to confirm.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="del-in" placeholder="DELETE" style="max-width:160px" autocomplete="off"><button class="btn" id="del-btn" style="width:auto;padding:9px 16px;background:#8E2A1B" onclick="deleteAccount()">Delete my account</button></div><div class="err" id="del-err"></div></div></div></div>
   <div id="pg-swot" class="pg"><div class="pt">SWOT analysis</div><div class="ps2">Strengths, weaknesses, opportunities and threats, built from your idea, country and budget. Optional, and it never affects your progress.</div>
    <div class="card"><div class="row"><div class="f"><label>What do you already have going for you?</label><textarea id="sw-s" placeholder="Skills, contacts, savings, experience..."></textarea></div><div class="f"><label>What worries you most?</label><textarea id="sw-w" placeholder="Money, time, competition, doubts..."></textarea></div></div><button class="btn" id="sw-btn" onclick="runSwot()">Build my SWOT</button></div>
    <div class="ld" id="sw-ld">Building your SWOT...</div><div id="sw-out" style="display:none"></div></div>
@@ -246,11 +268,11 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(11,42,91,.12)}
     <div class="row"><div class="f"><label>Returns and discounts (% of sales, optional)</label><input id="f-ret" type="number" min="0" max="90" oninput="fcalc()"></div><div class="f"><label>Other monthly items: interest, depreciation (€, optional)</label><input id="f-oth" type="number" min="0" oninput="fcalc()"></div></div>
     <div class="row"><div class="f"><label>Income tax rate (%, optional, ask your accountant)</label><input id="f-tax" type="number" min="0" max="80" oninput="fcalc()"></div><div class="f"><label>Show the profit and loss statement for</label><select id="f-pm" onchange="fcalc()"><option value="1">Month 1</option><option value="3">Month 3</option><option value="6">Month 6</option><option value="12">Month 12</option><option value="24">Month 24</option></select></div></div></div>
    <div class="gr3" id="fr"></div>
-   <button class="btn gh" id="fs-btn" style="width:auto;padding:9px 16px" onclick="sanity()">Ask AI to sanity-check my assumptions</button><div class="ld" id="fs-ld">Checking...</div>
-   <div class="ai" id="fs-out"><div class="ail">AI sanity check</div><div class="aib" id="fs-tx"></div></div></div>
-  <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)"><i class="ti ti-flame"></i> Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. It's optional, a bit of fun, and it never affects your progress.</div>
-   <div class="pr"><div class="pe sel" id="pe-investor" onclick="selP('investor')"><i class="ti ti-briefcase" style="font-size:20px"></i><b>Brutal Investor</b>Would I invest?</div><div class="pe" id="pe-competitor" onclick="selP('competitor')"><i class="ti ti-swords" style="font-size:20px"></i><b>Your Competitor</b>How would I beat you?</div><div class="pe" id="pe-friend" onclick="selP('friend')"><i class="ti ti-mood-smile" style="font-size:20px"></i><b>Honest Friend</b>Are you realistic?</div></div>
-   <div class="card"><div class="f"><label>Your biggest assumption</label><input id="r-as" placeholder="e.g. Gym owners will pay €49/month"></div><button class="btn o" id="rb" onclick="runRoast()"><i class="ti ti-flame"></i> Roast me</button></div>
+   <button class="btn gh" id="fs-btn" style="width:auto;padding:9px 16px" onclick="sanity()">Check my assumptions</button><div class="ld" id="fs-ld">Checking...</div>
+   <div class="ai" id="fs-out"><div class="ail">Second opinion</div><div class="aib" id="fs-tx"></div></div></div>
+  <div id="pg-roast" class="pg"><div class="pt" style="color:var(--or)"> Roast my idea</div><div class="ps2">Before you waste six months building it, let's try to kill it. It's optional, a bit of fun, and it never affects your progress.</div>
+   <div class="pr"><div class="pe sel" id="pe-investor" onclick="selP('investor')"><b>Brutal Investor</b>Would I invest?</div><div class="pe" id="pe-competitor" onclick="selP('competitor')"><b>Your Competitor</b>How would I beat you?</div><div class="pe" id="pe-friend" onclick="selP('friend')"><b>Honest Friend</b>Are you realistic?</div></div>
+   <div class="card"><div class="f"><label>Your biggest assumption</label><input id="r-as" placeholder="e.g. Gym owners will pay €49/month"></div><button class="btn o" id="rb" onclick="runRoast()"> Roast me</button></div>
    <div class="ld" id="rl">Preparing the roast...</div><div class="rc" id="rc"><div class="ail" id="rf"></div><div class="aib" id="rt"></div><div class="imp" id="ri"></div></div></div>
  </div></div></div></div>
 
@@ -261,19 +283,19 @@ const BRAND='Kinitro';
 let P={},BV='',PS='investor',CI=0,PG='ov',FC=null,GUEST=true,AUTHMODE='up',SEEN=new Set();const DONE=new Set();
 const $=id=>document.getElementById(id);
 function show(x){if(x==='land'){preview();return}['ob','app'].forEach(s=>$('s-'+s).classList.toggle('on',s===x))}
-function sc(id){$(id).scrollIntoView({behavior:'smooth'})}
+function sc(id){const e=$(id);if(id==='l-price')e.style.display='block';e.scrollIntoView({behavior:'smooth'})}
 const T=(id,t,d,x)=>({id,t,d,x:x||10});
 const STEPS=[
-{id:'idea',n:'01',t:'Idea',s:'Define it clearly',d:'Get the idea out of your head and into words you can test.',k:[T('st_i1','Describe your idea in one sentence','What you sell, to whom, and why they would care.'),T('st_i2','Name who it is for','Be specific: not "everyone".'),T('st_i3','Name the problem it solves','What are they struggling with today?'),T('st_i4','Write down your biggest assumption','The one thing that must be true for this to work.')]},
-{id:'validate',n:'02',t:'Validate',s:"Prove there's demand",d:'Talk to real people. AI organises the process, you do the real work.',k:[T('st_v1','Pick the 3 assumptions to test','Rank them by risk.'),T('st_v2','Talk to 5 people about your idea','Early conversations, not a pitch. Ask how they deal with the problem today and what frustrates them.',25),T('st_v3','Record what you learned','Did they confirm the problem? Would they pay? What surprised you?'),T('st_v4','Decide: continue, adjust or pivot','Based on evidence, not gut feeling.')]},
-{id:'bizmodel',n:'03',t:'Business Model',s:'Make the numbers work',d:'Define what you sell, to whom, and how you make money.',k:[T('st_b1','Define what you sell','What exactly does the customer get?'),T('st_b2','Define your customer segment','Be specific.'),T('st_b3','Sketch your revenue model','One-time, recurring, commission?'),T('st_b4','Estimate unit economics','Cost to deliver vs. what you can charge.')]},
-{id:'setup',n:'04',t:'Setup',s:'Get ready to operate',d:'Legal, tax and practical steps for your country.',k:[T('st_s1','Choose your legal structure','Based on your country and expected revenue.'),T('st_s2','Register your business','Complete registration in your country.'),T('st_s3','Sort your tax obligations','VAT, income tax, deadlines.'),T('st_s4','Open a business bank account','Separate business and personal money.')]},
-{id:'customers',n:'05',t:'Customers',s:'Find the right people',d:'Decide who to approach and where they are.',k:[T('st_c1','Define your ideal customer (ICP)','Who is the most likely first buyer?'),T('st_c2','Find where they spend time','Communities, platforms, events.'),T('st_c3','Build a list of 20 potential customers','Real names or accounts you can reach.',25),T('st_c4','Choose your main channel','Based on your budget and model.')]},
-{id:'pricing',n:'06',t:'Pricing',s:'Price it profitably',d:'Set a price based on market, costs and willingness to pay.',k:[T('st_p1','Research competitor pricing','What do customers pay today?'),T('st_p2','Calculate your costs','Cost to deliver once.'),T('st_p3','Test willingness to pay','Ask 3 potential customers.',25),T('st_p4','Set your launch price','A number you can defend.')]},
-{id:'launch_a',n:'07A',t:'Launch Readiness',s:'Get ready to sell',d:'Make sure you can deliver and get paid.',k:[T('st_la1','Confirm you can deliver','A product or service ready to hand over.'),T('st_la2','Set up a way to get paid','Stripe, transfer, invoice.'),T('st_la3','Set up customer communication','Email, WhatsApp or similar.'),T('st_la4','Do a dry run','Go through it as a customer. Fix what breaks.',25)]},
-{id:'launch_b',n:'07B',t:'Go-to-Market',s:'Reach them with the right offer',d:'Turn your strategy into real outreach. Your first customer is claimed on the Overview.',k:[T('st_lb1','Write your offer and sales message','What, for whom, at what price, why now.'),T('st_lb2','Create a simple landing page or offer','Somewhere to send people.'),T('st_lb3','Contact your first 10 potential customers','Direct outreach, not social media posts.',25),T('st_lb5','Track results and adjust','What worked, what to change next week.')]}];
+{id:'idea',n:'01',t:'Idea',s:'Define it clearly',d:'Say what you want to build and who it is for, in plain words.',k:[T('st_i1','Describe your idea in one sentence','What you sell, to whom, and why they would care.'),T('st_i2','Name who it is for','Be specific: not "everyone".'),T('st_i3','Name the problem it solves','What are they struggling with today?'),T('st_i4','Write down your biggest assumption','The one thing that must be true for this to work.')]},
+{id:'validate',n:'02',t:'Validate',s:"Prove there's demand",d:'Go and talk to people. Nothing you build is worth much until someone confirms the problem is real.',k:[T('st_v1','Pick the 3 assumptions to test','Rank them by risk.'),T('st_v2','Talk to 5 people about your idea','Early conversations, not a pitch. Ask how they deal with the problem today and what frustrates them.',25),T('st_v3','Record what you learned','Did they confirm the problem? Would they pay? What surprised you?'),T('st_v4','Decide: continue, adjust or pivot','Based on evidence, not gut feeling.')]},
+{id:'bizmodel',n:'03',t:'Business Model',s:'Make the numbers work',d:'Work out what you sell, who pays, and whether the numbers can ever add up.',k:[T('st_b1','Define what you sell','What exactly does the customer get?'),T('st_b2','Define your customer segment','Be specific.'),T('st_b3','Sketch your revenue model','One-time, recurring, commission?'),T('st_b4','Estimate unit economics','Cost to deliver vs. what you can charge.')]},
+{id:'setup',n:'04',t:'Setup',s:'Get ready to operate',d:'The legal, tax and bank matters to settle in your country before you take money.',k:[T('st_s1','Choose your legal structure','Based on your country and expected revenue.'),T('st_s2','Register your business','Complete registration in your country.'),T('st_s3','Sort your tax obligations','VAT, income tax, deadlines.'),T('st_s4','Open a business bank account','Separate business and personal money.')]},
+{id:'customers',n:'05',t:'Customers',s:'Find the right people',d:'Decide who you will approach first, and where to find them.',k:[T('st_c1','Define your ideal customer (ICP)','Who is the most likely first buyer?'),T('st_c2','Find where they spend time','Communities, platforms, events.'),T('st_c3','Build a list of 20 potential customers','Real names or accounts you can reach.',25),T('st_c4','Choose your main channel','Based on your budget and model.')]},
+{id:'pricing',n:'06',t:'Pricing',s:'Price it profitably',d:'Set a price that covers your costs and that people will actually pay.',k:[T('st_p1','Research competitor pricing','What do customers pay today?'),T('st_p2','Calculate your costs','Cost to deliver once.'),T('st_p3','Test willingness to pay','Ask 3 potential customers.',25),T('st_p4','Set your launch price','A number you can defend.')]},
+{id:'launch_a',n:'07A',t:'Launch Readiness',s:'Get ready to sell',d:'Check that you can deliver what you promise and get paid for it.',k:[T('st_la1','Confirm you can deliver','A product or service ready to hand over.'),T('st_la2','Set up a way to get paid','Stripe, transfer, invoice.'),T('st_la3','Set up customer communication','Email, WhatsApp or similar.'),T('st_la4','Do a dry run','Go through it as a customer. Fix what breaks.',25)]},
+{id:'launch_b',n:'07B',t:'Go-to-Market',s:'Reach them with the right offer',d:'Contact your first buyers. When one pays, record it on the Overview.',k:[T('st_lb1','Write your offer and sales message','What, for whom, at what price, why now.'),T('st_lb2','Create a simple landing page or offer','Somewhere to send people.'),T('st_lb3','Contact your first 10 potential customers','Direct outreach, not social media posts.',25),T('st_lb5','Track results and adjust','What worked, what to change next week.')]}];
 const S=Object.fromEntries(STEPS.map(s=>[s.id,s]));
-const PH=[{n:'Idea',i:'<i class="ti ti-bulb"></i>',b:'Idea defined',d:'Finish the Idea step',s:['idea']},{n:'Validate',i:'<i class="ti ti-search"></i>',b:'Evidence collected',d:'Finish Validate and Business Model',s:['validate','bizmodel']},{n:'Build / Setup',i:'<i class="ti ti-tools"></i>',b:'Foundations laid',d:'Finish Setup, Customers and Pricing',s:['setup','customers','pricing']},{n:'Launch',i:'<i class="ti ti-rocket"></i>',b:'Open for business',d:'Finish Launch Readiness and Go-to-Market',s:['launch_a','launch_b']},{n:'First customer',i:'<i class="ti ti-coin"></i>',b:'First Customer',d:'Land a real paying customer',s:[]}];
+const PH=[{n:'Idea',i:'1',b:'Idea defined',d:'Finish the Idea step',s:['idea']},{n:'Validate',i:'2',b:'Evidence collected',d:'Finish Validate and Business Model',s:['validate','bizmodel']},{n:'Build / Setup',i:'3',b:'Foundations laid',d:'Finish Setup, Customers and Pricing',s:['setup','customers','pricing']},{n:'Launch',i:'4',b:'Open for business',d:'Finish Launch Readiness and Go-to-Market',s:['launch_a','launch_b']},{n:'First customer',i:'5',b:'First Customer',d:'Land a real paying customer',s:[]}];
 const sp=s=>{const t=s.k.length,d=s.k.filter(x=>DONE.has(x.id)).length;return{d,t,p:Math.round(d/t*100)}};
 const sdone=s=>{const x=sp(s);return x.d===x.t};
 const unl=i=>i===0||sp(STEPS[i-1]).p>=75;
@@ -325,21 +347,22 @@ function startApp(){
  $('jidea').textContent=idea.length>90?idea.slice(0,90)+'...':idea;
  $('idea').textContent=idea.length>140?idea.slice(0,140)+'...':idea;$('imeta').textContent=P.c+' · '+P.b+' · '+P.m;
  show('app');guestUI();refresh();go('ov')}
+function toggleMore(){const e=$('ov-more'),o=e.style.display==='none';e.style.display=o?'block':'none';$('more-t').textContent=o?'Show less ↑':'Show more ↓'}
 function go(p){PG=p;if(p!=='profile')PROFILE_OPEN=false;document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));$('pg-'+p).classList.add('on');
  ['home','ov','journey','roast','swot','market','fin','ach','profile'].forEach(x=>$('n-'+x).classList.toggle('act',x===p));side();gate();$('tb-home').style.visibility=p==='home'?'hidden':'visible';scrollTo(0,0);if(innerWidth<=700)$('side').classList.add('hide')}
 function side(){$('sidesteps').innerHTML=STEPS.map((z,i)=>{const u=unl(i),dn=sdone(z);
- return `<div class="ni ${PG==='step'&&CI===i?'act':''} ${u?'':'lk'}" ${u?`onclick="openStep(${i})"`:''}><span class="num">${z.n}</span>${z.t}<i class="ti ${dn?'ti-check':u?'':'ti-lock'}" style="margin-left:auto;font-size:15px"></i></div>`}).join('')}
+ return `<div class="ni ${PG==='step'&&CI===i?'act':''} ${u?'':'lk'}" ${u?`onclick="openStep(${i})"`:''}><span class="num">${z.n}</span>${z.t}<span style="margin-left:auto;font-size:13px;color:var(--mu)">${dn?'done':u?'':'locked'}</span></div>`}).join('')}
 function pathHTML(){const cid=STEPS[curIdx()].id;
  return '<div class="path">'+PH.map((ph,i)=>{let st,sub;
   if(!ph.s.length){st=FC?'done':sp(S.launch_b).p>=75?'cur':'lock';sub=FC?'Reached!':'The goal'}
   else{const dn=ph.s.filter(id=>sdone(S[id])).length;st=phDone(i)?'done':ph.s.includes(cid)?'cur':'lock';sub=dn+'/'+ph.s.length+' steps'}
-  return `<div class="pn ${st}"><div class="pc">${st==='done'?'✓':ph.i}</div><div class="pl">${ph.n}</div><div class="ps">${sub}</div></div>`}).join('')+'</div>'}
+  return `<div class="pn ${st}"><div class="pc">${ph.i}</div><div class="pl">${ph.n}</div><div class="ps">${sub}</div></div>`}).join('')+'</div>'}
 function refresh(){
  const tot=STEPS.reduce((a,s)=>a+s.k.length,0)+1,dn=DONE.size+(FC?1:0),pc=Math.round(dn/tot*100),x=xp();
- $('o1').textContent=pc+'%';$('obar').style.width=pc+'%';$('o1s').textContent=dn+' of '+tot+' milestones done';
+ $('o1').textContent=pc+'%';$('obar').style.width=pc+'%';$('o1s').textContent=dn+' of '+tot+' milestones';
  $('xpv').textContent=x+' XP';$('lvl').textContent='Level '+(Math.floor(x/200)+1);$('xbar').style.width=(x%200)/2+'%';$('xps').textContent=(200-x%200)+' XP to next level';
  $('path-d').innerHTML=pathHTML();$('path-j').innerHTML=pathHTML();
- const s=STEPS[curIdx()],y=sp(s);$('nmt').textContent=s.t;$('nmd').textContent=s.s+' · '+y.d+' / '+y.t+' tasks done. '+s.d;
+ const s=STEPS[curIdx()],y=sp(s);$('nmt').textContent=s.t;$('nmd').textContent=s.d+' '+y.d+' of '+y.t+' tasks done.';
  const now=PH.map((_,i)=>i).filter(phDone);
  now.filter(i=>!SEEN.has(i)).forEach(i=>toast('Badge unlocked: '+PH[i].b+' · +'+(PH[i].s.length?100:500)+' XP'+(i<4?' · Next: '+PH[i+1].n:'')));
  SEEN=new Set(now);
@@ -347,13 +370,13 @@ function refresh(){
  $('fc-form').style.display=FC?'none':'block';$('fc-done').style.display=FC?'block':'none';
  if(FC){$('fc-big').textContent=cx('€'+FC.a);$('fc-t').textContent=FC.w+' paid you. This is where it becomes a real business.'}
  $('a1').textContent=now.length;
- $('agrid').innerHTML=PH.map((p,i)=>{const on=phDone(i),q=phPct(i);return `<div class="c ac ${on?'on':''}"><div class="ico"><i class="ti ${on?'ti-circle-check':'ti-lock'}"></i></div><div class="at">${p.b}</div><div class="ad">${p.d}</div><div class="apr"><span>Progress</span><span>${q}%</span></div><div class="bar"><i style="width:${q}%"></i></div><div class="lk2" onclick="${p.s.length?`openStep(${STEPS.findIndex(z=>z.id===(p.s.find(id=>!sdone(S[id]))||p.s[0]))})`:`go('ov')`}">${p.s.length?'Open step':'Claim on Overview'} →</div></div>`}).join('');
+ $('agrid').innerHTML=PH.map((p,i)=>{const on=phDone(i),q=phPct(i);return `<div class="c ac ${on?'on':''}"><div class="ico" style="font-size:13px;text-transform:uppercase;letter-spacing:.08em">${on?'Earned':'Locked'}</div><div class="at">${p.b}</div><div class="ad">${p.d}</div><div class="apr"><span>Progress</span><span>${q}%</span></div><div class="bar"><i style="width:${q}%"></i></div><div class="lk2" onclick="${p.s.length?`openStep(${STEPS.findIndex(z=>z.id===(p.s.find(id=>!sdone(S[id]))||p.s[0]))})`:`go('ov')`}">${p.s.length?'Open step':'Claim on Overview'} →</div></div>`}).join('');
  side();
  $('jl').innerHTML=PH.map(ph=>{
   const head=`<div class="ph">${ph.i} ${ph.n}</div>`;
-  if(!ph.s.length)return head+`<div class="js ${FC?'done':'lock'}"><div class="jn">${FC?'✓':'<i class="ti ti-coin"></i>'}</div><div><div class="jt">Your first paying customer</div><div class="jd">${FC?'Achieved.':'Claim it on the Overview once a real customer has paid you.'}</div></div></div>`;
+  if(!ph.s.length)return head+`<div class="js ${FC?'done':'lock'}"><div class="jn">5</div><div><div class="jt">Your first paying customer</div><div class="jd">${FC?'Achieved.':'Claim it on the Overview once a real customer has paid you.'}</div></div></div>`;
   return head+ph.s.map(id=>{const i=STEPS.findIndex(z=>z.id===id),z=S[id],u=unl(i),d=sdone(z),c=!d&&u&&i===curIdx(),q=sp(z);
-   return `<div class="js ${d?'done':c?'cur':!u?'lock':''}" ${u?`onclick="openStep(${i})"`:''}><div class="jn">${d?'✓':z.n}</div><div style="flex:1"><div class="jt">${z.t} <span style="font-weight:400;color:var(--mu)">— ${z.s}</span></div><div class="jd">${!u?'<i class="ti ti-lock"></i> Complete 75% of the previous step to unlock':q.d+'/'+q.t+' tasks · '+z.d}</div></div></div>`}).join('')}).join('')}
+   return `<div class="js ${d?'done':c?'cur':!u?'lock':''}" ${u?`onclick="openStep(${i})"`:''}><div class="jn">${z.n}</div><div style="flex:1"><div class="jt">${z.t} <span style="font-weight:400;color:var(--mu)">— ${z.s}</span></div><div class="jd">${!u?'Locked. Complete 75% of the previous step first.':q.d+'/'+q.t+' tasks · '+z.d}</div></div></div>`}).join('')}).join('')}
 function claimFC(){if(GUEST){$('fc-e').textContent='Create a free account to claim this.';return}const w=$('fc-w').value.trim(),a=parseFloat($('fc-a').value);
  if(!w||!(a>0)){$('fc-e').textContent='Add who paid and how much. Real payments only.';return}
  $('fc-e').textContent='';FC={w,a};refresh()}
@@ -363,7 +386,7 @@ function nextBar(){const el=$('nextbar'),s=STEPS[CI];
  const nx=STEPS[CI+1];el.style.display='block';
  el.innerHTML='<div class="c" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;border-color:var(--gr);background:var(--gd)"><div style="flex:1;min-width:200px"><b>Step complete.</b><div class="mu">'+(nx?'Ready for the next one?':'You finished every step. Claim your first customer on the Overview when it happens.')+'</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="'+(nx?'openStep('+(CI+1)+')':"go('ov')")+'">'+(nx?'Next step: '+nx.t+' →':'Back to overview')+'</button></div>'}
 function choose(plan){if(GUEST){openAuth('up');return}if(plan==='free'){go('journey');return}toast(plan==='founder'&&trialLeft()>0?'Your free trial is active. Paid plans will open when it ends.':'Paid plans are not available yet. You are on the free plan for now.')}
-function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck">${DONE.has(t.id)?'✓':''}</div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('');nextBar()}
+function renderTasks(){$('tasks').innerHTML=STEPS[CI].k.map(t=>`<div class="tk ${DONE.has(t.id)?'done':''}" onclick="tog('${t.id}')"><div class="ck"></div><div style="flex:1"><div class="tt">${t.t}</div><div class="td">${t.d}</div></div><div class="xt">+${t.x} XP</div></div>`).join('');nextBar()}
 function tog(id){if(GUEST)return;const t=STEPS[CI].k.find(z=>z.id===id);
  if(DONE.has(id))DONE.delete(id);else{DONE.add(id);if(t.x>=25)toast('+'+t.x+' XP · real-world action')}
  renderTasks();refresh()}
@@ -407,14 +430,14 @@ async function runTool(btnId,ldId,outId,task,input,render,key){
  catch(e){$(outId).innerHTML='<div class="card">Error: '+esc(e.message)+'</div>'}
  $(outId).style.display='block';$(btnId).disabled=false;$(ldId).classList.remove('on')}
 const GRID='<div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">';
-const swRender=d=>GRID+[['Strengths','strengths','var(--gr)'],['Weaknesses','weaknesses','var(--or)'],['Opportunities','opportunities','var(--cy)'],['Threats','threats','#B42318']].map(q=>`<div class="sq" style="border-top:3px solid ${q[2]}"><h4>${q[0]}</h4>${ul(d[q[1]])}</div>`).join('')+'</div><div class="sq" style="border-top:3px solid var(--cy)"><h4>Do this next</h4>'+ul(d.actions)+'</div>';
+const swRender=d=>GRID+[['Strengths','strengths','var(--gr)'],['Weaknesses','weaknesses','var(--or)'],['Opportunities','opportunities','var(--cy)'],['Threats','threats','#8E2A1B']].map(q=>`<div class="sq" style="border-top:3px solid ${q[2]}"><h4>${q[0]}</h4>${ul(d[q[1]])}</div>`).join('')+'</div><div class="sq" style="border-top:3px solid var(--cy)"><h4>Do this next</h4>'+ul(d.actions)+'</div>';
 function runSwot(){runTool('sw-btn','sw-ld','sw-out','swot',{s:$('sw-s').value,w:$('sw-w').value},swRender,'swot')}
 const mkRender=d=>{const s=d.saturation||{};return GRID+'<div class="sq"><h4>Who your customers could be</h4>'+ul(d.segments,'name','why')+'</div><div class="sq"><h4>Competitors and substitutes</h4>'+ul(d.competitors,'who','note')+'</div><div class="sq"><h4>How crowded it looks: '+esc(String(s.level||'unknown').toLowerCase())+'</h4><p>'+esc(s.why)+'</p></div><div class="sq"><h4>Trends to watch</h4>'+ul(d.trends)+'</div></div><div class="sq" style="border-top:3px solid var(--or)"><h4>Verify this yourself</h4>'+ul(d.verify)+'</div>'};
 function runMarket(){runTool('mk-btn','mk-ld','mk-out','market',{x:$('mk-x').value},mkRender,'market')}
 function fcalc(){
  const n=id=>parseFloat($(id).value)||0,p0=n('f-price'),ret=Math.min(90,n('f-ret')),oth=n('f-oth'),p=p0*(1-ret/100),v=n('f-var'),x=n('f-fix')+oth,s=n('f-sales'),b=n('f-bud'),gl=n('f-goal'),gr=n('f-gr'),sp=$('f-sp').value===''?40:Math.min(90,n('f-sp')),el=$('fr');
  if(!(p>0)){el.innerHTML='<div class="mu" style="grid-column:1/-1">Enter your price per sale to see what your numbers imply.</div>';return}
- const card=(l,val,sub)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:24px">${val}</div><div class="mu">${sub||''}</div></div>`,eur=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),m=p-v;
+ const card=(l,val,sub)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:27px">${val}</div><div class="mu">${sub||''}</div></div>`,eur=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),m=p-v;
  let o=card('Margin per sale','€'+m.toFixed(2),Math.round(m/p*100)+'% of the price');
  if(m<=0){o+='<div class="imp" style="grid-column:1/-1"><b>At these numbers you lose money on every sale.</b> Raise the price or cut the cost per sale before anything else.</div>'}
  else{const be=Math.ceil(x/m);o+=card('Break-even',be+' sales / month','to cover '+eur(x)+' of fixed costs');
@@ -424,14 +447,14 @@ function fcalc(){
   o+='<div class="imp" style="grid-column:1/-1">Break-even needs <b>'+be+' sales a month</b>. Ask yourself honestly whether you can reach that in your first months, and what you have evidence for.</div>'}
  let pl='';
  if(s>0){const t=Math.max(1,parseInt($('f-pm').value)||1),tx=Math.min(80,n('f-tax')),nn=s*Math.pow(1+gr/100,t-1),gross=p0*nn,rt=gross*ret/100,net=gross-rt,cg=v*nn,gp=net-cg,rn=n('f-fix'),op=gp-rn,pbt=op-oth,taxv=pbt>0?pbt*tx/100:0,np=pbt-taxv;
-  const R=(l,val,o2)=>{o2=o2||{};return `<tr style="${o2.b?'font-weight:700;background:#f4f6fa':''}"><td style="padding:6px 8px;${o2.i?'padding-left:20px;':''}">${l}</td><td style="padding:6px 8px;text-align:right;color:${val<0?'var(--or)':'inherit'}">${eur(val)}</td></tr>`};
-  pl=`<div class="c" style="grid-column:1/-1"><div class="ch"><i class="ti ti-receipt"></i>Profit and loss statement, month ${t}</div><div class="mu" style="font-size:12px;margin-bottom:8px">About ${Math.round(nn*10)/10} sales that month. Read it top to bottom: what you sell, what delivering it costs, what running the business costs, then tax.</div><table style="width:100%;border-collapse:collapse;font-size:14px">${R('Sales (without VAT)',gross)}${ret>0?R('Returns and discounts',-rt,{i:1}):''}${R('Net revenue',net,{b:1})}${R('Direct costs of the sales',-cg,{i:1})}${R('Gross profit ('+(net>0?Math.round(gp/net*100):0)+'% of revenue)',gp,{b:1})}${R('Running costs',-rn,{i:1})}${R('Operating profit or loss',op,{b:1})}${oth>0?R('Interest, depreciation and other',-oth,{i:1}):''}${R('Profit or loss before tax',pbt,{b:1})}${tx>0?R('Income tax ('+tx+'%)',-taxv,{i:1}):''}${R(tx>0?'Net profit or loss':'Net profit or loss (before any tax)',np,{b:1})}</table><div class="mu" style="font-size:12px;margin-top:8px">A loss in a month means you spend more than you earn that month. The tax line is a simple estimate: it ignores VAT, loss carry-forward and local rules, so use it only to get a feel and ask your accountant. The charts below show results before income tax.</div></div>`}
+  const R=(l,val,o2)=>{o2=o2||{};return `<tr style="${o2.b?'font-weight:700;background:#F1E8D6':''}"><td style="padding:6px 8px;${o2.i?'padding-left:20px;':''}">${l}</td><td style="padding:6px 8px;text-align:right;color:${val<0?'var(--or)':'inherit'}">${eur(val)}</td></tr>`};
+  pl=`<div class="c" style="grid-column:1/-1"><div class="ch">Profit and loss statement, month ${t}</div><div class="mu" style="font-size:13px;margin-bottom:8px">About ${Math.round(nn*10)/10} sales that month. Read it top to bottom: what you sell, what delivering it costs, what running the business costs, then tax.</div><table style="width:100%;border-collapse:collapse;font-size:16px">${R('Sales (without VAT)',gross)}${ret>0?R('Returns and discounts',-rt,{i:1}):''}${R('Net revenue',net,{b:1})}${R('Direct costs of the sales',-cg,{i:1})}${R('Gross profit ('+(net>0?Math.round(gp/net*100):0)+'% of revenue)',gp,{b:1})}${R('Running costs',-rn,{i:1})}${R('Operating profit or loss',op,{b:1})}${oth>0?R('Interest, depreciation and other',-oth,{i:1}):''}${R('Profit or loss before tax',pbt,{b:1})}${tx>0?R('Income tax ('+tx+'%)',-taxv,{i:1}):''}${R(tx>0?'Net profit or loss':'Net profit or loss (before any tax)',np,{b:1})}</table><div class="mu" style="font-size:13px;margin-top:8px">A loss in a month means you spend more than you earn that month. The tax line is a simple estimate: it ignores VAT, loss carry-forward and local rules, so use it only to get a feel and ask your accountant. The charts below show results before income tax.</div></div>`}
  el.innerHTML=o+pl+fcharts(p,v,x,s,b,m,eur,gl,gr,sp);icInit();cxNode(el)}
 /* ---- interactive charts: hover details, drag to move, pinch / Ctrl+scroll / buttons to zoom ---- */
 const ICH={};let icN=0;
 function ichart(sp){const id='ic'+(icN++);sp.id=id;sp.v=[sp.v0,sp.v1];ICH[id]=sp;
- const lg=sp.bars?'<span style="color:#1B7F4B">Green = profit</span> · <span style="color:#D85A30">Orange = loss</span>':(sp.series||[]).map(s=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px"><i style="width:12px;height:3px;background:${s.c};display:inline-block;border-radius:2px"></i>${s.n}</span>`).join('');
- return `<div class="c ic" id="${id}" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="ch" style="margin:0">${sp.title}</div><div class="icb"><button type="button" onclick="icZ('${id}',.6)" aria-label="Zoom in">+</button><button type="button" onclick="icZ('${id}',1/.6)" aria-label="Zoom out">&minus;</button><button type="button" onclick="icR('${id}')">Reset</button></div></div><div class="icw"><svg viewBox="0 0 640 300" role="img" aria-label="${esc(sp.title)}"></svg><div class="ict"></div></div><div class="mu" style="font-size:12px;margin-top:6px">${lg}</div><div class="mu" style="font-size:11px;margin-top:3px">Drag to move &middot; pinch, Ctrl+scroll or +/&minus; to zoom &middot; hover or tap for the numbers</div></div>`}
+ const lg=sp.bars?'<span style="color:#4E6B3A">Green = profit</span> · <span style="color:#A4472A">Orange = loss</span>':(sp.series||[]).map(s=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px"><i style="width:12px;height:3px;background:${s.c};display:inline-block;border-radius:2px"></i>${s.n}</span>`).join('');
+ return `<div class="c ic" id="${id}" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="ch" style="margin:0">${sp.title}</div><div class="icb"><button type="button" onclick="icZ('${id}',.6)" aria-label="Zoom in">+</button><button type="button" onclick="icZ('${id}',1/.6)" aria-label="Zoom out">&minus;</button><button type="button" onclick="icR('${id}')">Reset</button></div></div><div class="icw"><svg viewBox="0 0 640 300" role="img" aria-label="${esc(sp.title)}"></svg><div class="ict"></div></div><div class="mu" style="font-size:13px;margin-top:6px">${lg}</div><div class="mu" style="font-size:12px;margin-top:3px">Drag to move &middot; pinch, Ctrl+scroll or +/&minus; to zoom &middot; hover or tap for the numbers</div></div>`}
 function icTicks(lo,hi,n){const raw=(hi-lo)/n,pw=Math.pow(10,Math.floor(Math.log10(raw||1))),f=raw/pw,st=(f<=1?1:f<=2?2:f<=5?5:10)*pw,o=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st)o.push(Math.abs(v)<1e-9?0:v);return o}
 function icVal(s,x){if(s.f)return s.f(x);const q=s.pts.find(q=>q[0]===x);return q?q[1]:null}
 function icDraw(sp){const el=$(sp.id);if(!el)return;const svg=el.querySelector('svg'),W=640,H=300,L=58,R=14,T=18,B=38,[a,b]=sp.v,PW=W-L-R,X=x=>L+(x-a)/(b-a)*PW;
@@ -439,10 +462,10 @@ function icDraw(sp){const el=$(sp.id);if(!el)return;const svg=el.querySelector('
  let ys=[0];lines.forEach(l=>l.pts.forEach(q=>ys.push(q[1])));if(sp.bars)sp.bars.forEach((v,i)=>{const x=i+1;if(x>=a-1&&x<=b+1)ys.push(v)});
  let lo=Math.min(...ys),hi=Math.max(...ys);if(hi===lo)hi=lo+1;const pad=(hi-lo)*.08;if(lo<0)lo-=pad;hi+=pad;const Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),cid=sp.id+'c';
  let g=`<defs><clipPath id="${cid}"><rect x="${L}" y="${T-4}" width="${PW}" height="${H-T-B+8}"/></clipPath></defs>`;
- icTicks(lo,hi,5).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd,#e3e8ef)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${sp.fmtY(v)}</text>`});
+ icTicks(lo,hi,5).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd,#DDCFB8)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${sp.fmtY(v)}</text>`});
  (sp.xlab?sp.xlab.map((_,i)=>i+1):icTicks(a,b,6)).forEach(v=>{if(sp.xi&&v%1)return;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${H-B}" y2="${H-B+4}" stroke="var(--mu)"/><text x="${X(v)}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="var(--mu)">${sp.xlab?esc(String(sp.xlab[v-1]??'')):Math.round(v*100)/100}</text>`});
  g+=`<text x="${L+PW/2}" y="${H-3}" text-anchor="middle" font-size="11" fill="var(--mu)">${sp.xl}</text><g clip-path="url(#${cid})">`;
- if(sp.bars){const bw=Math.max(1.5,PW/(b-a)*.7);sp.bars.forEach((v,i)=>{const x=i+1;if(x<a-1||x>b+1)return;const y0=Y(0),y1=Y(v);g+=`<rect x="${X(x)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${v>=0?'#1B7F4B':'#D85A30'}" rx="2"/>`})}
+ if(sp.bars){const bw=Math.max(1.5,PW/(b-a)*.7);sp.bars.forEach((v,i)=>{const x=i+1;if(x<a-1||x>b+1)return;const y0=Y(0),y1=Y(v);g+=`<rect x="${X(x)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${v>=0?'#4E6B3A':'#A4472A'}" rx="2"/>`})}
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mu)" stroke-width="1.2"/>`;
  if(sp.band){const u=sp.band.hi.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)),d=sp.band.lo.slice().reverse().map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1));g+=`<polygon points="${u.concat(d).join(' ')}" fill="${sp.band.c}" opacity=".13"/>`}
  lines.forEach(l=>{g+=`<polyline fill="none" stroke="${l.s.c}" stroke-width="2.5" ${l.s.dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round" points="${l.pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`;if(!l.s.f&&l.pts.length<=40)l.pts.forEach(q=>{g+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="2.5" fill="${l.s.c}"/>`})});
@@ -453,7 +476,7 @@ function icTip(sp,x){const el=$(sp.id);if(!el)return;x=Math.max(sp.lo,Math.min(s
  if(x<a-.5||x>b+.5){gx.innerHTML='';t.style.display='none';return}
  const X=sp.X(x),d=sp.tip(x);let h=`<line x1="${X}" x2="${X}" y1="18" y2="262" stroke="var(--mu)" stroke-dasharray="3 3"/>`;
  (sp.series||[]).forEach(s=>{const v=icVal(s,x);if(v!=null)h+=`<circle cx="${X}" cy="${sp.Y(v)}" r="4.5" fill="${s.c}" stroke="#fff" stroke-width="1.5"/>`});
- if(sp.bars&&sp.bars[x-1]!=null)h+=`<circle cx="${X}" cy="${sp.Y(sp.bars[x-1])}" r="4" fill="#0B2A5B" stroke="#fff" stroke-width="1.5"/>`;
+ if(sp.bars&&sp.bars[x-1]!=null)h+=`<circle cx="${X}" cy="${sp.Y(sp.bars[x-1])}" r="4" fill="#5B3A22" stroke="#fff" stroke-width="1.5"/>`;
  gx.innerHTML=h;t.innerHTML=cx(`<b>${d.t}</b>`+d.rows.map(r=>`<div><i style="background:${r[2]||'transparent'}"></i><span>${r[0]}</span><b>${r[1]}</b></div>`).join(''));t.style.display='block';
  const f=X/640;t.style.left=f<.55?(f*100+2)+'%':'auto';t.style.right=f<.55?'auto':((1-f)*100+2)+'%'}
 function icView(sp,a,b){const full=sp.x1-sp.x0,span=Math.max(sp.min,Math.min(full,b-a));if(a<sp.x0)a=sp.x0;if(a+span>sp.x1)a=sp.x1-span;sp.v=[a,a+span];icDraw(sp)}
@@ -472,7 +495,7 @@ function icInit(){Object.keys(ICH).forEach(id=>{const sp=ICH[id],el=$(id);if(!el
  svg.addEventListener('dblclick',e=>icZ(id,.5,dx2(e)));
  svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();icZ(id,Math.exp(e.deltaY*.0025),dx2(e))},{passive:false})})}
 function fcharts(p,v,x,s,b,m,eur,gl,gr,sp){
- const k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(Math.abs(z)>=10000?0:1)+'k':Math.round(Math.abs(z))),e2=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),G='#1B7F4B',OR='#D85A30',NV='#0B2A5B',PU='#7A4FD0';
+ const k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(Math.abs(z)>=10000?0:1)+'k':Math.round(Math.abs(z))),e2=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0}),G='#4E6B3A',OR='#A4472A',NV='#5B3A22',PU='#8A6A2F';
  const be=m>0?Math.ceil(x/m):0,gs=m>0&&gl>0?Math.ceil((x+gl)/m):0;let N=Math.max(10,Math.ceil(Math.max(be*1.6,s*1.4,gs*1.2)));
  const marks=[];if(m>0)marks.push({x:be,y:p*be,c:G,l:'Break-even: '+be});if(s>0)marks.push({x:s,c:NV,l:'You expect: '+s});if(gs>0)marks.push({x:gs,y:p*gs,c:PU,l:'Goal: '+gs});
  let o=ichart({title:'Revenue, costs and profit by sales per month',xl:'Sales per month',x0:0,x1:N*2,v0:0,v1:N,lo:0,hi:Math.floor(N*2),min:Math.max(4,N/20),xi:true,fmtY:k,marks,
@@ -480,7 +503,7 @@ function fcharts(p,v,x,s,b,m,eur,gl,gr,sp){
   tip:n=>{const r=p*n,c=x+v*n,pf=r-c;return{t:n+' sales a month',rows:[['Revenue',e2(r),G],['Variable costs',e2(v*n),OR],['Fixed costs',e2(x),OR],['Profit or loss',e2(pf),NV],['Margin',r>0?Math.round(pf/r*100)+'%':'-']]}}});
  if(s>0){const N=24,g=gr/100,pr=[...Array(N).keys()].map(t=>s*Math.pow(1+g,t)*m-x);let c=0;const cum=pr.map(z=>c+=z);
   const fp=pr.findIndex(z=>z>0)+1,mn=Math.min(0,...cum),need=-mn,mi=cum.indexOf(mn),pb=mn<0?cum.findIndex((z,i)=>i>mi&&z>=0)+1:0,ro=b>0&&need>b?cum.findIndex(z=>b+z<0)+1:0;
-  const sc=(l,val,sub,col)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:22px;${col?'color:'+col:''}">${val}</div><div class="mu">${sub}</div></div>`;
+  const sc=(l,val,sub,col)=>`<div class="c"><div class="ch">${l}</div><div class="big" style="font-size:25px;${col?'color:'+col:''}">${val}</div><div class="mu">${sub}</div></div>`;
   let top=sc('Profitable from',fp?'Month '+fp:'Not within 24 months',fp?'monthly profit turns positive':'at these numbers, add sales or cut costs',fp?'var(--gr)':'var(--or)');
   top+=sc('Most you will put in',need>0?eur(need):'€0',need>0?'lowest point of your cash before it recovers':'you never go below zero',need>0?'var(--or)':'var(--gr)');
   top+=sc('You get it all back',mn<0?(pb?'Month '+pb:'Not within 24 months'):'No money out',mn<0?(pb?'total result is back above zero':'you stay in the red for 24 months'):'profit from the start');
@@ -498,9 +521,9 @@ function fcharts(p,v,x,s,b,m,eur,gl,gr,sp){
   const sc3=[['Cautious case',s*(1-sp/100),gr*.5,OR],['Your numbers',s,gr,NV],['Optimistic case',s*(1+sp/100),gr*1.5,G]].map(q=>{let c=0,mn=0,mi=0;const mp=[...Array(M).keys()].map(t=>q[1]*Math.pow(1+q[2]/100,Math.min(t,11))*m-x),cu=mp.map((z,i)=>{c+=z;if(c<mn){mn=c;mi=i+1}return c});return{n:q[0],s0:q[1],g:q[2],c:q[3],mp,cu,fp:mp.findIndex(z=>z>0)+1,mn,pb:mn<0?cu.findIndex((z,i)=>i>=mi&&z>=0)+1:0}});
   const sline=q=>[[0,0],...q.cu.map((z,i)=>[i+1,z])];
   const ftip=t=>t===0?{t:'Start',rows:[['All cases','€0']]}:{t:'Month '+t,rows:sc3.map(q=>[q.n,e2(q.cu[t-1]),q.c]).concat([['Monthly profit, your numbers',e2(sc3[1].mp[t-1]),NV]])};
-  const fcards=sc3.map(q=>`<div class="c"><div class="ch" style="color:${q.c}">${q.n}</div><div class="mu" style="font-size:12px">${Math.round(q.s0)} sales a month at the start, growing ${Math.round(q.g*10)/10}% a month for the first year, then flat</div><div style="margin-top:8px;font-size:13px;line-height:1.6">Profitable from: <b>${q.fp?'month '+q.fp:'not within 3 years'}</b><br>After 12 months: <b style="color:${q.cu[11]>=0?'var(--gr)':'var(--or)'}">${e2(q.cu[11])}</b><br>After 36 months: <b style="color:${q.cu[35]>=0?'var(--gr)':'var(--or)'}">${e2(q.cu[35])}</b><br>Most cash you put in: <b>${q.mn<0?e2(-q.mn):'€0'}</b>${b>0&&-q.mn>b?' <span style="color:var(--or)">(more than your '+e2(b)+')</span>':''}</div></div>`).join('');
-  o+='<div class="ch" style="grid-column:1/-1;margin-top:10px"><i class="ti ti-timeline"></i> Forecast: what could happen over 3 years</div>'+fcards+ichart({title:'Total profit or loss over 36 months: cautious, yours, optimistic',xl:'Month',x0:0,x1:M,v0:0,v1:M,lo:0,hi:M,min:4,xi:true,fmtY:k,series:[{n:sc3[0].n,c:OR,dash:true,pts:sline(sc3[0])},{n:sc3[1].n,c:NV,pts:sline(sc3[1])},{n:sc3[2].n,c:G,dash:true,pts:sline(sc3[2])}],band:{lo:sline(sc3[0]),hi:sline(sc3[2]),c:NV},tip:ftip})+'<div class="mu" style="grid-column:1/-1;font-size:12px">The cautious and optimistic cases change only your starting sales (by '+sp+'%) and your growth rate (half and one and a half times). Growth stops after the first year, because no business grows at one rate forever. Prices and costs stay as you entered them. These are scenarios built from your own numbers, not a prediction. Real results depend on things no calculator knows, so check your assumptions with real customers.</div>';}
- return o+'<div class="mu" style="grid-column:1/-1;font-size:12px">Charts use only the numbers you typed in. They are arithmetic, not a forecast.'+(gr>0?' Growth compounds: '+gr+'% a month for 24 months multiplies your sales by about '+Math.pow(1+gr/100,23).toFixed(1)+'. Be conservative and only use a rate you have evidence for.':'')+'</div>'}
+  const fcards=sc3.map(q=>`<div class="c"><div class="ch" style="color:${q.c}">${q.n}</div><div class="mu" style="font-size:13px">${Math.round(q.s0)} sales a month at the start, growing ${Math.round(q.g*10)/10}% a month for the first year, then flat</div><div style="margin-top:8px;font-size:15px;line-height:1.6">Profitable from: <b>${q.fp?'month '+q.fp:'not within 3 years'}</b><br>After 12 months: <b style="color:${q.cu[11]>=0?'var(--gr)':'var(--or)'}">${e2(q.cu[11])}</b><br>After 36 months: <b style="color:${q.cu[35]>=0?'var(--gr)':'var(--or)'}">${e2(q.cu[35])}</b><br>Most cash you put in: <b>${q.mn<0?e2(-q.mn):'€0'}</b>${b>0&&-q.mn>b?' <span style="color:var(--or)">(more than your '+e2(b)+')</span>':''}</div></div>`).join('');
+  o+='<div class="ch" style="grid-column:1/-1;margin-top:10px"> Forecast: what could happen over 3 years</div>'+fcards+ichart({title:'Total profit or loss over 36 months: cautious, yours, optimistic',xl:'Month',x0:0,x1:M,v0:0,v1:M,lo:0,hi:M,min:4,xi:true,fmtY:k,series:[{n:sc3[0].n,c:OR,dash:true,pts:sline(sc3[0])},{n:sc3[1].n,c:NV,pts:sline(sc3[1])},{n:sc3[2].n,c:G,dash:true,pts:sline(sc3[2])}],band:{lo:sline(sc3[0]),hi:sline(sc3[2]),c:NV},tip:ftip})+'<div class="mu" style="grid-column:1/-1;font-size:13px">The cautious and optimistic cases change only your starting sales (by '+sp+'%) and your growth rate (half and one and a half times). Growth stops after the first year, because no business grows at one rate forever. Prices and costs stay as you entered them. These are scenarios built from your own numbers, not a prediction. Real results depend on things no calculator knows, so check your assumptions with real customers.</div>';}
+ return o+'<div class="mu" style="grid-column:1/-1;font-size:13px">Charts use only the numbers you typed in. They are arithmetic, not a forecast.'+(gr>0?' Growth compounds: '+gr+'% a month for 24 months multiplies your sales by about '+Math.pow(1+gr/100,23).toFixed(1)+'. Be conservative and only use a rate you have evidence for.':'')+'</div>'}
 async function sanity(){
  if(GUEST)return;const g=id=>parseFloat($(id).value)||0,p=g('f-price'),v=g('f-var'),x=g('f-fix'),s=g('f-sales'),b=g('f-bud');if(!(p>0))return;
  $('fs-btn').disabled=true;$('fs-ld').classList.add('on');$('fs-out').style.display='none';
@@ -509,26 +532,26 @@ async function sanity(){
  $('fs-out').style.display='block';$('fs-btn').disabled=false;$('fs-ld').classList.remove('on')}
 
 let MY={},WV={};
-function barRows(rows,fmt){const mx=Math.max(1,...rows.map(r=>r.v>0?r.v:0));return rows.map(r=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${r.l}</b><span style="color:${r.bad?'var(--or)':'var(--mu)'}">${r.bad?'loses money on every sale':fmt(r.v)}</span></div><div style="height:12px;background:var(--bd,#e3e8ef);border-radius:6px;overflow:hidden"><div style="height:100%;width:${r.bad?0:Math.max(3,r.v/mx*100)}%;background:${r.c||'var(--cy)'};border-radius:6px"></div></div></div>`).join('')}
+function barRows(rows,fmt){const mx=Math.max(1,...rows.map(r=>r.v>0?r.v:0));return rows.map(r=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:15px"><b>${r.l}</b><span style="color:${r.bad?'var(--or)':'var(--mu)'}">${r.bad?'loses money on every sale':fmt(r.v)}</span></div><div style="height:12px;background:var(--bd,#DDCFB8);border-radius:3px;overflow:hidden"><div style="height:100%;width:${r.bad?0:Math.max(3,r.v/mx*100)}%;background:${r.c||'var(--cy)'};border-radius:3px"></div></div></div>`).join('')}
 function wIn(id,l){return `<div class="f"><label>${l}</label><input id="w-${id}" type="number" min="0" value="${WV[id]??''}" oninput="WV['${id}']=this.value;wDraw()"></div>`}
 function wDraw(){_wDraw();cxNode($('wch'))}
 function _wDraw(){const g=k=>parseFloat(WV[k])||0,id=STEPS[CI].id,el=$('wch');if(!el)return;
  if(id==='bizmodel'){const p=g('p'),c=g('c');if(!(p>0)){el.innerHTML='<div class="mu">Enter a price and what one sale costs you to deliver.</div>';return}
   const m=p-c,cp=Math.max(0,Math.min(100,c/p*100));
-  el.innerHTML=`<div class="ch">Where each sale's money goes</div><div style="display:flex;height:26px;border-radius:7px;overflow:hidden;margin:8px 0"><div style="width:${cp}%;background:var(--or)"></div><div style="width:${100-cp}%;background:var(--gr)"></div></div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--or)">Cost to deliver €${c.toFixed(2)}</span><span style="color:var(--gr)">${m>0?'You keep €'+m.toFixed(2)+' ('+Math.round(m/p*100)+'%)':'You lose €'+(-m).toFixed(2)}</span></div>`+(m<=0?'<div class="imp" style="margin-top:10px">Every sale loses money. Fix this before anything else.</div>':'')}
+  el.innerHTML=`<div class="ch">Where each sale's money goes</div><div style="display:flex;height:26px;border-radius:3px;overflow:hidden;margin:8px 0"><div style="width:${cp}%;background:var(--or)"></div><div style="width:${100-cp}%;background:var(--gr)"></div></div><div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:var(--or)">Cost to deliver €${c.toFixed(2)}</span><span style="color:var(--gr)">${m>0?'You keep €'+m.toFixed(2)+' ('+Math.round(m/p*100)+'%)':'You lose €'+(-m).toFixed(2)}</span></div>`+(m<=0?'<div class="imp" style="margin-top:10px">Every sale loses money. Fix this before anything else.</div>':'')}
  else{const c=g('c'),f=g('f'),rows=['a','b','d'].map(k=>g(k)).filter(p=>p>0).map(p=>p>c?{l:'€'+p,v:f>0?Math.ceil(f/(p-c)):0,c:'var(--cy)'}:{l:'€'+p,v:0,bad:true});
   if(!rows.length||!(f>0)){el.innerHTML='<div class="mu">Enter your fixed costs and at least one price to compare.</div>';return}
-  el.innerHTML=`<div class="ch">Sales per month needed to break even, at each price</div>`+barRows(rows,v=>v+' sales / month')+'<div class="mu" style="font-size:12px;margin-top:6px">A higher price needs fewer sales, but only if people really pay it. Test it with real customers. This is arithmetic from your numbers, not a forecast.</div><div id="wic" style="display:grid;margin-top:10px"></div>';wChart(c,f)}}
-function wChart(c,f){const cols=['#0B2A5B','#D85A30','#7A4FD0'],ps=['a','b','d'].map((k,i)=>({p:parseFloat(WV[k])||0,c:cols[i],i:i+1})).filter(q=>q.p>c);if(!ps.length||!(f>0))return;
+  el.innerHTML=`<div class="ch">Sales per month needed to break even, at each price</div>`+barRows(rows,v=>v+' sales / month')+'<div class="mu" style="font-size:13px;margin-top:6px">A higher price needs fewer sales, but only if people really pay it. Test it with real customers. This is arithmetic from your numbers, not a forecast.</div><div id="wic" style="display:grid;margin-top:10px"></div>';wChart(c,f)}}
+function wChart(c,f){const cols=['#5B3A22','#A4472A','#8A6A2F'],ps=['a','b','d'].map((k,i)=>({p:parseFloat(WV[k])||0,c:cols[i],i:i+1})).filter(q=>q.p>c);if(!ps.length||!(f>0))return;
  const bes=ps.map(q=>Math.ceil(f/(q.p-c))),N=Math.max(10,Math.ceil(Math.max(...bes)*1.6)),k=z=>(z<0?'-':'')+'€'+(Math.abs(z)>=1000?(Math.abs(z)/1000).toFixed(1)+'k':Math.round(Math.abs(z))),e2=z=>(z<0?'-':'')+'€'+Math.abs(z).toLocaleString('en',{maximumFractionDigits:0});
  $('wic').innerHTML=ichart({title:'Profit or loss each month at each price',xl:'Sales per month',x0:0,x1:N*2,v0:0,v1:N,lo:0,hi:N*2,min:Math.max(4,N/20),xi:true,fmtY:k,series:ps.map(q=>({n:'€'+q.p,c:q.c,f:n=>(q.p-c)*n-f})),marks:ps.map((q,i)=>({x:bes[i],y:0,c:q.c,l:'€'+q.p+' breaks even: '+bes[i]})),
   tip:n=>({t:n+' sales a month',rows:ps.map(q=>['At €'+q.p,e2((q.p-c)*n-f),q.c])})});icInit()}
 function renderWidget(){const id=STEPS[CI].id,el=$('stx');
  if(id!=='bizmodel'&&id!=='pricing'){el.innerHTML='';el.dataset.s='';return}
  if(el.dataset.s===id)return;el.dataset.s=id;
- el.innerHTML=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-chart-bar"></i>${id==='pricing'?'Compare prices':'Unit economics'}</div><div class="row">${id==='pricing'?wIn('c','Cost to deliver one sale (€)')+wIn('f','Fixed costs per month (€)'):wIn('p','Price per sale (€)')+wIn('c','Cost to deliver one sale (€)')}</div>${id==='pricing'?'<div class="row">'+wIn('a','Price option 1 (€)')+wIn('b','Price option 2 (€)')+wIn('d','Price option 3 (€)')+'</div>':''}<div id="wch"></div></div>`;cxNode(el);wDraw()}
+ el.innerHTML=`<div class="c" style="margin-top:14px"><div class="ch">${id==='pricing'?'Compare prices':'Unit economics'}</div><div class="row">${id==='pricing'?wIn('c','Cost to deliver one sale (€)')+wIn('f','Fixed costs per month (€)'):wIn('p','Price per sale (€)')+wIn('c','Cost to deliver one sale (€)')}</div>${id==='pricing'?'<div class="row">'+wIn('a','Price option 1 (€)')+wIn('b','Price option 2 (€)')+wIn('d','Price option 3 (€)')+'</div>':''}<div id="wch"></div></div>`;cxNode(el);wDraw()}
 function renderMy(){const el=$('mytasks');if(GUEST){el.innerHTML='';return}const id=STEPS[CI].id,L=MY[id]||[];
- el.innerHTML=L.map((t,i)=>`<div class="tk ${t.d?'done':''}" style="border-style:dashed" onclick="myTog(${i})"><div class="ck">${t.d?'✓':''}</div><div style="flex:1"><div class="tt">${esc(t.t)}</div><div class="td">Your own task</div></div><i class="ti ti-x" style="color:var(--mu)" onclick="event.stopPropagation();myDel(${i})"></i></div>`).join('')+'<div style="margin:8px 2px" id="my-add"><a style="color:var(--mu);font-size:13px;cursor:pointer" onclick="myAdd()">+ Add your own task</a></div>'}
+ el.innerHTML=L.map((t,i)=>`<div class="tk ${t.d?'done':''}" style="border-style:dashed" onclick="myTog(${i})"><div class="ck"></div><div style="flex:1"><div class="tt">${esc(t.t)}</div><div class="td">Your own task</div></div><span class="rm"  onclick="event.stopPropagation();myDel(${i})">Remove</span></div>`).join('')+'<div style="margin:8px 2px" id="my-add"><a style="color:var(--mu);font-size:15px;cursor:pointer" onclick="myAdd()">+ Add your own task</a></div>'}
 function myAdd(){$('my-add').innerHTML='<div style="display:flex;gap:8px"><input id="my-in" maxlength="120" placeholder="Your task" style="flex:1" onkeydown="if(event.key===\'Enter\')mySave()"><button class="btn" style="width:auto;padding:8px 14px" onclick="mySave()">Add</button></div>';$('my-in').focus()}
 function mySave(){const t=$('my-in').value.trim();if(!t)return;const id=STEPS[CI].id;(MY[id]=MY[id]||[]).push({t,d:false});renderMy();refresh()}
 function myTog(i){const L=MY[STEPS[CI].id];L[i].d=!L[i].d;renderMy();refresh()}
@@ -539,17 +562,17 @@ let DEL={},CONV=[],PAT='';
 const DELIV={idea:{n:'One-page summary of your idea'},validate:{n:'Interview script for 5 conversations'},setup:{n:'Paperwork checklist for your country'},customers:{n:'First outreach messages'}};
 function renderExtra(){const el=$('stx2'),id=STEPS[CI].id;if(GUEST){el.innerHTML='';el.dataset.s='';return}
  if(el.dataset.s===id)return;el.dataset.s=id;let o='';const d=DELIV[id];
- if(d){o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-file-text"></i>Ready-made: ${d.n}</div><div class="mu" style="font-size:13px;margin-bottom:8px">Built from your idea. Edit it before you use it.</div><button class="btn o" id="dv-b" style="width:auto;padding:9px 16px" onclick="runDeliv()">${DEL[id]?'Regenerate':'Create it'}</button><div class="ld" id="dv-ld">Writing...</div><div id="dv-o" style="display:none"><div id="dv-t" style="white-space:pre-wrap;line-height:1.6;font-size:14px;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvCopy()">Copy</button><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvSave()">Download PDF</button></div></div></div>`}
- if(id==='validate')o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-messages"></i>Your conversations</div><div class="mu" style="font-size:13px;margin-bottom:8px">After each real conversation, write down what they actually said. Their words, not your interpretation.</div><div class="row"><div class="f"><label>Who (e.g. cafe owner, student)</label><input id="cv-w" maxlength="60"></div></div><div class="f"><label>What they said</label><textarea id="cv-t" maxlength="350" rows="3" placeholder="How they handle the problem today, what frustrates them, what they have paid for..."></textarea></div><button class="btn gh" style="width:auto;padding:8px 14px" onclick="cvAdd()">Add conversation</button><div id="cv-l" style="margin-top:10px"></div><button class="btn o" id="cv-b" style="width:auto;padding:9px 16px;margin-top:6px" onclick="cvFind()">Find patterns</button><div class="ld" id="cv-ld">Reading your notes...</div><div id="cv-o" class="imp" style="display:none;white-space:pre-wrap;color:var(--tx)"></div></div>`;
- if(id==='setup')o+=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-building-bank"></i>Paperwork reality check</div><div class="mu" style="font-size:13px;margin-bottom:8px">The official steps are one thing. This is about what actually goes wrong in ${esc(P.c)}: delays, offices, websites that fail.</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${['Which steps usually get delayed, and how do I plan for it?','What if the official website is down or the office will not help?','Do I need an accountant for registration, and what can go wrong without one?','What should I bring so I do not have to come back twice?'].map(q=>`<a class="pwq" style="cursor:pointer;border:.5px solid var(--b2);border-radius:14px;padding:5px 10px;font-size:12px" onclick="pwAsk(this.textContent)">${q}</a>`).join('')}</div><div class="f"><input id="pw-q" maxlength="300" placeholder="Or ask your own question" onkeydown="if(event.key==='Enter')pwAsk($('pw-q').value)"></div><div class="ld" id="pw-ld">Checking official sources...</div><div id="pw-o" class="imp" style="display:none;white-space:pre-wrap;color:var(--tx)"></div><div class="mu" id="pw-s" style="font-size:12px;margin-top:6px"></div></div>`;
+ if(d){o+=`<div class="c" style="margin-top:14px"><div class="ch">Ready-made: ${d.n}</div><div class="mu" style="font-size:15px;margin-bottom:8px">Built from your idea. Edit it before you use it.</div><button class="btn gh" id="dv-b" style="width:auto;padding:9px 16px" onclick="runDeliv()">${DEL[id]?'Regenerate':'Create it'}</button><div class="ld" id="dv-ld">Writing...</div><div id="dv-o" style="display:none"><div id="dv-t" style="white-space:pre-wrap;line-height:1.6;font-size:16px;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvCopy()">Copy</button><button class="btn gh" style="width:auto;padding:7px 14px" onclick="dvSave()">Download PDF</button></div></div></div>`}
+ if(id==='validate')o+=`<div class="c" style="margin-top:14px"><div class="ch">Your conversations</div><div class="mu" style="font-size:15px;margin-bottom:8px">After each real conversation, write down what they actually said. Their words, not your interpretation.</div><div class="row"><div class="f"><label>Who (e.g. cafe owner, student)</label><input id="cv-w" maxlength="60"></div></div><div class="f"><label>What they said</label><textarea id="cv-t" maxlength="350" rows="3" placeholder="How they handle the problem today, what frustrates them, what they have paid for..."></textarea></div><button class="btn gh" style="width:auto;padding:8px 14px" onclick="cvAdd()">Add conversation</button><div id="cv-l" style="margin-top:10px"></div><button class="btn o" id="cv-b" style="width:auto;padding:9px 16px;margin-top:6px" onclick="cvFind()">Find patterns</button><div class="ld" id="cv-ld">Reading your notes...</div><div id="cv-o" class="imp" style="display:none;white-space:pre-wrap;color:var(--tx)"></div></div>`;
+ if(id==='setup')o+=`<div class="c" style="margin-top:14px"><div class="ch">Paperwork reality check</div><div class="mu" style="font-size:15px;margin-bottom:8px">The official steps are one thing. This is about what actually goes wrong in ${esc(P.c)}: delays, offices, websites that fail.</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${['Which steps usually get delayed, and how do I plan for it?','What if the official website is down or the office will not help?','Do I need an accountant for registration, and what can go wrong without one?','What should I bring so I do not have to come back twice?'].map(q=>`<a class="pwq" style="cursor:pointer;border:.5px solid var(--b2);border-radius:3px;padding:5px 10px;font-size:13px" onclick="pwAsk(this.textContent)">${q}</a>`).join('')}</div><div class="f"><input id="pw-q" maxlength="300" placeholder="Or ask your own question" onkeydown="if(event.key==='Enter')pwAsk($('pw-q').value)"></div><div class="ld" id="pw-ld">Checking official sources...</div><div id="pw-o" class="imp" style="display:none;white-space:pre-wrap;color:var(--tx)"></div><div class="mu" id="pw-s" style="font-size:13px;margin-top:6px"></div></div>`;
  el.innerHTML=o;if(d&&DEL[id])dvShow();cvList()}
 function dvShow(){$('dv-o').style.display='block';$('dv-t').textContent=DEL[STEPS[CI].id]}
 async function runDeliv(){const id=STEPS[CI].id,d=DELIV[id];$('dv-b').disabled=true;$('dv-ld').classList.add('on');
  try{const d2=await ccx('deliv',{key:id});DEL[id]=d2.text+srcText(d2)+(d2.canSearch&&!(d2.sources&&d2.sources.length)?'\n\nNot checked against live sources. Confirm everything on the official websites.':'');dvShow();$('dv-b').textContent='Regenerate';refresh()}catch(e){$('dv-o').style.display='block';$('dv-t').textContent='Error: '+e.message}
  $('dv-b').disabled=false;$('dv-ld').classList.remove('on')}
 function dvCopy(){try{navigator.clipboard.writeText(DEL[STEPS[CI].id]);toast('Copied')}catch(e){toast('Could not copy. Select the text instead.')}}
-function dvSave(){const id=STEPS[CI].id;printDoc('<html><head><meta charset="utf-8"><title>'+esc(DELIV[id].n)+'</title><style>body{font-family:Calibri,Arial,sans-serif;max-width:760px;margin:24px auto;line-height:1.55;color:#111}h1{color:#0B2A5B;font-size:22px}</style></head><body><h1>'+esc(DELIV[id].n)+'</h1><div style="white-space:pre-wrap">'+esc(DEL[id])+'</div></body></html>','deliverable')}
-function cvList(){const el=$('cv-l');if(!el)return;el.innerHTML=CONV.map((c,i)=>`<div class="tk" style="cursor:default"><div style="flex:1"><div class="tt">${i+1}. ${esc(c.w||'Someone')}</div><div class="td">${esc(c.t)}</div></div><i class="ti ti-x" style="color:var(--mu);cursor:pointer" onclick="cvDel(${i})"></i></div>`).join('')||'<div class="mu" style="font-size:13px">No conversations logged yet.</div>'}
+function dvSave(){const id=STEPS[CI].id;printDoc('<html><head><meta charset="utf-8"><title>'+esc(DELIV[id].n)+'</title><style>body{font-family:Georgia,serif;max-width:760px;margin:24px auto;line-height:1.55;color:#111}h1{color:#5B3A22;font-size:25px}</style></head><body><h1>'+esc(DELIV[id].n)+'</h1><div style="white-space:pre-wrap">'+esc(DEL[id])+'</div></body></html>','deliverable')}
+function cvList(){const el=$('cv-l');if(!el)return;el.innerHTML=CONV.map((c,i)=>`<div class="tk" style="cursor:default"><div style="flex:1"><div class="tt">${i+1}. ${esc(c.w||'Someone')}</div><div class="td">${esc(c.t)}</div></div><span class="rm"  onclick="cvDel(${i})">Remove</span></div>`).join('')||'<div class="mu" style="font-size:15px">No conversations logged yet.</div>'}
 function cvAdd(){const w=$('cv-w').value.trim(),t=$('cv-t').value.trim();if(!t)return;if(CONV.length>=10){toast('Up to 10 conversations');return}CONV.push({w,t});$('cv-w').value='';$('cv-t').value='';cvList();refresh()}
 function cvDel(i){CONV.splice(i,1);cvList();refresh()}
 async function cvFind(){const o=$('cv-o');if(CONV.length<3){o.style.display='block';o.textContent='Log at least 3 conversations first. With fewer, any "pattern" would just be a guess.';return}
@@ -566,7 +589,7 @@ const HOUT={swot:'sw-out',market:'mk-out',roast:'rc'},HNAME={swot:'SWOT analyses
 function histAdd(k,e){HIST[k].unshift(e);HIST[k]=HIST[k].slice(0,10);histRender(k);refresh()}
 function histRender(k){let el=$('h-'+k);if(!el){$(HOUT[k]).insertAdjacentHTML('afterend',`<div id="h-${k}"></div>`);el=$('h-'+k)}
  const L=HIST[k]||[];if(!L.length){el.innerHTML='';return}
- el.innerHTML=`<div class="c" style="margin-top:14px"><div class="ch"><i class="ti ti-history"></i>Previous ${HNAME[k]}</div>`+L.map((e,i)=>{const d=new Date(e.t);return `<div class="tk" style="cursor:pointer" onclick="histView('${k}',${i})"><div style="flex:1"><div class="tt">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}, ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${k==='roast'?' · '+esc((e.d.f||'').replace(' SAYS...','')):''}</div><div class="td">${esc((e.idea||'').slice(0,70))}</div></div><i class="ti ti-x" style="color:var(--mu)" onclick="event.stopPropagation();histDel('${k}',${i})"></i></div>`}).join('')+'</div>'}
+ el.innerHTML=`<div class="c" style="margin-top:14px"><div class="ch">Previous ${HNAME[k]}</div>`+L.map((e,i)=>{const d=new Date(e.t);return `<div class="tk" style="cursor:pointer" onclick="histView('${k}',${i})"><div style="flex:1"><div class="tt">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}, ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${k==='roast'?' · '+esc((e.d.f||'').replace(' SAYS...','')):''}</div><div class="td">${esc((e.idea||'').slice(0,70))}</div></div><span class="rm"  onclick="event.stopPropagation();histDel('${k}',${i})">Remove</span></div>`}).join('')+'</div>'}
 function histView(k,i){const e=HIST[k][i];if(!e)return;
  if(k==='roast'){$('rf').textContent=e.d.f;$('rt').textContent=e.d.r;$('ri').textContent='Saved roast from '+new Date(e.t).toLocaleDateString('en-GB')+'.';$('rc').style.display='block'}
  else{$(HOUT[k]).innerHTML=(k==='swot'?swRender:mkRender)(e.d);$(HOUT[k]).style.display='block'}
@@ -609,7 +632,7 @@ function planHtml(){
  if(CONV.length)rows.push('<h2>Conversations with potential customers</h2><ol>'+CONV.map(c=>'<li><b>'+e(c.w||'Someone')+':</b> '+e(c.t)+'</li>').join('')+'</ol>');
  const my=Object.keys(MY).filter(k=>MY[k].length);
  if(my.length)rows.push('<h2>Your own tasks</h2><ul>'+my.flatMap(k=>MY[k].map(t=>'<li>'+(t.d?'[done] ':'[ ] ')+e(t.t)+'</li>')).join('')+'</ul>');
- return cx('<html><head><meta charset="utf-8"><title>'+e(BRAND)+' plan</title><style>body{font-family:Calibri,Arial,sans-serif;max-width:760px;margin:24px auto;line-height:1.5;color:#111}h1{color:#0B2A5B}h2{color:#0B2A5B;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:28px}.sq{border:1px solid #ccc;padding:6px 10px;margin:8px 0}.gr3{display:block!important}h4{margin:2px 0}</style></head><body>'+rows.join('')+'</body></html>')}
+ return cx('<html><head><meta charset="utf-8"><title>'+e(BRAND)+' plan</title><style>body{font-family:Georgia,serif;max-width:760px;margin:24px auto;line-height:1.5;color:#111}h1{color:#5B3A22}h2{color:#5B3A22;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:28px}.sq{border:1px solid #ccc;padding:6px 10px;margin:8px 0}.gr3{display:block!important}h4{margin:2px 0}</style></head><body>'+rows.join('')+'</body></html>')}
 function printDoc(html,kind){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();toast('In the window that opens, choose "Save as PDF" as the printer.');setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Could not open the print window')}setTimeout(()=>f.remove(),60000)},700);try{track('pdf_export',{kind})}catch(e){}}
 function printPlan(){if(GUEST||!P.n)return;printDoc(planHtml(),'plan')}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
