@@ -169,6 +169,15 @@ h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'S
 .g5{display:block;max-width:560px;margin:0 auto}.g5 .gc{background:none;border:0;border-bottom:1px solid var(--b1);border-radius:0;padding:1rem 0;font-size:18px}.g5 .gc b{display:inline;margin-right:8px;font-size:19px}
 .path,.eyebrow{display:none}
 .pn .pc{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600}
+
+/* Done state: green check and left line, no green fill */
+.js.done{background:var(--sur)!important;border-color:var(--gr)!important;border-left:3px solid var(--gr)!important}
+.js.done .jn{background:var(--sur)!important;border-color:var(--gr)!important;color:transparent!important;position:relative}
+.js.done .jn:after{content:"";position:absolute;width:6px;height:12px;border:solid var(--gr);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tk.done{background:var(--sur)!important;border-color:var(--gr)!important;border-left:3px solid var(--gr)!important}
+.tk.done .ck{background:var(--sur)!important;border-color:var(--gr)!important;position:relative;color:transparent!important}
+.tk.done .ck:after{content:"";position:absolute;width:5px;height:9px;border:solid var(--gr);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tk.done .tt{text-decoration:none!important;color:var(--mu)!important}
 </style>
 </head>
 <body>
