@@ -255,7 +255,7 @@ h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'S
   <div id="pg-journey" class="pg"><div class="pt">My Journey</div><div class="ps2" id="jidea"></div><div class="c" style="margin-bottom:8px"><div id="path-j"></div></div><div id="jl"></div><div class="c" style="margin-top:14px"><div class="ch">Your plan so far</div><div class="mu" style="font-size:15px;margin-bottom:10px">Everything you have built, in one document: your idea, progress, drafts, SWOT, market overview and notes.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gh" style="width:auto;padding:9px 16px" onclick="printPlan()"> Download PDF</button></div></div></div>
   <div id="pg-ach" class="pg"><div class="pt">Achievements</div><div class="ps2">Track your progress and unlock rewards as you build</div>
    <div class="stats"><div class="c"><div class="big" id="a1">0</div><div class="mu">Unlocked</div></div><div class="c"><div class="big" style="color:var(--tx)" id="a2">5</div><div class="mu">Total</div></div></div><div class="gr3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="agrid"></div></div>
-  <div id="pg-step" class="pg"><div class="c" id="sbanner" style="display:none;margin-bottom:14px;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>Preview.</b><div class="mu" style="margin-top:2px">This is how every step looks. Create a free account to tick off tasks and get help from the AI.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="openAuth('up')">Create free account</button></div><div style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="stx"></div><div id="stx2"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
+  <div id="pg-step" class="pg"><div class="c" id="sbanner" style="display:none;margin-bottom:14px;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>Preview.</b><div class="mu" style="margin-top:2px">This is how every step looks. Create a free account to tick off tasks and get help from the AI.</div></div><button class="btn" style="width:auto;padding:10px 18px" onclick="openAuth('up')">Create free account</button></div><div style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em" id="sn"></div><div class="pt" id="stt"></div><div class="ps2" id="sd"></div><div id="tasks"></div><div id="mytasks"></div><div id="mynotes"></div><div id="stx"></div><div id="stx2"></div><div id="nextbar" style="display:none;margin-top:14px"></div>
    <a class="qa" id="aib" onclick="runAI()">Ask for advice on this step →</a><div class="ld" id="ail">Writing...</div>
    <div class="ai" id="aio"><div class="ail">Advice</div><div class="aib" id="aitx"></div><div class="mu" id="ais" style="font-size:13px"></div></div></div>
   <div id="pg-profile" class="pg"><div class="pt">Edit profile</div><div class="ps2">Changes apply to your whole journey and to the AI right away.</div>
@@ -553,7 +553,7 @@ async function sanity(){
  catch(e){$('fs-tx').textContent='Error: '+e.message}
  $('fs-out').style.display='block';$('fs-btn').disabled=false;$('fs-ld').classList.remove('on')}
 
-let MY={},WV={};
+let MY={},WV={},NOTES={};
 function barRows(rows,fmt){const mx=Math.max(1,...rows.map(r=>r.v>0?r.v:0));return rows.map(r=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:15px"><b>${r.l}</b><span style="color:${r.bad?'var(--or)':'var(--mu)'}">${r.bad?'loses money on every sale':fmt(r.v)}</span></div><div style="height:12px;background:var(--bd,#DDCFB8);border-radius:3px;overflow:hidden"><div style="height:100%;width:${r.bad?0:Math.max(3,r.v/mx*100)}%;background:${r.c||'var(--cy)'};border-radius:3px"></div></div></div>`).join('')}
 function wIn(id,l){return `<div class="f"><label>${l}</label><input id="w-${id}" type="number" min="0" value="${WV[id]??''}" oninput="WV['${id}']=this.value;wDraw()"></div>`}
 function wDraw(){_wDraw();cxNode($('wch'))}
@@ -578,7 +578,11 @@ function myAdd(){$('my-add').innerHTML='<div style="display:flex;gap:8px"><input
 function mySave(){const t=$('my-in').value.trim();if(!t)return;const id=STEPS[CI].id;(MY[id]=MY[id]||[]).push({t,d:false});renderMy();refresh()}
 function myTog(i){const L=MY[STEPS[CI].id];L[i].d=!L[i].d;renderMy();refresh()}
 function myDel(i){MY[STEPS[CI].id].splice(i,1);renderMy();refresh()}
-const _rt=renderTasks;renderTasks=function(){_rt();renderMy();renderWidget()};
+function renderNotes(){const el=$('mynotes');if(!el)return;if(GUEST){el.innerHTML='';return}const id=STEPS[CI].id;
+ el.innerHTML='<div class="c" style="margin-top:14px"><div class="ch">Your notes</div><div class="mu" style="margin-bottom:8px">Private to you. Write what people told you, names, numbers, anything you want to remember for this step.</div><textarea id="nt-ta" rows="6" maxlength="5000" placeholder="Write here..." style="width:100%;resize:vertical;line-height:1.5"></textarea><div class="mu" id="nt-st" style="font-size:13px;margin-top:6px;min-height:18px"></div></div>';
+ const ta=$('nt-ta');ta.value=NOTES[id]||'';let tm;
+ ta.oninput=()=>{NOTES[id]=ta.value;$('nt-st').textContent='Saving...';clearTimeout(tm);tm=setTimeout(()=>{if(typeof scheduleSave==='function')scheduleSave();$('nt-st').textContent='Saved'},700)}}
+const _rt=renderTasks;renderTasks=function(){_rt();renderMy();renderNotes();renderWidget()};
 
 let DEL={},CONV=[],PAT='';
 const DELIV={idea:{n:'One-page summary of your idea'},validate:{n:'Interview script for 5 conversations'},setup:{n:'Paperwork checklist for your country'},customers:{n:'First outreach messages'}};
@@ -653,6 +657,8 @@ function planHtml(){
  if(HIST.market[0])rows.push('<h2>Market overview</h2>'+mkRender(HIST.market[0].d));
  if(CONV.length)rows.push('<h2>Conversations with potential customers</h2><ol>'+CONV.map(c=>'<li><b>'+e(c.w||'Someone')+':</b> '+e(c.t)+'</li>').join('')+'</ol>');
  const my=Object.keys(MY).filter(k=>MY[k].length);
+ const nk=Object.keys(NOTES).filter(k=>(NOTES[k]||'').trim());
+ if(nk.length)rows.push('<h2>Your notes</h2>'+nk.map(k=>{const z=STEPS.find(x=>x.id===k);return '<h4>'+e(z?z.t:k)+'</h4><p style="white-space:pre-wrap">'+e(NOTES[k])+'</p>'}).join(''));
  if(my.length)rows.push('<h2>Your own tasks</h2><ul>'+my.flatMap(k=>MY[k].map(t=>'<li>'+(t.d?'[done] ':'[ ] ')+e(t.t)+'</li>')).join('')+'</ul>');
  return cx('<html><head><meta charset="utf-8"><title>'+e(BRAND)+' plan</title><style>body{font-family:Georgia,serif;max-width:760px;margin:24px auto;line-height:1.5;color:#111}h1{color:#5B3A22}h2{color:#5B3A22;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:28px}.sq{border:1px solid #ccc;padding:6px 10px;margin:8px 0}.gr3{display:block!important}h4{margin:2px 0}</style></head><body>'+rows.join('')+'</body></html>')}
 function printDoc(html,kind){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();toast('In the window that opens, choose "Save as PDF" as the printer.');setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Could not open the print window')}setTimeout(()=>f.remove(),60000)},700);try{track('pdf_export',{kind})}catch(e){}}

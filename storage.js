@@ -56,6 +56,7 @@ function snapshot() {
     vx: vx ? vx.t : null,
     trial: TRIAL,
     my: MY,
+    notes: NOTES,
     del: DEL,
     conv: CONV,
     hist: HIST,
@@ -72,6 +73,7 @@ function hydrate(s) {
   (s.done || []).forEach((id) => DONE.add(id));
   FC = s.fc || null;
   MY = s.my || {};
+  NOTES = s.notes || {};
   DEL = s.del || {};
   CONV = s.conv || [];
   REMIND = !!s.remind;
@@ -300,7 +302,7 @@ async function afterAuth(mode) {
 
 async function doLogout() {
   if (sb) await sb.auth.signOut();
-  SESSION = null; P = {}; FC = null; TRIAL = null; setCur('EUR'); REMIND = false; LASTREM = null; MY = {}; DEL = {}; CONV = []; HIST = { swot: [], market: [], roast: [] }; histAll(); DONE.clear(); SEEN = new Set(); BV = '';
+  SESSION = null; P = {}; FC = null; TRIAL = null; setCur('EUR'); REMIND = false; LASTREM = null; MY = {}; NOTES = {}; DEL = {}; CONV = []; HIST = { swot: [], market: [], roast: [] }; histAll(); DONE.clear(); SEEN = new Set(); BV = '';
   S.validate.k = S.validate.k.filter((x) => x.id !== 'st_vx');
   ['o-name', 'o-idea'].forEach((id) => { $(id).value = ''; });
   $('o-country').value = '';
