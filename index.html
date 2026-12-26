@@ -173,6 +173,8 @@ h1,h2,h3,.pt,.h1,.hero h1,.tag,.big,.sh b,.at,.pp,.jt,.tt,.sec h2{font-family:'S
 
 /* Guest preview: step content shown grayed out */
 #pg-step.prev>:not(#sbanner){filter:grayscale(1);opacity:.5}
+
+.ac.on{background:var(--sur)!important;border:1.5px solid var(--gr)!important;border-left:5px solid var(--gr)!important}
 /* Done state: green check and left line, no green fill */
 .js.done{background:var(--sur)!important;border:1.5px solid var(--gr)!important;border-left:5px solid var(--gr)!important}
 .js.done .jn{background:var(--sur)!important;border:2.5px solid var(--gr)!important;color:transparent!important;position:relative}
@@ -393,7 +395,7 @@ function refresh(){
  $('fc-form').style.display=FC?'none':'block';$('fc-done').style.display=FC?'block':'none';
  if(FC){$('fc-big').textContent=cx('€'+FC.a);$('fc-t').textContent=FC.w+' paid you. This is where it becomes a real business.'}
  $('a1').textContent=now.length;
- $('agrid').innerHTML=PH.map((p,i)=>{const on=phDone(i),q=phPct(i);return `<div class="c ac ${on?'on':''}"><div class="ico" style="font-size:13px;text-transform:uppercase;letter-spacing:.08em">${on?'Earned':'Locked'}</div><div class="at">${p.b}</div><div class="ad">${p.d}</div><div class="apr"><span>Progress</span><span>${q}%</span></div><div class="bar"><i style="width:${q}%"></i></div><div class="lk2" onclick="${p.s.length?`openStep(${STEPS.findIndex(z=>z.id===(p.s.find(id=>!sdone(S[id]))||p.s[0]))})`:`go('ov')`}">${p.s.length?'Open step':'Claim on Overview'} →</div></div>`}).join('');
+ $('agrid').innerHTML=PH.map((p,i)=>{const on=phDone(i),q=phPct(i);return `<div class="c ac ${on?'on':''}"><div style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:10px;color:${on?'var(--gr)':'var(--mu)'}">${on?'Earned':'Locked'}</div><div class="at">${p.b}</div><div class="ad">${p.d}</div><div class="apr"><span>Progress</span><span>${q}%</span></div><div class="bar"><i style="width:${q}%"></i></div><div class="lk2" onclick="${p.s.length?`openStep(${STEPS.findIndex(z=>z.id===(p.s.find(id=>!sdone(S[id]))||p.s[0]))})`:`go('ov')`}">${p.s.length?'Open step':'Claim on Overview'} →</div></div>`}).join('');
  side();
  $('jl').innerHTML=PH.map(ph=>{
   const head=`<div class="ph">${ph.i} ${ph.n}</div>`;
