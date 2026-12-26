@@ -168,7 +168,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="sub" id="au-sub"></div>
   <div class="card">
     <div class="f"><label>Email</label><input id="au-email" type="email" autocomplete="email"></div>
-    <div class="f"><label>Password</label><input id="au-pass" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+    <div class="f"><label>Password</label><div style="position:relative"><input id="au-pass" type="password" autocomplete="current-password" placeholder="At least 8 characters" style="padding-right:64px"><a class="pw-t" onclick="togglePw('au-pass',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:14px;color:var(--cy);user-select:none">Show</a></div></div>
     <div style="text-align:right;margin:-4px 0 10px"><a id="au-forgot" style="color:var(--cy);cursor:pointer;font-size:13px;display:none" onclick="forgotPw()">Forgot password?</a></div>
     <div class="err" id="au-err"></div>
     <div class="mu" id="au-msg" style="color:var(--gr);margin-bottom:8px"></div>
@@ -182,7 +182,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="h1">Choose a new password</div>
   <div class="sub">At least 8 characters.</div>
   <div class="card">
-    <div class="f"><label>New password</label><input id="rs-pass" type="password" autocomplete="new-password"></div>
+    <div class="f"><label>New password</label><div style="position:relative"><input id="rs-pass" type="password" autocomplete="new-password" style="padding-right:64px"><a class="pw-t" onclick="togglePw('rs-pass',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:14px;color:var(--cy);user-select:none">Show</a></div></div>
     <div class="err" id="rs-err"></div>
     <button class="btn" onclick="saveNewPw()">Save new password</button>
   </div>
@@ -325,3 +325,9 @@ $('tb-logout').onclick = doLogout;
   if (SESSION) await afterAuth();
 })();
 if (sb) sb.auth.onAuthStateChange((ev, sess) => { if (ev === 'PASSWORD_RECOVERY') { SESSION = sess; show('reset'); } });
+
+function togglePw(id, a) {
+  const i = document.getElementById(id), show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  a.textContent = show ? 'Hide' : 'Show';
+}
